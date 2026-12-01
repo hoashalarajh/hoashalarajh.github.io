@@ -12,33 +12,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333333;
         }
         .mono {
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Matching Site Navigation Bar (Adapted for Dark Theme) */
+        /* Matching Site Navigation Bar (Consistent with index.html) */
         .site-nav-wrapper {
-            background-color: #0f172a;
-            border-bottom: 1px solid #1e293b;
+            background-color: #f9f9f9;
         }
         .site-nav {
             max-width: 1280px;
-            margin: 0 auto;
-            padding: 18px 20px;
+            margin: 20px auto 0 auto;
+            padding: 15px 20px 10px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid #ddd;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         .nav-motto {
             font-size: 0.95rem;
-            color: #f8fafc;
-            font-weight: 600;
-            letter-spacing: 0.03em;
+            color: #2c3e50;
+            font-weight: 500;
         }
         .nav-links {
             display: flex;
@@ -51,10 +50,10 @@
             font-size: 0.95rem;
         }
         .site-nav a.active {
-            color: #34d399;
+            color: #2c3e50;
         }
         .site-nav a.inactive {
-            color: #38bdf8;
+            color: #2980b9;
         }
         .site-nav a:hover {
             text-decoration: underline;
@@ -68,35 +67,35 @@
             position: absolute;
             right: 0;
             background-color: transparent;
-            min-width: 260px;
+            min-width: 250px;
             z-index: 1000;
             padding-top: 15px;
             margin-top: -5px;
             text-align: left;
         }
         .dropdown-items {
-            background-color: #1e293b;
-            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
-            border-radius: 6px;
-            border: 1px solid #334155;
+            background-color: #ffffff;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            border: 1px solid #ddd;
             overflow: hidden;
         }
         .dropdown-content a {
-            color: #38bdf8 !important;
+            color: #2980b9 !important;
             padding: 12px 16px;
             text-decoration: none;
             display: block;
             margin-left: 0;
-            font-size: 0.88rem;
-            border-bottom: 1px solid #334155;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #eee;
         }
         .dropdown-content a:last-child {
             border-bottom: none;
         }
         .dropdown-content a:hover {
-            background-color: #0f172a;
+            background-color: #f1f1f1;
             text-decoration: none !important;
-            color: #f8fafc !important;
+            color: #2c3e50 !important;
         }
         .dropdown:hover .dropdown-content {
             display: block;
@@ -109,12 +108,12 @@
         @media (max-width: 900px) {
             .site-nav {
                 flex-direction: column;
-                gap: 12px;
+                gap: 15px;
             }
             .nav-links {
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 8px;
+                gap: 10px;
             }
             .site-nav a {
                 margin-left: 10px;
@@ -135,19 +134,19 @@
             to { stroke-dashoffset: -20; }
         }
         .wire-energized {
-            stroke: #10b981;
+            stroke: #059669;
             stroke-dasharray: 6 4;
             animation: flow 0.6s linear infinite;
         }
         .wire-fault {
-            stroke: #ef4444;
+            stroke: #dc2626;
         }
         .transition-all-300 {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-sky-200 selection:text-slate-900">
 
     <!-- Site-Wide Navigation Bar -->
     <div class="site-nav-wrapper">
@@ -178,24 +177,24 @@
     </div>
 
     <!-- Project Title Header -->
-    <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <header class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+        <div class="border-b-2 border-[#2c3e50] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <div class="w-10 h-10 rounded-lg bg-[#2c3e50] flex items-center justify-center text-white shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight">Cascade Motor Control System</h1>
-                    <p class="text-xs text-slate-400">IEC EPLAN Schematic Interactive Breakdown (Pages 1–3)</p>
+                    <h1 class="text-xl sm:text-2xl font-bold text-[#2c3e50] tracking-tight">Cascade Motor Control System</h1>
+                    <p class="text-xs text-slate-600">IEC EPLAN Schematic Interactive Breakdown (Pages 1–3)</p>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- Main Content Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
         <!-- INTERACTIVE SIMULATOR -->
         <section id="view-simulator" class="space-y-6">
@@ -203,36 +202,36 @@
             <!-- Top Control & Status Banner -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <!-- PLC Command Card -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-lg">
+                <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between shadow-sm">
                     <div>
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Page 3 • Column 0</span>
-                            <span id="plc-badge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700">STANDBY</span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Page 3 • Column 0</span>
+                            <span id="plc-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300">STANDBY</span>
                         </div>
-                        <h2 class="text-base font-bold text-white">Remote PLC Enable (-X0)</h2>
-                        <p class="text-xs text-slate-400 mt-1">Triggers master relay <span class="mono text-slate-200">-K0</span> to initiate the automated domino startup sequence.</p>
+                        <h2 class="text-base font-bold text-[#2c3e50]">Remote PLC Enable (-X0)</h2>
+                        <p class="text-xs text-slate-600 mt-1">Triggers master relay <span class="mono font-semibold text-slate-800">-K0</span> to initiate the automated domino startup sequence.</p>
                     </div>
                     <div class="mt-5 flex items-center gap-3">
-                        <button id="btn-plc-toggle" onclick="togglePLC()" class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all-300 cursor-pointer">
+                        <button id="btn-plc-toggle" onclick="togglePLC()" class="flex-1 py-2.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all-300 cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                             <span>Send PLC Enable</span>
                         </button>
-                        <button onclick="resetAllFaults()" class="py-3 px-3 rounded-xl font-medium text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all-300" title="Reset Tripped Breakers">
+                        <button onclick="resetAllFaults()" class="py-2.5 px-3 rounded-lg font-medium text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition-all-300 cursor-pointer" title="Reset Tripped Breakers">
                             Reset Breakers
                         </button>
                     </div>
                 </div>
 
                 <!-- Live Step Narrator -->
-                <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-lg">
+                <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between shadow-sm">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Real-Time Sequence Monitor</span>
-                        <span id="active-count" class="mono text-xs text-slate-400">0 / 8 Motors Running</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#2980b9]">Real-Time Sequence Monitor</span>
+                        <span id="active-count" class="mono text-xs font-semibold text-slate-600">0 / 8 Motors Running</span>
                     </div>
-                    <div id="narrator-box" class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4 my-auto">
-                        <p id="narrator-title" class="text-sm font-semibold text-white">System Idle — Waiting for PLC Signal</p>
-                        <p id="narrator-desc" class="text-xs text-slate-400 mt-1 leading-relaxed">
-                            Click <strong class="text-emerald-400">"Send PLC Enable"</strong> to energize Master Relay <strong>-K0</strong>. Watch how the 1-phase auxiliary motors start first, followed by the 3-phase main motors. You can also click any breaker (<strong>-Q5</strong> to <strong>-Q8</strong>) to simulate an overload trip!
+                    <div id="narrator-box" class="bg-slate-50 border border-slate-200 rounded-lg p-4 my-auto">
+                        <p id="narrator-title" class="text-sm font-bold text-[#2c3e50]">System Idle — Waiting for PLC Signal</p>
+                        <p id="narrator-desc" class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Click <strong class="text-emerald-700">"Send PLC Enable"</strong> to energize Master Relay <strong>-K0</strong>. Watch how the 1-phase auxiliary motors start first, followed by the 3-phase main motors. You can also click any breaker (<strong>-Q5</strong> to <strong>-Q8</strong>) to simulate an overload trip!
                         </p>
                     </div>
                     <!-- Progress Bar -->
@@ -242,59 +241,59 @@
                             <span>1~ Auxiliaries (-M9..12)</span>
                             <span>3~ Main Drives (-M5..8)</span>
                         </div>
-                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                            <div id="sequence-progress" class="h-full bg-gradient-to-r from-emerald-500 via-sky-400 to-indigo-500 transition-all-300" style="width: 0%"></div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="sequence-progress" class="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-600 transition-all-300" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Interactive Visual Schematic Diagram -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl overflow-hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-slate-800 pb-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-slate-200 pb-4">
                     <div>
-                        <h3 class="text-base font-bold text-white">Interactive Cascade Schematic & Power Flow</h3>
-                        <p class="text-xs text-slate-400">Click breakers <span class="mono text-amber-400">-Q5</span> through <span class="mono text-amber-400">-Q8</span> to test upstream/downstream fault interlocking.</p>
+                        <h3 class="text-base font-bold text-[#2c3e50]">Interactive Cascade Schematic & Power Flow</h3>
+                        <p class="text-xs text-slate-600">Click breakers <span class="mono font-semibold text-amber-700">-Q5</span> through <span class="mono font-semibold text-amber-700">-Q8</span> to test upstream/downstream fault interlocking.</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-4 text-xs">
-                        <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Energized / Running</span>
-                        <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span> De-energized</span>
-                        <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Tripped / Blocked</span>
+                    <div class="flex flex-wrap items-center gap-4 text-xs font-medium">
+                        <span class="flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Energized / Running</span>
+                        <span class="flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> De-energized</span>
+                        <span class="flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Tripped / Blocked</span>
                     </div>
                 </div>
 
                 <!-- Stage 1: Control & 1-Phase Motors (Page 3 Cols 0-5 & Page 2) -->
                 <div class="mb-8">
-                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-3 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-3 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                         Stage 1: Master Control & Single-Phase Auxiliary Motors (Page 2 & Page 3 Cols 0–5)
                     </div>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="stage1-grid">
                         <!-- Master Relay K0 Card -->
-                        <div id="card-k0" class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between transition-all-300">
+                        <div id="card-k0" class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300">
                             <div class="flex justify-between items-start">
                                 <div>
-                                    <span class="mono text-xs font-bold text-slate-400">COL 0–1</span>
-                                    <h4 class="text-sm font-bold text-white mt-0.5">Relay -K0</h4>
-                                    <p class="text-[11px] text-slate-400">Master Control Bus</p>
+                                    <span class="mono text-xs font-bold text-slate-500">COL 0–1</span>
+                                    <h4 class="text-sm font-bold text-[#2c3e50] mt-0.5">Relay -K0</h4>
+                                    <p class="text-[11px] text-slate-500">Master Control Bus</p>
                                 </div>
-                                <span id="status-k0" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-800 text-slate-400">OFF</span>
+                                <span id="status-k0" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">OFF</span>
                             </div>
                             
                             <!-- SVG Relay Symbol -->
                             <div class="my-4 flex justify-center">
                                 <svg class="w-24 h-20" viewBox="0 0 100 80">
                                     <!-- Input line -->
-                                    <line id="wire-plc-k0" x1="10" y1="40" x2="35" y2="40" stroke="#475569" stroke-width="2.5"/>
+                                    <line id="wire-plc-k0" x1="10" y1="40" x2="35" y2="40" stroke="#94a3b8" stroke-width="2.5"/>
                                     <!-- Coil Box -->
-                                    <rect id="coil-k0" x="35" y="25" width="30" height="30" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-                                    <text x="50" y="44" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace" font-weight="bold">-K0</text>
+                                    <rect id="coil-k0" x="35" y="25" width="30" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                                    <text x="50" y="44" text-anchor="middle" fill="#1e293b" font-size="11" font-family="monospace" font-weight="bold">-K0</text>
                                     <!-- Output line -->
-                                    <line id="wire-k0-out" x1="65" y1="40" x2="90" y2="40" stroke="#475569" stroke-width="2.5"/>
+                                    <line id="wire-k0-out" x1="65" y1="40" x2="90" y2="40" stroke="#94a3b8" stroke-width="2.5"/>
                                 </svg>
                             </div>
-                            <p class="text-[11px] text-slate-400 text-center">Enables 230V Control Bus</p>
+                            <p class="text-[11px] text-slate-500 text-center">Enables 230V Control Bus</p>
                         </div>
 
                         <!-- 1-Phase Motors Cards Generated via JS -->
@@ -303,7 +302,7 @@
 
                 <!-- Cascade Bridge Visual -->
                 <div class="flex items-center justify-center my-4">
-                    <div id="bridge-banner" class="px-4 py-2 rounded-full bg-slate-950 border border-slate-800 text-xs mono text-slate-400 flex items-center gap-2 transition-all-300">
+                    <div id="bridge-banner" class="px-4 py-2 rounded-full bg-slate-100 border border-slate-300 text-xs mono text-slate-600 flex items-center gap-2 transition-all-300">
                         <span>Cascade Interlock: Contact -K4 (13-14)</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
                         <span>Feeds 3-Phase Stage</span>
@@ -312,8 +311,8 @@
 
                 <!-- Stage 2: 3-Phase Main Motors (Page 1 & Page 3 Cols 6-9) -->
                 <div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-3 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#2980b9] mb-3 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#2980b9]"></span>
                         Stage 2: Three-Phase Main Drive Motors with Breaker Interlocks (Page 1 & Page 3 Cols 6–9)
                     </div>
                     
@@ -324,26 +323,17 @@
             </div>
 
             <!-- Embedded Schematic PDF Viewer Section -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 border-b border-slate-800 pb-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 border-b border-slate-200 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">Reference Document</span>
-                            <h3 class="text-base font-bold text-white">Original EPLAN Schematic Drawing (PDF)</h3>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-[#2980b9] border border-sky-200">Reference Document</span>
+                            <h3 class="text-base font-bold text-[#2c3e50]">Original EPLAN Schematic Drawing (PDF)</h3>
                         </div>
-                        <p class="text-xs text-slate-400 mt-1">
-                            Place <span class="mono text-slate-200">Motor Control.pdf</span> in the same GitHub repository folder as this HTML file.
-                        </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <!-- Local File Preview Button for Testing -->
-                        <label class="py-2 px-3 rounded-xl font-medium text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all-300 cursor-pointer flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                            <span>Load Local PDF</span>
-                            <input type="file" accept="application/pdf" class="hidden" onchange="loadLocalPDF(event)">
-                        </label>
                         <!-- Direct Open / Download Link for GitHub Pages -->
-                        <a id="pdf-download-link" href="./Motor Control.pdf" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl font-semibold text-xs bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/20 transition-all-300 flex items-center gap-1.5">
+                        <a id="pdf-download-link" href="./Motor Control.pdf" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-lg font-semibold text-xs bg-[#2c3e50] hover:bg-slate-700 text-white shadow-sm transition-all-300 flex items-center gap-1.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                             <span>Open Full PDF</span>
                         </a>
@@ -351,7 +341,7 @@
                 </div>
 
                 <!-- Responsive PDF Frame -->
-                <div class="relative w-full rounded-xl overflow-hidden border border-slate-800 bg-slate-950" style="height: 650px;">
+                <div class="relative w-full rounded-lg overflow-hidden border border-slate-300 bg-slate-100" style="height: 650px;">
                     <iframe id="schematic-pdf-frame" src="./Motor Control.pdf#view=FitH" class="w-full h-full border-0" title="Motor Control Schematic PDF"></iframe>
                 </div>
                 <p class="text-[11px] text-slate-500 mt-3 flex items-center justify-between">
@@ -364,7 +354,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800/80 py-4 px-6 text-center text-xs text-slate-500">
+    <footer class="max-w-7xl w-full mx-auto border-t border-slate-300 mt-8 py-5 px-6 text-center text-xs text-slate-600">
         &copy; 2026 Hoashalarajh Rajendran • Interactive Schematic Analysis (<span class="mono">IEC_bas003_sample_project</span>)
     </footer>
 
@@ -405,33 +395,33 @@
             stage1Motors.forEach(item => {
                 const card = document.createElement('div');
                 card.id = `card-${item.id}`;
-                card.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between transition-all-300';
+                card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300';
                 card.innerHTML = `
                     <div class="flex justify-between items-start">
                         <div>
-                            <span class="mono text-xs font-bold text-slate-400">${item.col}</span>
-                            <h4 class="text-sm font-bold text-white mt-0.5">${item.motor} <span class="text-xs font-normal text-amber-400">(1~)</span></h4>
-                            <p class="text-[11px] text-slate-400">${item.role}</p>
+                            <span class="mono text-xs font-bold text-slate-500">${item.col}</span>
+                            <h4 class="text-sm font-bold text-[#2c3e50] mt-0.5">${item.motor} <span class="text-xs font-semibold text-amber-600">(1~)</span></h4>
+                            <p class="text-[11px] text-slate-500">${item.role}</p>
                         </div>
-                        <span id="status-${item.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-800 text-slate-400">STOPPED</span>
+                        <span id="status-${item.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">STOPPED</span>
                     </div>
                     <div class="my-3 flex items-center justify-around">
                         <div class="text-center">
                             <span class="block text-[10px] mono text-slate-500">Breaker</span>
-                            <span class="mono text-xs font-semibold text-slate-300">${item.breaker}</span>
+                            <span class="mono text-xs font-semibold text-slate-700">${item.breaker}</span>
                         </div>
                         <!-- Motor Rotor SVG -->
-                        <div class="relative w-12 h-12 rounded-full border-2 border-slate-700 flex items-center justify-center bg-slate-900" id="ring-${item.id}">
-                            <svg id="rotor-${item.id}" class="w-7 h-7 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <div class="relative w-12 h-12 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white" id="ring-${item.id}">
+                            <svg id="rotor-${item.id}" class="w-7 h-7 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
                             </svg>
                         </div>
                         <div class="text-center">
                             <span class="block text-[10px] mono text-slate-500">Coil</span>
-                            <span class="mono text-xs font-semibold text-slate-300">${item.contactor}</span>
+                            <span class="mono text-xs font-semibold text-slate-700">${item.contactor}</span>
                         </div>
                     </div>
-                    <div class="text-[11px] text-slate-500 text-center mono border-t border-slate-800/80 pt-2">
+                    <div class="text-[11px] text-slate-500 text-center mono border-t border-slate-200 pt-2">
                         Interlock: Prev Contact
                     </div>
                 `;
@@ -442,27 +432,27 @@
             stage2Motors.forEach(item => {
                 const card = document.createElement('div');
                 card.id = `card-${item.id}`;
-                card.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between transition-all-300';
+                card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300';
                 card.innerHTML = `
                     <div class="flex justify-between items-start">
                         <div>
-                            <span class="mono text-xs font-bold text-slate-400">${item.col}</span>
-                            <h4 class="text-sm font-bold text-white mt-0.5">${item.motor} <span class="text-xs font-normal text-sky-400">(3~)</span></h4>
-                            <p class="text-[11px] text-slate-400">${item.role}</p>
+                            <span class="mono text-xs font-bold text-slate-500">${item.col}</span>
+                            <h4 class="text-sm font-bold text-[#2c3e50] mt-0.5">${item.motor} <span class="text-xs font-semibold text-[#2980b9]">(3~)</span></h4>
+                            <p class="text-[11px] text-slate-500">${item.role}</p>
                         </div>
-                        <span id="status-${item.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-800 text-slate-400">STOPPED</span>
+                        <span id="status-${item.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">STOPPED</span>
                     </div>
                     
                     <div class="my-4 flex items-center justify-between gap-2">
                         <!-- Interactive Breaker Switch -->
-                        <button onclick="toggleBreaker('${item.breaker}')" id="btn-brk-${item.breaker}" class="px-2.5 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/20 transition-all-300 text-left cursor-pointer" title="Click to simulate breaker trip">
-                            <span class="block text-[9px] uppercase tracking-wider opacity-80">MPCB (Click)</span>
+                        <button onclick="toggleBreaker('${item.breaker}')" id="btn-brk-${item.breaker}" class="px-2.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer" title="Click to simulate breaker trip">
+                            <span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">MPCB (Click)</span>
                             <span class="mono text-xs font-bold">${item.breaker}: ON</span>
                         </button>
 
                         <!-- 3-Phase Motor Rotor SVG -->
-                        <div class="relative w-14 h-14 rounded-full border-2 border-slate-700 flex items-center justify-center bg-slate-900" id="ring-${item.id}">
-                            <svg id="rotor-${item.id}" class="w-8 h-8 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <div class="relative w-14 h-14 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white" id="ring-${item.id}">
+                            <svg id="rotor-${item.id}" class="w-8 h-8 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                 <circle cx="12" cy="12" r="3" stroke-width="2"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4m0 12v4M2 12h4m12 0h4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M19.07 4.93l-2.83 2.83M7.76 16.24l-2.83 2.83"/>
                             </svg>
@@ -470,11 +460,11 @@
 
                         <div class="text-right">
                             <span class="block text-[10px] mono text-slate-500">Contactor</span>
-                            <span class="mono text-xs font-bold text-slate-300">${item.contactor}</span>
+                            <span class="mono text-xs font-bold text-slate-700">${item.contactor}</span>
                         </div>
                     </div>
 
-                    <div id="interlock-msg-${item.id}" class="text-[11px] text-slate-500 text-center mono border-t border-slate-800/80 pt-2">
+                    <div id="interlock-msg-${item.id}" class="text-[11px] text-slate-500 text-center mono border-t border-slate-200 pt-2">
                         Requires Prev + ${item.breaker} (13-14)
                     </div>
                 `;
@@ -491,15 +481,15 @@
             const badge = document.getElementById('plc-badge');
 
             if (plcEnabled) {
-                btn.className = 'flex-1 py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-red-500 hover:bg-red-400 text-white shadow-lg shadow-red-500/20 transition-all-300 cursor-pointer';
+                btn.className = 'flex-1 py-2.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white shadow-sm transition-all-300 cursor-pointer';
                 btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span>Stop PLC Signal</span>`;
-                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300';
                 badge.textContent = 'ENABLED (230V)';
                 runCascadeSequence();
             } else {
-                btn.className = 'flex-1 py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all-300 cursor-pointer';
+                btn.className = 'flex-1 py-2.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all-300 cursor-pointer';
                 btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>Send PLC Enable</span>`;
-                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300';
                 badge.textContent = 'STANDBY';
                 shutdownAll();
             }
@@ -511,11 +501,11 @@
             const btn = document.getElementById(`btn-brk-${brkName}`);
             
             if (breakersHealthy[brkName]) {
-                btn.className = 'px-2.5 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/20 transition-all-300 text-left cursor-pointer';
-                btn.innerHTML = `<span class="block text-[9px] uppercase tracking-wider opacity-80">MPCB (Click)</span><span class="mono text-xs font-bold">${brkName}: ON</span>`;
+                btn.className = 'px-2.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer';
+                btn.innerHTML = `<span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">MPCB (Click)</span><span class="mono text-xs font-bold">${brkName}: ON</span>`;
             } else {
-                btn.className = 'px-2.5 py-2 rounded-lg bg-red-500/20 border border-red-500/50 text-red-400 hover:bg-red-500/30 transition-all-300 text-left cursor-pointer';
-                btn.innerHTML = `<span class="block text-[9px] uppercase tracking-wider opacity-80">TRIPPED!</span><span class="mono text-xs font-bold">${brkName}: OFF</span>`;
+                btn.className = 'px-2.5 py-2 rounded-lg bg-red-50 border border-red-300 text-red-700 hover:bg-red-100 transition-all-300 text-left cursor-pointer';
+                btn.innerHTML = `<span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">TRIPPED!</span><span class="mono text-xs font-bold">${brkName}: OFF</span>`;
             }
 
             // Re-evaluate cascade immediately if PLC is running
@@ -590,11 +580,11 @@
             descEl.textContent = desc;
 
             if (isFault) {
-                titleEl.className = 'text-sm font-semibold text-red-400';
-                box.className = 'bg-red-950/30 border border-red-500/40 rounded-xl p-4 my-auto transition-all-300';
+                titleEl.className = 'text-sm font-bold text-red-700';
+                box.className = 'bg-red-50 border border-red-300 rounded-lg p-4 my-auto transition-all-300';
             } else {
-                titleEl.className = 'text-sm font-semibold text-white';
-                box.className = 'bg-slate-950/70 border border-slate-800/80 rounded-xl p-4 my-auto transition-all-300';
+                titleEl.className = 'text-sm font-bold text-[#2c3e50]';
+                box.className = 'bg-slate-50 border border-slate-200 rounded-lg p-4 my-auto transition-all-300';
             }
         }
 
@@ -608,15 +598,15 @@
             const wireOut = document.getElementById('wire-k0-out');
 
             if (energizedState.k0) {
-                cardK0.className = 'bg-emerald-950/20 border border-emerald-500/50 rounded-xl p-4 flex flex-col justify-between transition-all-300 shadow-md shadow-emerald-500/5';
-                statusK0.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-emerald-500/20 text-emerald-400';
+                cardK0.className = 'bg-emerald-50 border border-emerald-400 rounded-xl p-4 flex flex-col justify-between transition-all-300 shadow-sm';
+                statusK0.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-emerald-100 text-emerald-800 border border-emerald-300';
                 statusK0.textContent = 'ENERGIZED';
-                coilK0.setAttribute('stroke', '#10b981');
+                coilK0.setAttribute('stroke', '#059669');
                 wireIn.setAttribute('class', 'wire-energized');
                 wireOut.setAttribute('class', 'wire-energized');
             } else {
-                cardK0.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between transition-all-300';
-                statusK0.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-800 text-slate-400';
+                cardK0.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300';
+                statusK0.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600';
                 statusK0.textContent = 'OFF';
                 coilK0.setAttribute('stroke', '#64748b');
                 wireIn.removeAttribute('class');
@@ -626,9 +616,9 @@
             // Cascade Bridge Banner
             const bridge = document.getElementById('bridge-banner');
             if (energizedState.k4) {
-                bridge.className = 'px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/40 text-xs mono text-emerald-400 flex items-center gap-2 transition-all-300';
+                bridge.className = 'px-4 py-2 rounded-full bg-emerald-50 border border-emerald-400 text-xs font-semibold mono text-emerald-800 flex items-center gap-2 transition-all-300';
             } else {
-                bridge.className = 'px-4 py-2 rounded-full bg-slate-950 border border-slate-800 text-xs mono text-slate-400 flex items-center gap-2 transition-all-300';
+                bridge.className = 'px-4 py-2 rounded-full bg-slate-100 border border-slate-300 text-xs mono text-slate-600 flex items-center gap-2 transition-all-300';
             }
 
             // Motors K1-K8
@@ -646,23 +636,23 @@
                 const isTripped = m.breaker.startsWith('-Q') && !breakersHealthy[m.breaker];
 
                 if (isTripped) {
-                    card.className = 'bg-red-950/20 border border-red-500/50 rounded-xl p-4 flex flex-col justify-between transition-all-300';
-                    status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-red-500/20 text-red-400';
+                    card.className = 'bg-red-50 border border-red-400 rounded-xl p-4 flex flex-col justify-between transition-all-300';
+                    status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-red-100 text-red-800 border border-red-300';
                     status.textContent = 'FAULT / TRIP';
-                    ring.className = 'relative w-14 h-14 rounded-full border-2 border-red-500/60 flex items-center justify-center bg-slate-900';
-                    rotor.setAttribute('class', 'w-8 h-8 text-red-500');
+                    ring.className = 'relative w-14 h-14 rounded-full border-2 border-red-500 flex items-center justify-center bg-white';
+                    rotor.setAttribute('class', 'w-8 h-8 text-red-600');
                 } else if (isRunning) {
-                    card.className = 'bg-emerald-950/20 border border-emerald-500/50 rounded-xl p-4 flex flex-col justify-between transition-all-300 shadow-md shadow-emerald-500/5';
-                    status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-emerald-500/20 text-emerald-400';
+                    card.className = 'bg-emerald-50 border border-emerald-400 rounded-xl p-4 flex flex-col justify-between transition-all-300 shadow-sm';
+                    status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-emerald-100 text-emerald-800 border border-emerald-300';
                     status.textContent = 'RUNNING';
-                    ring.className = `relative ${m.breaker.startsWith('-Q') ? 'w-14 h-14' : 'w-12 h-12'} rounded-full border-2 border-emerald-400 flex items-center justify-center bg-emerald-950/40`;
-                    rotor.setAttribute('class', `${m.breaker.startsWith('-Q') ? 'w-8 h-8' : 'w-7 h-7'} text-emerald-400 motor-spinning`);
+                    ring.className = `relative ${m.breaker.startsWith('-Q') ? 'w-14 h-14' : 'w-12 h-12'} rounded-full border-2 border-emerald-500 flex items-center justify-center bg-white`;
+                    rotor.setAttribute('class', `${m.breaker.startsWith('-Q') ? 'w-8 h-8' : 'w-7 h-7'} text-emerald-600 motor-spinning`);
                 } else {
-                    card.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between transition-all-300';
-                    status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-800 text-slate-400';
+                    card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300';
+                    status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600';
                     status.textContent = 'STOPPED';
-                    ring.className = `relative ${m.breaker.startsWith('-Q') ? 'w-14 h-14' : 'w-12 h-12'} rounded-full border-2 border-slate-700 flex items-center justify-center bg-slate-900`;
-                    rotor.setAttribute('class', `${m.breaker.startsWith('-Q') ? 'w-8 h-8' : 'w-7 h-7'} text-slate-500`);
+                    ring.className = `relative ${m.breaker.startsWith('-Q') ? 'w-14 h-14' : 'w-12 h-12'} rounded-full border-2 border-slate-300 flex items-center justify-center bg-white`;
+                    rotor.setAttribute('class', `${m.breaker.startsWith('-Q') ? 'w-8 h-8' : 'w-7 h-7'} text-slate-400`);
                 }
             });
 
@@ -671,16 +661,6 @@
             const pct = Math.round((totalActiveSteps / 9) * 100);
             document.getElementById('sequence-progress').style.width = `${pct}%`;
             document.getElementById('active-count').textContent = `${runningCount} / 8 Motors Running`;
-        }
-
-        // Load a local PDF file for instant previewing
-        function loadLocalPDF(event) {
-            const file = event.target.files[0];
-            if (file && file.type === 'application/pdf') {
-                const fileURL = URL.createObjectURL(file);
-                document.getElementById('schematic-pdf-frame').src = fileURL + '#view=FitH';
-                document.getElementById('pdf-download-link').href = fileURL;
-            }
         }
 
         // Boot
