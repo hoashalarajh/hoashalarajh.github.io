@@ -151,6 +151,19 @@
             width: 100%;
             touch-action: manipulation;
         }
+
+        /* SCADA Panel & Subtle Pulse Styling */
+        .scada-panel {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        .scada-led-green {
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+        }
+        .scada-led-red {
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-sky-200 selection:text-slate-900">
@@ -185,20 +198,24 @@
 
     <!-- Project Title Header -->
     <header class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
-        <div class="border-b-2 border-[#2c3e50] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-[#2c3e50] flex items-center justify-center text-white shadow-sm">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                    </svg>
+        <div class="border-b-2 border-[#2c3e50] pb-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-[#1e293b] to-[#334155] border border-slate-600 flex items-center justify-center text-sky-400 shadow-sm">
+                    <i class="fa-solid fa-industry text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-[#2c3e50] tracking-tight">Industrial Motor Control System</h1>
-                    <p class="text-xs text-slate-600">IEC EPLAN Schematic & Charcoal Ash Conveyor Line Digital Twin</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-bold text-[#2c3e50] tracking-tight">Industrial Motor Control &amp; SCADA HMI</h1>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-800 text-sky-300 border border-slate-700">IEC 81346 / EPLAN P8</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-0.5">Automated Charcoal Ash Handling &amp; 4-Stage Belt Conveyor Cascade Digital Twin</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2 text-xs">
-                <span class="px-2.5 py-1 rounded-md bg-slate-200/80 text-slate-700 font-semibold mono">PROCESS: CHARCOAL ASH HANDLING</span>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] mono">
+                <span class="px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> BUS: 400V 3~ / 230V 1~
+                </span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-100 font-semibold">UNIT: ASH-LINE-01</span>
             </div>
         </div>
     </header>
@@ -212,114 +229,183 @@
             <!-- Top Control & Status Banner -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <!-- PLC Command Card -->
-                <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between shadow-sm">
+                <div class="scada-panel rounded-xl p-5 flex flex-col justify-between border-t-4 border-t-emerald-600">
                     <div>
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">See: Page 3 • Column 0 of Ref Doc</span>
-                            <span id="plc-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300">STANDBY</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mono">PLC I/O • PG 3 COL 0</span>
+                            <span id="plc-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-slate-200 text-slate-700 border border-slate-300">STANDBY</span>
                         </div>
-                        <h2 class="text-base font-bold text-[#2c3e50]">Remote PLC Enable (-X0)</h2>
-                        <p class="text-xs text-slate-600 mt-1">Triggers master relay <span class="mono font-semibold text-slate-800">-K0</span> to initiate the automated domino startup sequence across the ash line.</p>
+                        <h2 class="text-base font-bold text-[#2c3e50]">Master PLC Enable (<span class="mono">-X0</span>)</h2>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Energizes master control relay <span class="mono font-semibold text-slate-800">-K0</span> to initiate the sequential interlock startup across Stage 1 auxiliaries and Stage 2 conveyors.</p>
                     </div>
-                    <div class="mt-5 flex items-center gap-3">
+                    <div class="mt-5 flex items-center gap-2.5">
                         <button id="btn-plc-toggle" onclick="togglePLC()" class="flex-1 py-2.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all-300 cursor-pointer">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            <span>Send PLC Enable</span>
+                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span class="pointer-events-none">Send PLC Enable</span>
                         </button>
-                        <button onclick="resetAllFaults()" class="py-2.5 px-3 rounded-lg font-medium text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition-all-300 cursor-pointer" title="Reset Tripped Breakers">
+                        <button onclick="resetAllFaults()" class="py-2.5 px-3.5 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 shadow-sm transition-all-300 cursor-pointer" title="Reset All Tripped Motor Protection Breakers">
                             Reset Breakers
                         </button>
                     </div>
                 </div>
 
                 <!-- Live Step Narrator -->
-                <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between shadow-sm">
+                <div class="lg:col-span-2 scada-panel rounded-xl p-5 flex flex-col justify-between border-t-4 border-t-[#2980b9]">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-[#2980b9]">Real-Time Sequence Monitor</span>
-                        <span id="active-count" class="mono text-xs font-semibold text-slate-600">0 / 8 Motors Running</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#2980b9] mono">PLC Sequence &amp; Interlock Diagnostics</span>
+                        <span id="active-count" class="mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200/80 text-slate-700">0 / 8 Motors Running</span>
                     </div>
-                    <div id="narrator-box" class="bg-slate-50 border border-slate-200 rounded-lg p-4 my-auto">
-                        <p id="narrator-title" class="text-sm font-bold text-[#2c3e50]">System Idle — Waiting for PLC Signal</p>
+                    <div id="narrator-box" class="bg-white border border-slate-200 rounded-lg p-3.5 my-auto shadow-inner">
+                        <p id="narrator-title" class="text-sm font-bold text-[#2c3e50]">System Idle — Waiting for PLC Enable Signal (-X0)</p>
                         <p id="narrator-desc" class="text-xs text-slate-600 mt-1 leading-relaxed">
-                            Click <strong class="text-emerald-700">"Send PLC Enable"</strong> to energize Master Relay <strong>-K0</strong>. Watch how the 1-phase environmental &amp; feeder auxiliaries (<strong>-M9</strong> to <strong>-M12</strong>) prepare the line first, followed by the 3-phase belt conveyors (<strong>-M5</strong> to <strong>-M8</strong>) transporting charcoal ash to the storage silo.
+                            Click <strong class="text-emerald-700">"Send PLC Enable"</strong> to energize Master Relay <strong>-K0</strong>. Stage 1 auxiliaries (<strong>-M9</strong> to <strong>-M12</strong>) prepare cooling, baghouse suction, and sifting before Stage 2 conveyors (<strong>-M5</strong> to <strong>-M8</strong>) transport charcoal ash to the storage silo.
                         </p>
                     </div>
                     <!-- Progress Bar -->
                     <div class="mt-4">
-                        <div class="flex justify-between text-[11px] text-slate-500 mb-1 mono">
+                        <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1 mono">
                             <span>-K0 (Master)</span>
-                            <span>1~ Aux &amp; Feeders (-M9..12)</span>
-                            <span>3~ Ash Conveyors (-M5..8)</span>
+                            <span>Stage 1: 1~ Aux (-M9..-M12)</span>
+                            <span>Stage 2: 3~ Conveyors (-M5..-M8)</span>
                         </div>
-                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden border border-slate-300/70">
                             <div id="sequence-progress" class="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-600 transition-all-300" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- NEW: LIVE INDUSTRIAL PRODUCTION LINE VISUALIZATION (CHARCOAL ASH CONVEYOR SYSTEM) -->
-            <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 border-b border-slate-200 pb-4">
+            <!-- LIVE INDUSTRIAL PRODUCTION LINE VISUALIZATION (CHARCOAL ASH CONVEYOR SYSTEM) -->
+            <div class="scada-panel rounded-xl overflow-hidden border border-slate-300">
+                <!-- Dark Industrial SCADA Header Bar -->
+                <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-4 sm:px-6 py-3.5 border-b border-slate-700 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">LIVE PLANT HMI</span>
-                            <h3 class="text-base font-bold text-[#2c3e50]">Charcoal Ash Handling &amp; Conveyor Production Line</h3>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 mono">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> SCADA HMI • LIVE MIMIC
+                            </span>
+                            <h3 class="text-base font-bold text-white tracking-tight">Charcoal Ash Handling &amp; Conveyor Production Line</h3>
                         </div>
-                        <p class="text-xs text-slate-600 mt-0.5">
-                            Real-time material transport visualization: Boiler Ash Hopper &rarr; Cooling/Dust Extraction &amp; Rotary Sifter (<span class="mono font-semibold text-amber-700">-M9..-M12</span>) &rarr; 4-Stage Belt Conveyor Cascade (<span class="mono font-semibold text-[#2980b9]">-M5..-M8</span>) &rarr; Storage Silo.
+                        <p class="text-xs text-slate-300 mt-0.5">
+                            Boiler Hopper &rarr; Cooling/Baghouse Extraction &amp; Rotary Sifter (<span class="mono font-semibold text-amber-300">-M9..-M12</span>) &rarr; 4-Stage Belt Conveyors (<span class="mono font-semibold text-sky-300">-M5..-M8</span>) &rarr; Storage Silo
                         </p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="emptySilo()" class="py-1.5 px-3 rounded-lg font-semibold text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition-all-300 cursor-pointer flex items-center gap-1.5" title="Discharge collected charcoal ash from storage silo">
-                            <i class="fa-solid fa-truck-ramp-box text-slate-600"></i>
-                            <span>Discharge Silo</span>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-600 text-xs flex items-center gap-2" title="Total charcoal ash silo discharges since interface load">
+                            <i class="fa-solid fa-clipboard-check text-sky-400"></i>
+                            <span class="text-slate-300 font-medium">Silos Discharged:</span>
+                            <span id="hmi-discharged-count" class="mono font-bold text-white">0</span>
+                        </div>
+                        <button onclick="emptySilo()" class="py-1.5 px-3.5 rounded-lg font-semibold text-xs bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 shadow-sm transition-all-300 cursor-pointer flex items-center gap-1.5" title="Discharge collected charcoal ash from storage silo">
+                            <i class="fa-solid fa-truck-ramp-box text-amber-300 pointer-events-none"></i>
+                            <span class="pointer-events-none">Discharge Silo</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Live Plant Telemetry Strip -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-                    <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center justify-between">
-                        <div>
-                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Ash Throughput</span>
-                            <span id="telemetry-throughput" class="mono text-sm font-bold text-[#2c3e50]">0.0 kg/min</span>
+                <div class="p-4 sm:p-6">
+                    <!-- Live Plant Telemetry Strip -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                        <div class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm">
+                            <div>
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mono">Ash Mass Flow</span>
+                                <span id="telemetry-throughput" class="mono text-sm font-bold text-[#2c3e50]">0.0 kg/min</span>
+                            </div>
+                            <div class="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600">
+                                <i class="fa-solid fa-gauge-high text-sm"></i>
+                            </div>
                         </div>
-                        <i class="fa-solid fa-conveyor-belt text-slate-400 text-base"></i>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center justify-between">
-                        <div>
-                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Dust Extraction</span>
-                            <span id="telemetry-suction" class="mono text-sm font-bold text-slate-600">0 Pa (OFF)</span>
+                        <div class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm">
+                            <div>
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mono">Baghouse Suction</span>
+                                <span id="telemetry-suction" class="mono text-sm font-bold text-slate-600">0 Pa (OFF)</span>
+                            </div>
+                            <div class="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+                                <i class="fa-solid fa-wind text-sm"></i>
+                            </div>
                         </div>
-                        <i class="fa-solid fa-wind text-sky-500 text-base"></i>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center justify-between">
-                        <div>
-                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Silo Collected</span>
-                            <span id="telemetry-silo" class="mono text-sm font-bold text-[#2c3e50]">0.0 kg (0%)</span>
+                        <div id="telemetry-silo-card" class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm transition-all-300">
+                            <div>
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mono">Silo Inventory</span>
+                                <span id="telemetry-silo" class="mono text-sm font-bold text-[#2c3e50]">42.0 kg (8%)</span>
+                                <span id="telemetry-silo-discharged" class="block mono text-[10px] font-semibold text-slate-500 mt-0.5">Discharged: 0 silos</span>
+                            </div>
+                            <div class="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center">
+                                <i id="telemetry-silo-icon" class="fa-solid fa-database text-amber-600 text-sm"></i>
+                            </div>
                         </div>
-                        <i class="fa-solid fa-database text-amber-600 text-base"></i>
-                    </div>
-                    <div id="telemetry-chute-card" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center justify-between">
-                        <div>
-                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Transfer Chutes</span>
-                            <span id="telemetry-chutes" class="mono text-sm font-bold text-emerald-700">CLEAR</span>
+                        <div id="telemetry-chute-card" class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm transition-all-300">
+                            <div>
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mono">Transfer Chutes</span>
+                                <span id="telemetry-chutes" class="mono text-sm font-bold text-emerald-700">CLEAR</span>
+                            </div>
+                            <div class="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+                                <i id="telemetry-chute-icon" class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+                            </div>
                         </div>
-                        <i id="telemetry-chute-icon" class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
                     </div>
-                </div>
 
-                <!-- Interactive HTML5 Canvas for Real-Time Production Line -->
-                <div id="plant-canvas-wrapper" class="relative w-full rounded-xl overflow-hidden border border-slate-300 bg-slate-900 shadow-inner">
-                    <canvas id="plant-canvas"></canvas>
-                </div>
+                    <!-- Smart HMI Operator Assistant Panel -->
+                    <div id="smart-hmi-panel" class="mb-4 rounded-xl border border-slate-300 bg-white p-4 shadow-sm transition-all-300">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                            <div class="flex items-start gap-3">
+                                <div id="smart-hmi-icon-wrap" class="w-9 h-9 rounded-lg bg-sky-100 text-[#2980b9] border border-sky-200 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i id="smart-hmi-icon" class="fa-solid fa-robot text-base"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span id="smart-hmi-badge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-[#2980b9] border border-sky-200 mono">SMART HMI ASSISTANT</span>
+                                        <span id="smart-hmi-location" class="mono text-xs font-bold text-slate-700">All Conveyor Transfer Points Nominal</span>
+                                    </div>
+                                    <p id="smart-hmi-message" class="text-xs text-slate-600">
+                                        Monitoring motor currents, breaker interlocks, and charcoal ash flow across <span class="mono font-semibold">-M5</span> to <span class="mono font-semibold">-M12</span>.
+                                    </p>
+                                    <p id="smart-hmi-recommendation" class="hidden text-xs font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-lg px-3 py-1.5 mt-1.5"></p>
+                                    <!-- Live Dispatch & Alarm Status Badges -->
+                                    <div id="smart-hmi-dispatch-status" class="hidden flex-wrap items-center gap-2 pt-1"></div>
+                                </div>
+                            </div>
+                            <div id="smart-hmi-actions" class="hidden flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" id="btn-send-crew" onclick="sendManualCrew()" class="py-2 px-3.5 rounded-lg font-semibold text-xs bg-amber-600 hover:bg-amber-700 active:scale-95 text-white shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-helmet-safety pointer-events-none"></i>
+                                    <span id="btn-send-crew-text" class="pointer-events-none">Send Crew (Ash Removal)</span>
+                                </button>
+                                <button type="button" id="btn-alarm-electrical" onclick="alarmElectricalTeam()" class="py-2 px-3.5 rounded-lg font-semibold text-xs bg-rose-600 hover:bg-rose-700 active:scale-95 text-white shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt pointer-events-none"></i>
+                                    <span id="btn-alarm-electrical-text" class="pointer-events-none">Alarm Electrical Team</span>
+                                </button>
+                                <button type="button" id="btn-smart-discharge" onclick="emptySilo()" class="hidden py-2 px-3.5 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-md ring-2 ring-emerald-300 transition-all duration-150 cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-truck-ramp-box pointer-events-none"></i>
+                                    <span class="pointer-events-none">Discharge Silo Now</span>
+                                </button>
+                                <button type="button" id="btn-smart-reset" onclick="resetActiveTrippedBreaker()" class="py-2 px-3 rounded-lg font-semibold text-xs bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 border border-slate-300 shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate-right text-emerald-600 pointer-events-none"></i>
+                                    <span class="pointer-events-none">Reset Breaker</span>
+                                </button>
+                            </div>
+                        </div>
 
-                <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500">
-                    <span>
-                        <strong class="text-slate-700">Interactive Controls:</strong> Tap/click any breaker (<span class="mono font-semibold text-amber-700">-Q5</span> to <span class="mono font-semibold text-amber-700">-Q8</span>) directly on the conveyor line to simulate an overload trip and observe upstream charcoal ash pile-up.
-                    </span>
-                    <span class="mono text-slate-500">Hover / Tap any motor for EPLAN details</span>
+                        <!-- Operator Action & Event Audit Log -->
+                        <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] mono">
+                            <div class="flex items-center gap-2 text-slate-600 overflow-hidden">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 text-[10px] font-bold shrink-0">HMI LOG</span>
+                                <span id="hmi-last-event" class="truncate text-slate-700 font-medium">System initialized — Ready for operator command.</span>
+                            </div>
+                            <span class="text-slate-400 shrink-0">SCADA V2.4 • AUTO-DIAG</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive HTML5 Canvas for Real-Time Production Line -->
+                    <div id="plant-canvas-wrapper" class="relative w-full rounded-xl overflow-hidden border-2 border-slate-700 bg-slate-950 shadow-md">
+                        <canvas id="plant-canvas"></canvas>
+                    </div>
+
+                    <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-600">
+                        <span>
+                            <strong class="text-slate-800">Interactive Field Controls:</strong> Click any field breaker switch (<span class="mono font-bold text-amber-700">-Q5</span> to <span class="mono font-bold text-amber-700">-Q8</span>) on the conveyor stanchions to simulate an overload trip and trigger Smart HMI diagnostics.
+                        </span>
+                        <span class="mono text-slate-500">Hover any motor, gear drive, or breaker for IEC specs</span>
+                    </div>
                 </div>
             </div>
 
@@ -359,12 +445,9 @@
                             <!-- SVG Relay Symbol -->
                             <div class="my-4 flex justify-center">
                                 <svg class="w-24 h-20" viewBox="0 0 100 80">
-                                    <!-- Input line -->
                                     <line id="wire-plc-k0" x1="10" y1="40" x2="35" y2="40" stroke="#94a3b8" stroke-width="2.5"/>
-                                    <!-- Coil Box -->
                                     <rect id="coil-k0" x="35" y="25" width="30" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
                                     <text x="50" y="44" text-anchor="middle" fill="#1e293b" font-size="11" font-family="monospace" font-weight="bold">-K0</text>
-                                    <!-- Output line -->
                                     <line id="wire-k0-out" x1="65" y1="40" x2="90" y2="40" stroke="#94a3b8" stroke-width="2.5"/>
                                 </svg>
                             </div>
@@ -407,7 +490,6 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <!-- Direct Open / Download Link for GitHub Pages -->
                         <a id="pdf-download-link" href="./Motor Control.pdf" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-lg font-semibold text-xs bg-[#2c3e50] hover:bg-slate-700 text-white shadow-sm transition-all-300 flex items-center gap-1.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                             <span>Open Full PDF</span>
@@ -468,52 +550,64 @@
         // PRODUCTION LINE DIGITAL TWIN SIMULATION STATE (CHARCOAL ASH CONVEYORS)
         // =========================================================================
         const LOGICAL_W = 1160;
-        const LOGICAL_H = 460;
+        const LOGICAL_H = 480;
 
         // Conveyor geometry definitions (matching -M5, -M6, -M7, -M8)
         const conveyors = [
             {
                 id: 'k5', motor: '-M5', breaker: '-Q5', contactor: '-K5', label: 'BELT 1',
-                x1: 205, y1: 282, x2: 385, y2: 266, radius: 13,
+                x1: 205, y1: 286, x2: 385, y2: 270, radius: 13,
                 beltOffset: 0, wheelAngle: 0, speed: 0, targetSpeed: 58
             },
             {
                 id: 'k6', motor: '-M6', breaker: '-Q6', contactor: '-K6', label: 'BELT 2',
-                x1: 405, y1: 308, x2: 585, y2: 292, radius: 13,
+                x1: 405, y1: 312, x2: 585, y2: 296, radius: 13,
                 beltOffset: 0, wheelAngle: 0, speed: 0, targetSpeed: 58
             },
             {
                 id: 'k7', motor: '-M7', breaker: '-Q7', contactor: '-K7', label: 'BELT 3',
-                x1: 605, y1: 334, x2: 785, y2: 318, radius: 13,
+                x1: 605, y1: 338, x2: 785, y2: 322, radius: 13,
                 beltOffset: 0, wheelAngle: 0, speed: 0, targetSpeed: 58
             },
             {
                 id: 'k8', motor: '-M8', breaker: '-Q8', contactor: '-K8', label: 'BELT 4',
-                x1: 805, y1: 360, x2: 985, y2: 344, radius: 13,
+                x1: 805, y1: 364, x2: 985, y2: 348, radius: 13,
                 beltOffset: 0, wheelAngle: 0, speed: 0, targetSpeed: 58
             }
         ];
 
         // Charcoal ash particles moving through the line
-        // state: 'hopper_drop' | 'belt' | 'chute_fall' | 'silo_fall'
         let ashParticles = [];
         let dustParticles = [];
         let coolingStreams = [];
-        let chuteBuildup = [0, 0, 0]; // Accumulation at Chute 1 (M5->M6), Chute 2 (M6->M7), Chute 3 (M7->M8)
-        let siloMassKg = 42.0; // Initial nominal ash in silo
+        // Accumulation at each conveyor intake:
+        // [0]: Belt 1 Inlet (-M5/-Q5), [1]: Chute 1 (-M6/-Q6), [2]: Chute 2 (-M7/-Q7), [3]: Chute 3 (-M8/-Q8)
+        let intakeBuildup = [0, 0, 0, 0];
+        let pileupLatched = [false, false, false, false];
+        let crewSent = [false, false, false, false];
+        let crewCleared = [false, false, false, false];
+        let electricalAlarmed = [false, false, false, false];
+        let activePileupIdx = -1;
+        let lastHmiRenderSignature = '';
+        let siloMassKg = 42.0;
         const SILO_CAPACITY_KG = 500.0;
+        let silosDischargedCount = 0;
         let feedSpawnTimer = 0;
         let lastFrameTime = 0;
+        let rotorPhase = 0;
+        let sifterPhase = 0;
 
-        // Auxiliary animation angles
-        let airlockAngle = 0;      // -M11
-        let coolingFanAngle = 0;   // -M9
-        let exhaustFanAngle = 0;   // -M10
-        let sifterPhase = 0;       // -M12
-
-        // Interactive pointer/hover state on Canvas
-        let hoveredHitbox = null;
+        // Interactive canvas hitboxes & hover state
         let interactiveHitboxes = [];
+        let hoveredItem = null;
+
+        function logHmiEvent(text) {
+            const el = document.getElementById('hmi-last-event');
+            if (!el) return;
+            const now = new Date();
+            const ts = now.toTimeString().slice(0, 8);
+            el.textContent = `[${ts}] ${text}`;
+        }
 
         // Initialize UI Cards
         function initCards() {
@@ -527,17 +621,16 @@
                         <div>
                             <span class="mono text-xs font-bold text-slate-500">${item.col}</span>
                             <h4 class="text-sm font-bold text-[#2c3e50] mt-0.5">${item.motor} <span class="text-xs font-semibold text-amber-600">(1~)</span></h4>
-                            <p class="text-[11px] font-medium text-slate-600">${item.role}</p>
+                            <p class="text-xs font-semibold text-slate-700">${item.role}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${item.detail}</p>
                         </div>
                         <span id="status-${item.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">STOPPED</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 mt-1.5 leading-snug">${item.detail}</p>
                     <div class="my-3 flex items-center justify-around">
                         <div class="text-center">
                             <span class="block text-[10px] mono text-slate-500">Breaker</span>
                             <span class="mono text-xs font-semibold text-slate-700">${item.breaker}</span>
                         </div>
-                        <!-- Motor Rotor SVG -->
                         <div class="relative w-12 h-12 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white" id="ring-${item.id}">
                             <svg id="rotor-${item.id}" class="w-7 h-7 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
@@ -565,20 +658,18 @@
                         <div>
                             <span class="mono text-xs font-bold text-slate-500">${item.col}</span>
                             <h4 class="text-sm font-bold text-[#2c3e50] mt-0.5">${item.motor} <span class="text-xs font-semibold text-[#2980b9]">(3~)</span></h4>
-                            <p class="text-[11px] font-medium text-slate-600">${item.role}</p>
+                            <p class="text-xs font-semibold text-slate-700">${item.role}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${item.detail}</p>
                         </div>
                         <span id="status-${item.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">STOPPED</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 mt-1.5 leading-snug">${item.detail}</p>
                     
-                    <div class="my-3 flex items-center justify-between gap-2">
-                        <!-- Interactive Breaker Switch -->
+                    <div class="my-4 flex items-center justify-between gap-2">
                         <button onclick="toggleBreaker('${item.breaker}')" id="btn-brk-${item.breaker}" class="px-2.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer" title="Click to simulate breaker trip">
                             <span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">MPCB (Click)</span>
                             <span class="mono text-xs font-bold">${item.breaker}: ON</span>
                         </button>
 
-                        <!-- 3-Phase Motor Rotor SVG -->
                         <div class="relative w-14 h-14 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white" id="ring-${item.id}">
                             <svg id="rotor-${item.id}" class="w-8 h-8 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                 <circle cx="12" cy="12" r="3" stroke-width="2"/>
@@ -610,15 +701,17 @@
 
             if (plcEnabled) {
                 btn.className = 'flex-1 py-2.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white shadow-sm transition-all-300 cursor-pointer';
-                btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span>Stop PLC Signal</span>`;
-                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300';
+                btn.innerHTML = `<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="pointer-events-none">Stop PLC Signal</span>`;
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-emerald-100 text-emerald-800 border border-emerald-300';
                 badge.textContent = 'ENABLED (230V)';
+                logHmiEvent('PLC Enable (-X0) energized — Sequential cascade startup initiated.');
                 runCascadeSequence();
             } else {
                 btn.className = 'flex-1 py-2.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all-300 cursor-pointer';
-                btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>Send PLC Enable</span>`;
-                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300';
+                btn.innerHTML = `<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="pointer-events-none">Send PLC Enable</span>`;
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-slate-200 text-slate-700 border border-slate-300';
                 badge.textContent = 'STANDBY';
+                logHmiEvent('PLC Enable (-X0) removed — Master relay -K0 dropped out.');
                 shutdownAll();
             }
         }
@@ -627,19 +720,37 @@
         function toggleBreaker(brkName) {
             breakersHealthy[brkName] = !breakersHealthy[brkName];
             const btn = document.getElementById(`btn-brk-${brkName}`);
-            
+            const idxMap = { '-Q5': 0, '-Q6': 1, '-Q7': 2, '-Q8': 3 };
+            const bIdx = idxMap[brkName];
+
             if (breakersHealthy[brkName]) {
                 btn.className = 'px-2.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer';
                 btn.innerHTML = `<span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">MPCB (Click)</span><span class="mono text-xs font-bold">${brkName}: ON</span>`;
+                if (bIdx !== undefined) {
+                    pileupLatched[bIdx] = false;
+                    crewSent[bIdx] = false;
+                    crewCleared[bIdx] = false;
+                    electricalAlarmed[bIdx] = false;
+                }
+                logHmiEvent(`Breaker ${brkName} reset to CLOSED (ON) — Interlock path restored.`);
             } else {
                 btn.className = 'px-2.5 py-2 rounded-lg bg-red-50 border border-red-300 text-red-700 hover:bg-red-100 transition-all-300 text-left cursor-pointer';
                 btn.innerHTML = `<span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">TRIPPED!</span><span class="mono text-xs font-bold">${brkName}: OFF</span>`;
+                if (bIdx !== undefined) {
+                    pileupLatched[bIdx] = false;
+                    crewSent[bIdx] = false;
+                    crewCleared[bIdx] = false;
+                    electricalAlarmed[bIdx] = false;
+                }
+                logHmiEvent(`FAULT: Breaker ${brkName} tripped (OVERLOAD) — Downstream drives halted.`);
             }
 
-            // Re-evaluate cascade immediately if PLC is running
+            lastHmiRenderSignature = '';
             if (plcEnabled) {
                 clearTimers();
                 runCascadeSequence(true);
+            } else {
+                updateTelemetryUI();
             }
         }
 
@@ -647,13 +758,78 @@
             Object.keys(breakersHealthy).forEach(brk => {
                 if (!breakersHealthy[brk]) toggleBreaker(brk);
             });
+            intakeBuildup = [0, 0, 0, 0];
+            pileupLatched = [false, false, false, false];
+            crewSent = [false, false, false, false];
+            crewCleared = [false, false, false, false];
+            electricalAlarmed = [false, false, false, false];
+            lastHmiRenderSignature = '';
             if (!plcEnabled) {
                 updateNarrator('Breakers Reset — Ready', 'All Motor Protection Circuit Breakers (-Q5 to -Q8) are healthy and closed. Send PLC Enable to start.');
             }
+            logHmiEvent('All MPCB breakers (-Q5..-Q8) reset and intake chutes cleared.');
+            updateTelemetryUI();
         }
 
         function emptySilo() {
-            siloMassKg = 0;
+            if (siloMassKg <= 0.05) {
+                updateNarrator(
+                    'Storage Silo Already Empty — 0.0 kg (0%)',
+                    `No charcoal ash to discharge. Total silos discharged since session start: ${silosDischargedCount}.`
+                );
+                return;
+            }
+            const dischargedKg = siloMassKg;
+            siloMassKg = 0.0;
+            silosDischargedCount += 1;
+            lastHmiRenderSignature = '';
+            updateNarrator(
+                `Storage Silo Discharged (#${silosDischargedCount}) — ${dischargedKg.toFixed(1)} kg Cleared`,
+                `Operator discharged ${dischargedKg.toFixed(1)} kg of charcoal ash from the storage silo via HMI. Total silos discharged since session start: ${silosDischargedCount}.`
+            );
+            logHmiEvent(`SILO DISCHARGED (#${silosDischargedCount}): ${dischargedKg.toFixed(1)} kg transferred out.`);
+            updateTelemetryUI();
+        }
+
+        function sendManualCrew() {
+            const idx = activePileupIdx >= 0 ? activePileupIdx : pileupLatched.findIndex(v => v);
+            if (idx < 0) return;
+            const mInfo = stage2Motors[idx];
+            crewSent[idx] = true;
+            crewCleared[idx] = false;
+            lastHmiRenderSignature = '';
+            updateNarrator(
+                `Crew Dispatched for Manual Ash Removal at ${mInfo.motor} (${mInfo.role})`,
+                `Field crew is actively shoveling and clearing the piled-up charcoal ash at ${mInfo.motor}. Alarm Electrical Team to inspect ${mInfo.breaker} before resetting.`
+            );
+            logHmiEvent(`CREW DISPATCHED -> Manual ash removal started at ${mInfo.motor} (${mInfo.role}).`);
+            updateTelemetryUI();
+        }
+
+        function alarmElectricalTeam() {
+            const idx = activePileupIdx >= 0 ? activePileupIdx : pileupLatched.findIndex(v => v);
+            if (idx < 0) return;
+            const mInfo = stage2Motors[idx];
+            electricalAlarmed[idx] = true;
+            lastHmiRenderSignature = '';
+            updateNarrator(
+                `Electrical Team Alarmed for ${mInfo.motor} / Breaker ${mInfo.breaker}`,
+                `Priority electrical maintenance alarm dispatched for ${mInfo.motor} (${mInfo.breaker} overload trip & contactor ${mInfo.contactor} inspection).`
+            );
+            logHmiEvent(`ELECTRICAL ALARM -> Maintenance team inspecting ${mInfo.breaker} / ${mInfo.motor}.`);
+            updateTelemetryUI();
+        }
+
+        function resetActiveTrippedBreaker() {
+            const idx = activePileupIdx >= 0 ? activePileupIdx : pileupLatched.findIndex(v => v);
+            if (idx >= 0) {
+                const brk = stage2Motors[idx].breaker;
+                if (!breakersHealthy[brk]) {
+                    toggleBreaker(brk);
+                    return;
+                }
+            }
+            resetAllFaults();
         }
 
         function clearTimers() {
@@ -664,22 +840,22 @@
         function shutdownAll() {
             Object.keys(energizedState).forEach(k => energizedState[k] = false);
             renderState();
-            updateNarrator('System Stopped — PLC Enable Removed', 'Master relay -K0 de-energized, opening contact (13-14) and halting all 8 motors and charcoal ash conveyors.');
+            updateNarrator('System Stopped — PLC Enable Removed', 'Master relay -K0 de-energized, opening contact (13-14) and dropping out all 8 motors simultaneously.');
         }
 
         // Run Sequential Domino Logic
         function runCascadeSequence(instant = false) {
             const delay = instant ? 0 : 450;
             const steps = [
-                { key: 'k0', cond: () => plcEnabled, title: 'Step 1: Master Relay -K0 Energized', desc: 'PLC closes -X0. Relay -K0 pulls in and supplies control voltage to Stage 1 environmental & feeder auxiliaries.' },
-                { key: 'k1', cond: () => energizedState.k0, title: 'Step 2: Ash Cooling Blower -M9 Started (-K1)', desc: 'Contact -K0 (13-14) energizes -K1, starting blower -M9 to quench hot charcoal ash in the primary hopper.' },
-                { key: 'k2', cond: () => energizedState.k1, title: 'Step 3: Baghouse Dust Exhaust Fan -M10 Started (-K2)', desc: 'Contact -K1 (13-14) energizes -K2, establishing negative suction pressure across all transfer hoods.' },
-                { key: 'k3', cond: () => energizedState.k2, title: 'Step 4: Rotary Airlock Feeder -M11 Started (-K3)', desc: 'Contact -K2 (13-14) energizes -K3, rotating airlock vanes to meter cooled charcoal ash downward.' },
-                { key: 'k4', cond: () => energizedState.k3, title: 'Step 5: Vibratory Ash Sifter -M12 Started (-K4)', desc: 'All 1-phase auxiliaries are running! Sifter -M12 oscillates and -K4 (13-14) enables Stage 2 conveyors.' },
-                { key: 'k5', cond: () => energizedState.k4 && breakersHealthy['-Q5'], title: 'Step 6: Conveyor Belt 1 (-M5) Started (-K5)', desc: '-K4 closed and breaker -Q5 is healthy. Primary 3-phase conveyor -M5 carries charcoal ash toward Chute 1.', faultMsg: 'Cascade Halted at -Q5! Breaker -Q5 tripped, stopping Belt 1 (-M5) and all downstream conveyors.' },
-                { key: 'k6', cond: () => energizedState.k5 && breakersHealthy['-Q6'], title: 'Step 7: Conveyor Belt 2 (-M6) Started (-K6)', desc: '-K5 closed and breaker -Q6 is healthy. Conveyor -M6 receives ash from Belt 1 and transfers to Belt 3.', faultMsg: 'Cascade Halted at -Q6! Breaker -Q6 tripped, stopping Belts 2–4 (-M6..-M8). Ash is accumulating at Chute 1!' },
-                { key: 'k7', cond: () => energizedState.k6 && breakersHealthy['-Q7'], title: 'Step 8: Conveyor Belt 3 (-M7) Started (-K7)', desc: '-K6 closed and breaker -Q7 is healthy. Main gallery conveyor -M7 advances ash toward Belt 4.', faultMsg: 'Cascade Halted at -Q7! Breaker -Q7 tripped, stopping Belts 3–4 (-M7..-M8). Ash is accumulating at Chute 2!' },
-                { key: 'k8', cond: () => energizedState.k7 && breakersHealthy['-Q8'], title: 'Full Line Active — Charcoal Ash Discharging to Silo!', desc: 'All 8 motors are running in full cascade interlock, continuously transporting charcoal ash into the Storage Silo.', faultMsg: 'Cascade Halted at -Q8! Breaker -Q8 tripped, stopping Belt 4 (-M8). Ash is accumulating at Chute 3!' }
+                { key: 'k0', cond: () => plcEnabled, title: 'Step 1: Master Relay -K0 Energized', desc: 'PLC closes -X0. Relay -K0 pulls in and supplies 230V control voltage to Stage 1.' },
+                { key: 'k1', cond: () => energizedState.k0, title: 'Step 2: Ash Cooling Blower -M9 Started (-K1)', desc: 'Contact -K0 (13-14) energizes -K1, starting cooling blower -M9 to quench hot boiler ash.' },
+                { key: 'k2', cond: () => energizedState.k1, title: 'Step 3: Baghouse Dust Fan -M10 Started (-K2)', desc: 'Contact -K1 (13-14) energizes -K2, establishing negative suction pressure across conveyor hoods.' },
+                { key: 'k3', cond: () => energizedState.k2, title: 'Step 4: Rotary Airlock Feeder -M11 Started (-K3)', desc: 'Contact -K2 (13-14) energizes -K3, metering cooled charcoal ash from hopper to sifter.' },
+                { key: 'k4', cond: () => energizedState.k3, title: 'Step 5: Vibratory Ash Sifter -M12 Started (-K4)', desc: 'All 1-phase auxiliaries running! -M12 screens charcoal ash and -K4 enables Stage 2 conveyors.' },
+                { key: 'k5', cond: () => energizedState.k4 && breakersHealthy['-Q5'], title: 'Step 6: Conveyor Belt 1 -M5 Started (-K5)', desc: '-K4 closed and breaker -Q5 is healthy. Belt 1 (-M5) is transferring ash from sifter.', faultMsg: 'Cascade Halted at -Q5! Breaker -Q5 tripped, stopping Belt 1 (-M5) and downstream belts.' },
+                { key: 'k6', cond: () => energizedState.k5 && breakersHealthy['-Q6'], title: 'Step 7: Conveyor Belt 2 -M6 Started (-K6)', desc: '-K5 closed and breaker -Q6 is healthy. Belt 2 (-M6) is transporting ash through Chute 1.', faultMsg: 'Cascade Halted at -Q6! Breaker -Q6 tripped — charcoal ash is accumulating at Chute 1!' },
+                { key: 'k7', cond: () => energizedState.k6 && breakersHealthy['-Q7'], title: 'Step 8: Conveyor Belt 3 -M7 Started (-K7)', desc: '-K6 closed and breaker -Q7 is healthy. Belt 3 (-M7) is transporting ash through Chute 2.', faultMsg: 'Cascade Halted at -Q7! Breaker -Q7 tripped — charcoal ash is accumulating at Chute 2!' },
+                { key: 'k8', cond: () => energizedState.k7 && breakersHealthy['-Q8'], title: 'Full Line Active — Charcoal Ash Flowing to Silo!', desc: 'All 4 auxiliaries and 4 conveyor belts are running in full cascade interlock.', faultMsg: 'Cascade Halted at -Q8! Breaker -Q8 tripped — charcoal ash is accumulating at Chute 3!' }
             ];
 
             steps.forEach((step, idx) => {
@@ -689,12 +865,11 @@
                         updateNarrator(step.title, step.desc);
                     } else {
                         energizedState[step.key] = false;
-                        // Ensure all subsequent keys are false
                         for (let j = idx; j < steps.length; j++) {
                             energizedState[steps[j].key] = false;
                         }
                         if (step.faultMsg && plcEnabled) {
-                            updateNarrator('⚠️ Interlock Protection Triggered', step.faultMsg, true);
+                            updateNarrator('⚠️ Conveyor Interlock Protection Triggered', step.faultMsg, true);
                         }
                     }
                     renderState();
@@ -722,7 +897,6 @@
 
         // Update Visual DOM Elements
         function renderState() {
-            // Master K0
             const cardK0 = document.getElementById('card-k0');
             const statusK0 = document.getElementById('status-k0');
             const coilK0 = document.getElementById('coil-k0');
@@ -745,7 +919,6 @@
                 wireOut.removeAttribute('class');
             }
 
-            // Cascade Bridge Banner
             const bridge = document.getElementById('bridge-banner');
             if (energizedState.k4) {
                 bridge.className = 'px-4 py-2 rounded-full bg-emerald-50 border border-emerald-400 text-xs font-semibold mono text-emerald-800 flex items-center gap-2 transition-all-300';
@@ -753,7 +926,6 @@
                 bridge.className = 'px-4 py-2 rounded-full bg-slate-100 border border-slate-300 text-xs mono text-slate-600 flex items-center gap-2 transition-all-300';
             }
 
-            // Motors K1-K8
             let runningCount = 0;
             const allMotors = [...stage1Motors, ...stage2Motors];
 
@@ -766,23 +938,21 @@
                 const ring = document.getElementById(`ring-${m.id}`);
                 const rotor = document.getElementById(`rotor-${m.id}`);
                 const isTripped = m.breaker.startsWith('-Q') && !breakersHealthy[m.breaker];
-                const isHovered = hoveredHitbox && hoveredHitbox.motor === m.motor;
-                const hoverRing = isHovered ? ' ring-2 ring-sky-400 ring-offset-1' : '';
 
                 if (isTripped) {
-                    card.className = `bg-red-50 border border-red-400 rounded-xl p-4 flex flex-col justify-between transition-all-300${hoverRing}`;
+                    card.className = 'bg-red-50 border border-red-400 rounded-xl p-4 flex flex-col justify-between transition-all-300';
                     status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-red-100 text-red-800 border border-red-300';
                     status.textContent = 'FAULT / TRIP';
                     ring.className = 'relative w-14 h-14 rounded-full border-2 border-red-500 flex items-center justify-center bg-white';
                     rotor.setAttribute('class', 'w-8 h-8 text-red-600');
                 } else if (isRunning) {
-                    card.className = `bg-emerald-50 border border-emerald-400 rounded-xl p-4 flex flex-col justify-between transition-all-300 shadow-sm${hoverRing}`;
+                    card.className = 'bg-emerald-50 border border-emerald-400 rounded-xl p-4 flex flex-col justify-between transition-all-300 shadow-sm';
                     status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-emerald-100 text-emerald-800 border border-emerald-300';
                     status.textContent = 'RUNNING';
                     ring.className = `relative ${m.breaker.startsWith('-Q') ? 'w-14 h-14' : 'w-12 h-12'} rounded-full border-2 border-emerald-500 flex items-center justify-center bg-white`;
                     rotor.setAttribute('class', `${m.breaker.startsWith('-Q') ? 'w-8 h-8' : 'w-7 h-7'} text-emerald-600 motor-spinning`);
                 } else {
-                    card.className = `bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300${hoverRing}`;
+                    card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300';
                     status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600';
                     status.textContent = 'STOPPED';
                     ring.className = `relative ${m.breaker.startsWith('-Q') ? 'w-14 h-14' : 'w-12 h-12'} rounded-full border-2 border-slate-300 flex items-center justify-center bg-white`;
@@ -790,42 +960,211 @@
                 }
             });
 
-            // Update Progress & Counter
             const totalActiveSteps = Object.values(energizedState).filter(Boolean).length;
             const pct = Math.round((totalActiveSteps / 9) * 100);
             document.getElementById('sequence-progress').style.width = `${pct}%`;
             document.getElementById('active-count').textContent = `${runningCount} / 8 Motors Running`;
+            updateTelemetryUI();
+        }
+
+        function updateTelemetryUI() {
+            const throughputEl = document.getElementById('telemetry-throughput');
+            const suctionEl = document.getElementById('telemetry-suction');
+            const siloEl = document.getElementById('telemetry-silo');
+            const siloDischargedEl = document.getElementById('telemetry-silo-discharged');
+            const hmiDischargedEl = document.getElementById('hmi-discharged-count');
+            const siloCard = document.getElementById('telemetry-silo-card');
+            const siloIcon = document.getElementById('telemetry-silo-icon');
+            const chutesEl = document.getElementById('telemetry-chutes');
+            const chuteCard = document.getElementById('telemetry-chute-card');
+            const chuteIcon = document.getElementById('telemetry-chute-icon');
+
+            if (hmiDischargedEl) {
+                hmiDischargedEl.textContent = `${silosDischargedCount}`;
+            }
+            if (siloDischargedEl) {
+                siloDischargedEl.textContent = `Discharged: ${silosDischargedCount} ${silosDischargedCount === 1 ? 'silo' : 'silos'}`;
+            }
+
+            const dischargeActive = energizedState.k8 && energizedState.k3;
+            const kgPerMin = dischargeActive ? 148.5 : (energizedState.k8 ? 42.0 : 0.0);
+            throughputEl.textContent = `${kgPerMin.toFixed(1)} kg/min`;
+            throughputEl.className = `mono text-sm font-bold ${kgPerMin > 100 ? 'text-emerald-700' : 'text-[#2c3e50]'}`;
+
+            if (energizedState.k2) {
+                suctionEl.textContent = '-620 Pa (ACTIVE)';
+                suctionEl.className = 'mono text-sm font-bold text-sky-700';
+            } else {
+                suctionEl.textContent = '0 Pa (OFF)';
+                suctionEl.className = 'mono text-sm font-bold text-slate-500';
+            }
+
+            const pct = Math.min(100, Math.round((siloMassKg / SILO_CAPACITY_KG) * 100));
+            const siloReadyForDischarge = pct >= 95;
+            if (siloReadyForDischarge) {
+                siloEl.textContent = `${siloMassKg.toFixed(0)} kg (${pct}% READY)`;
+                siloEl.className = 'mono text-sm font-bold text-amber-800';
+                siloCard.className = 'bg-amber-50 border border-amber-400 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm transition-all-300';
+                siloIcon.className = 'fa-solid fa-bell text-amber-600 text-sm animate-bounce';
+            } else {
+                siloEl.textContent = `${siloMassKg.toFixed(1)} kg (${pct}%)`;
+                siloEl.className = 'mono text-sm font-bold text-[#2c3e50]';
+                siloCard.className = 'bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm transition-all-300';
+                siloIcon.className = 'fa-solid fa-database text-amber-600 text-sm';
+            }
+
+            // Detect genuine ash pile-up at a tripped downstream motor intake
+            let pileIdx = -1;
+            const brkList = ['-Q5', '-Q6', '-Q7', '-Q8'];
+            for (let i = 0; i < 4; i++) {
+                if (!breakersHealthy[brkList[i]] && (intakeBuildup[i] >= 0.25 || pileupLatched[i])) {
+                    pileupLatched[i] = true;
+                    pileIdx = i;
+                    break;
+                }
+            }
+            activePileupIdx = pileIdx;
+
+            // Compute a UI signature so we ONLY touch Smart HMI DOM elements when state changes (prevents per-frame button innerHTML replacement)
+            const sig = pileIdx >= 0
+                ? `PILE:${pileIdx}:C${crewSent[pileIdx] ? 1 : 0}:CL${crewCleared[pileIdx] ? 1 : 0}:E${electricalAlarmed[pileIdx] ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                : (siloReadyForDischarge ? `SILO:${pct}` : `NOMINAL:${plcEnabled ? 1 : 0}`);
+
+            if (sig === lastHmiRenderSignature) {
+                return;
+            }
+            lastHmiRenderSignature = sig;
+
+            const smartPanel = document.getElementById('smart-hmi-panel');
+            const smartIconWrap = document.getElementById('smart-hmi-icon-wrap');
+            const smartIcon = document.getElementById('smart-hmi-icon');
+            const smartBadge = document.getElementById('smart-hmi-badge');
+            const smartLoc = document.getElementById('smart-hmi-location');
+            const smartMsg = document.getElementById('smart-hmi-message');
+            const smartRec = document.getElementById('smart-hmi-recommendation');
+            const dispatchStatusWrap = document.getElementById('smart-hmi-dispatch-status');
+            const smartActions = document.getElementById('smart-hmi-actions');
+            const btnCrew = document.getElementById('btn-send-crew');
+            const btnCrewText = document.getElementById('btn-send-crew-text');
+            const btnElec = document.getElementById('btn-alarm-electrical');
+            const btnElecText = document.getElementById('btn-alarm-electrical-text');
+            const btnDischarge = document.getElementById('btn-smart-discharge');
+            const btnReset = document.getElementById('btn-smart-reset');
+
+            if (pileIdx >= 0) {
+                const mInfo = stage2Motors[pileIdx];
+                chutesEl.textContent = crewCleared[pileIdx] ? `CLEARED (${mInfo.motor})` : `PILE-UP AT ${mInfo.motor}`;
+                chutesEl.className = crewCleared[pileIdx] ? 'mono text-sm font-bold text-amber-700' : 'mono text-sm font-bold text-red-700';
+                chuteCard.className = 'bg-red-50 border border-red-300 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
+                chuteIcon.className = 'fa-solid fa-triangle-exclamation text-red-600 text-sm';
+
+                smartPanel.className = 'mb-4 rounded-xl border-2 border-amber-400 bg-amber-50/95 p-4 shadow-sm transition-all-300';
+                smartIconWrap.className = 'w-9 h-9 rounded-lg bg-amber-500 text-white border border-amber-600 flex items-center justify-center shrink-0 mt-0.5';
+                smartIcon.className = 'fa-solid fa-triangle-exclamation text-base';
+                smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-600 text-white mono';
+                smartBadge.textContent = 'SMART HMI ALERT';
+                smartLoc.className = 'mono text-xs font-bold text-red-800';
+                smartLoc.textContent = `Location: ${mInfo.motor} (${mInfo.role} • Breaker ${mInfo.breaker} Tripped)`;
+                smartMsg.className = 'text-xs font-bold text-slate-900 mt-1';
+                smartMsg.textContent = 'Ash piling Up at this motor location';
+
+                const siloSuffix = siloReadyForDischarge ? ` • Storage Silo at ${pct}% — Ready for Discharge` : '';
+                smartRec.className = 'text-xs font-semibold text-amber-950 bg-amber-200/80 border border-amber-400 rounded-lg px-3 py-1.5 mt-1.5';
+                smartRec.textContent = `Recommendation: Send Crew for Manual Ash Removal and Alarm Electrical team for inspecting the motor tripping.${siloSuffix}`;
+
+                // Status badges for Crew & Electrical Team
+                dispatchStatusWrap.className = 'flex flex-wrap items-center gap-2 pt-1';
+                const crewBadgeHtml = crewSent[pileIdx]
+                    ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-emerald-100 text-emerald-800 border border-emerald-300"><i class="fa-solid fa-helmet-safety mr-1"></i>${crewCleared[pileIdx] ? 'CREW: ASH CLEARED' : 'CREW: DISPATCHED & CLEARING'}</span>`
+                    : `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-700 border border-slate-300">CREW: STANDBY</span>`;
+                const elecBadgeHtml = electricalAlarmed[pileIdx]
+                    ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-rose-100 text-rose-800 border border-rose-300"><i class="fa-solid fa-bolt mr-1"></i>ELECTRICAL: TEAM ALARMED</span>`
+                    : `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-700 border border-slate-300">ELECTRICAL: NOT ALARMED</span>`;
+                dispatchStatusWrap.innerHTML = crewBadgeHtml + elecBadgeHtml;
+
+                smartActions.className = 'flex flex-wrap items-center gap-2 shrink-0';
+                btnCrew.className = crewSent[pileIdx]
+                    ? 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5'
+                    : 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-amber-600 hover:bg-amber-700 active:scale-95 text-white shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5';
+                btnCrewText.textContent = crewSent[pileIdx] ? (crewCleared[pileIdx] ? 'Ash Cleared (Crew On-Site)' : 'Crew Dispatched') : 'Send Crew (Ash Removal)';
+
+                btnElec.className = electricalAlarmed[pileIdx]
+                    ? 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400 shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5'
+                    : 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-rose-600 hover:bg-rose-700 active:scale-95 text-white shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5';
+                btnElecText.textContent = electricalAlarmed[pileIdx] ? 'Electrical Team Alarmed' : 'Alarm Electrical Team';
+
+                btnReset.className = 'py-2 px-3 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 active:scale-95 text-slate-800 border border-slate-300 shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5';
+                btnDischarge.className = siloReadyForDischarge
+                    ? 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-md ring-2 ring-emerald-300 transition-all duration-150 cursor-pointer flex items-center gap-1.5'
+                    : 'hidden';
+            } else if (siloReadyForDischarge) {
+                chutesEl.textContent = 'CLEAR';
+                chutesEl.className = 'mono text-sm font-bold text-emerald-700';
+                chuteCard.className = 'bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
+                chuteIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-sm';
+
+                smartPanel.className = 'mb-4 rounded-xl border-2 border-amber-400 bg-amber-50/95 p-4 shadow-sm transition-all-300';
+                smartIconWrap.className = 'w-9 h-9 rounded-lg bg-amber-500 text-white border border-amber-600 flex items-center justify-center shrink-0 mt-0.5';
+                smartIcon.className = 'fa-solid fa-bell text-base animate-bounce';
+                smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-600 text-white mono';
+                smartBadge.textContent = 'SILO CAPACITY ALERT';
+                smartLoc.className = 'mono text-xs font-bold text-amber-900';
+                smartLoc.textContent = `Charcoal Ash Storage Silo at ${pct}% (${siloMassKg.toFixed(0)} / ${SILO_CAPACITY_KG} kg) — Ready for Discharge`;
+                smartMsg.className = 'text-xs font-bold text-slate-900 mt-1';
+                smartMsg.textContent = 'Silo high-level threshold (95%) reached. Discharge readiness confirmed.';
+                smartRec.className = 'text-xs font-semibold text-amber-950 bg-amber-200/80 border border-amber-400 rounded-lg px-3 py-1.5 mt-1.5';
+                smartRec.textContent = 'Recommendation: Click "Discharge Silo Now" to empty collected charcoal ash and prevent conveyor back-up.';
+                dispatchStatusWrap.className = 'hidden';
+
+                smartActions.className = 'flex flex-wrap items-center gap-2 shrink-0';
+                btnCrew.className = 'hidden';
+                btnElec.className = 'hidden';
+                btnReset.className = 'hidden';
+                btnDischarge.className = 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-md ring-2 ring-emerald-300 transition-all duration-150 cursor-pointer flex items-center gap-1.5';
+            } else {
+                chutesEl.textContent = 'CLEAR';
+                chutesEl.className = 'mono text-sm font-bold text-emerald-700';
+                chuteCard.className = 'bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
+                chuteIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-sm';
+
+                smartPanel.className = 'mb-4 rounded-xl border border-slate-300 bg-white p-4 shadow-sm transition-all-300';
+                smartIconWrap.className = 'w-9 h-9 rounded-lg bg-sky-100 text-[#2980b9] border border-sky-200 flex items-center justify-center shrink-0 mt-0.5';
+                smartIcon.className = 'fa-solid fa-robot text-base';
+                smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-[#2980b9] border border-sky-200 mono';
+                smartBadge.textContent = 'SMART HMI ASSISTANT';
+                smartLoc.className = 'mono text-xs font-bold text-slate-700';
+                smartLoc.textContent = plcEnabled ? 'Line Operating — Transfer Points & Silo Level Monitored' : 'Standby — Ready for PLC Start';
+                smartMsg.className = 'text-xs text-slate-600 mt-1';
+                smartMsg.innerHTML = 'Monitoring motor currents, breaker interlocks, and charcoal ash flow across <span class="mono font-semibold">-M5</span> to <span class="mono font-semibold">-M12</span>.';
+                smartRec.className = 'hidden';
+                dispatchStatusWrap.className = 'hidden';
+                smartActions.className = 'hidden';
+            }
         }
 
         // =========================================================================
-        // CANVAS PRODUCTION LINE RENDERER & PHYSICS ENGINE
+        // HTML5 CANVAS RENDERING & PARTICLE PHYSICS FOR CHARCOAL ASH CONVEYOR LINE
         // =========================================================================
-        function initProductionLineCanvas() {
+        function setupCanvas() {
             const canvas = document.getElementById('plant-canvas');
             const wrapper = document.getElementById('plant-canvas-wrapper');
             if (!canvas || !wrapper) return;
 
-            function resizeCanvas() {
-                try {
-                    const rect = wrapper.getBoundingClientRect();
-                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    const cssWidth = rect.width || 1100;
-                    const cssHeight = Math.max(250, Math.round(cssWidth * (LOGICAL_H / LOGICAL_W)));
-                    canvas.style.height = `${cssHeight}px`;
-                    canvas.width = Math.round(cssWidth * dpr);
-                    canvas.height = Math.round(cssHeight * dpr);
-                } catch (err) {
-                    console.error('Canvas resize error:', err);
-                }
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = wrapper.getBoundingClientRect();
+                const displayW = Math.max(320, rect.width);
+                const aspect = LOGICAL_H / LOGICAL_W;
+                const displayH = Math.round(displayW * aspect);
+
+                canvas.style.height = `${displayH}px`;
+                canvas.width = Math.round(displayW * dpr);
+                canvas.height = Math.round(displayH * dpr);
             }
 
-            resizeCanvas();
-            window.addEventListener('resize', resizeCanvas);
+            resize();
+            window.addEventListener('resize', resize);
 
-            // Seed initial static charcoal ash mounds resting on belts so line looks ready
-            seedInitialAsh();
-
-            // Pointer coordinates helper (maps screen event -> logical 1160x460 space)
             function getLogicalCoords(clientX, clientY) {
                 const rect = canvas.getBoundingClientRect();
                 const lx = ((clientX - rect.left) / rect.width) * LOGICAL_W;
@@ -833,322 +1172,324 @@
                 return { x: lx, y: ly };
             }
 
-            function findHitbox(lx, ly) {
-                for (let i = interactiveHitboxes.length - 1; i >= 0; i--) {
-                    const hb = interactiveHitboxes[i];
-                    if (lx >= hb.x && lx <= hb.x + hb.w && ly >= hb.y && ly <= hb.y + hb.h) {
-                        return hb;
-                    }
-                }
-                return null;
-            }
-
             canvas.addEventListener('mousemove', (e) => {
                 const pt = getLogicalCoords(e.clientX, e.clientY);
-                const hit = findHitbox(pt.x, pt.y);
-                const prevMotor = hoveredHitbox ? hoveredHitbox.motor : null;
-                const nextMotor = hit ? hit.motor : null;
-                hoveredHitbox = hit;
-                canvas.style.cursor = hit ? (hit.type === 'breaker' ? 'pointer' : 'help') : 'default';
-                if (prevMotor !== nextMotor) {
-                    renderState();
+                let found = null;
+                for (let i = interactiveHitboxes.length - 1; i >= 0; i--) {
+                    const hb = interactiveHitboxes[i];
+                    if (pt.x >= hb.x && pt.x <= hb.x + hb.w && pt.y >= hb.y && pt.y <= hb.y + hb.h) {
+                        found = hb;
+                        break;
+                    }
                 }
+                hoveredItem = found;
+                canvas.style.cursor = found && found.clickable ? 'pointer' : (found ? 'help' : 'default');
             });
 
             canvas.addEventListener('mouseleave', () => {
-                if (hoveredHitbox) {
-                    hoveredHitbox = null;
-                    canvas.style.cursor = 'default';
-                    renderState();
-                }
+                hoveredItem = null;
+                canvas.style.cursor = 'default';
             });
 
             canvas.addEventListener('click', (e) => {
                 const pt = getLogicalCoords(e.clientX, e.clientY);
-                const hit = findHitbox(pt.x, pt.y);
-                if (hit && hit.type === 'breaker') {
-                    toggleBreaker(hit.breaker);
-                } else if (hit) {
-                    hoveredHitbox = hit;
-                    renderState();
-                }
-            });
-
-            // Start 60fps simulation loop
-            lastFrameTime = performance.now();
-            requestAnimationFrame(simulationLoop);
-        }
-
-        function seedInitialAsh() {
-            ashParticles = [];
-            const shades = ['#1e293b', '#334155', '#475569', '#0f172a', '#64748b'];
-            conveyors.forEach((conv, bIdx) => {
-                for (let i = 0; i < 14; i++) {
-                    const t = 0.08 + (i / 14) * 0.84;
-                    ashParticles.push({
-                        state: 'belt',
-                        beltIdx: bIdx,
-                        t: t,
-                        x: 0,
-                        y: 0,
-                        vy: 0,
-                        size: 3.2 + (i % 3) * 1.1,
-                        offsetY: -1.5 - (i % 2) * 1.4,
-                        color: shades[i % shades.length]
-                    });
+                for (let i = interactiveHitboxes.length - 1; i >= 0; i--) {
+                    const hb = interactiveHitboxes[i];
+                    if (hb.clickable && pt.x >= hb.x && pt.x <= hb.x + hb.w && pt.y >= hb.y && pt.y <= hb.y + hb.h) {
+                        hb.onClick();
+                        break;
+                    }
                 }
             });
         }
 
-        function getPointOnBeltTop(conv, t) {
-            const bx = conv.x1 + (conv.x2 - conv.x1) * t;
-            const by = conv.y1 + (conv.y2 - conv.y1) * t - conv.radius;
-            return { x: bx, y: by };
-        }
+        function updatePlantPhysics(dt) {
+            rotorPhase += dt * 7.5;
+            if (energizedState.k4) {
+                sifterPhase += dt * 28.0;
+            }
 
-        function updatePhysics(dt) {
-            // 1. Update auxiliary rotational & oscillatory states
-            if (energizedState.k1) coolingFanAngle = (coolingFanAngle + dt * 9.5) % (Math.PI * 2);
-            if (energizedState.k2) exhaustFanAngle = (exhaustFanAngle + dt * 11.0) % (Math.PI * 2);
-            if (energizedState.k3) airlockAngle = (airlockAngle + dt * 3.8) % (Math.PI * 2);
-            if (energizedState.k4) sifterPhase = (sifterPhase + dt * 42.0) % (Math.PI * 2);
+            // Smooth conveyor belt acceleration/deceleration
+            const beltStates = [energizedState.k5, energizedState.k6, energizedState.k7, energizedState.k8];
+            conveyors.forEach((c, idx) => {
+                const target = beltStates[idx] ? c.targetSpeed : 0;
+                c.speed += (target - c.speed) * Math.min(1, dt * 6.5);
+                c.beltOffset = (c.beltOffset + c.speed * dt) % 24;
+                c.wheelAngle += (c.speed / c.radius) * dt;
+            });
 
-            // Spawn cooling air streams inside hopper when -M9 runs
-            if (energizedState.k1 && Math.random() < dt * 14) {
+            // Cooling air streams from -M9 into Boiler Ash Hopper
+            if (energizedState.k1 && Math.random() < dt * 16) {
                 coolingStreams.push({
-                    x: 92,
-                    y: 122 + Math.random() * 44,
-                    vx: 45 + Math.random() * 20,
+                    x: 42,
+                    y: 128 + (Math.random() - 0.5) * 18,
+                    vx: 55 + Math.random() * 25,
+                    vy: (Math.random() - 0.5) * 10,
                     life: 1.0
                 });
             }
             for (let i = coolingStreams.length - 1; i >= 0; i--) {
-                const cs = coolingStreams[i];
-                cs.x += cs.vx * dt;
-                cs.life -= dt * 1.4;
-                if (cs.life <= 0 || cs.x > 180) coolingStreams.splice(i, 1);
+                const s = coolingStreams[i];
+                s.x += s.vx * dt;
+                s.y += s.vy * dt;
+                s.life -= dt * 1.4;
+                if (s.life <= 0 || s.x > 118) coolingStreams.splice(i, 1);
             }
 
-            // 2. Spawn fresh charcoal ash from Rotary Airlock (-M11) & Sifter (-M12)
-            // If -M11 runs, ash drops through sifter onto Belt 1 (-M5)
-            const feedActive = energizedState.k3;
-            const feedRate = energizedState.k4 ? 13.5 : 6.0; // Sifter doubles clean metering rate
-            if (feedActive) {
-                feedSpawnTimer += dt * feedRate;
-                const shades = ['#1e293b', '#334155', '#475569', '#0f172a', '#64748b'];
-                while (feedSpawnTimer >= 1.0) {
-                    feedSpawnTimer -= 1.0;
-                    const sifterShift = energizedState.k4 ? Math.sin(sifterPhase) * 3 : 0;
+            // Spawn charcoal ash from Rotary Feeder (-M11) & Vibratory Sifter (-M12)
+            if (energizedState.k3 && energizedState.k4) {
+                feedSpawnTimer += dt;
+                if (feedSpawnTimer >= 0.085) {
+                    feedSpawnTimer = 0;
                     ashParticles.push({
-                        state: 'hopper_drop',
-                        beltIdx: 0,
-                        t: 0.04,
-                        x: 175 + sifterShift + (Math.random() - 0.5) * 10,
-                        y: 234,
-                        vx: 26 + Math.random() * 12,
+                        stage: 'sifter_drop',
+                        x: 162 + (Math.random() - 0.5) * 14,
+                        y: 236,
                         vy: 35,
-                        size: 3.0 + Math.random() * 2.4,
-                        offsetY: -1.5 - Math.random() * 2.5,
-                        color: shades[Math.floor(Math.random() * shades.length)]
+                        size: 2.6 + Math.random() * 2.2,
+                        shade: Math.random() > 0.35 ? '#1e293b' : '#475569'
                     });
+
+                    // Dust emission at sifter discharge (aligned inline under hood 0 at x=218)
+                    if (Math.random() < 0.65) {
+                        dustParticles.push({
+                            x: 215 + (Math.random() - 0.5) * 16,
+                            y: 256,
+                            vx: (Math.random() - 0.5) * 8,
+                            vy: -14 - Math.random() * 10,
+                            life: 1.0,
+                            r: 2.2 + Math.random() * 2.5
+                        });
+                    }
                 }
             }
 
-            // 3. Update Conveyor Belt speeds smoothly
-            conveyors.forEach((conv) => {
-                const running = energizedState[conv.id];
-                const goal = running ? conv.targetSpeed : 0;
-                conv.speed += (goal - conv.speed) * Math.min(1, dt * 8);
-                if (Math.abs(conv.speed) < 0.2) conv.speed = 0;
-                conv.beltOffset = (conv.beltOffset + conv.speed * dt) % 24;
-                conv.wheelAngle = (conv.wheelAngle + (conv.speed / conv.radius) * dt) % (Math.PI * 2);
-            });
-
-            // 4. Slowly drain chute buildup when the receiving downstream belt starts moving again
-            for (let c = 0; c < 3; c++) {
-                const nextBelt = conveyors[c + 1];
-                if (nextBelt.speed > 5 && chuteBuildup[c] > 0) {
-                    chuteBuildup[c] = Math.max(0, chuteBuildup[c] - dt * 6.5);
-                }
-            }
-
-            // 5. Update Charcoal Ash Particles along the 4-stage conveyor cascade
+            // Update charcoal ash particles along sifter -> belts -> transfer chutes -> silo
             for (let i = ashParticles.length - 1; i >= 0; i--) {
                 const p = ashParticles[i];
 
-                if (p.state === 'hopper_drop') {
-                    p.x += p.vx * dt;
-                    p.vy += 240 * dt;
+                if (p.stage === 'sifter_drop') {
+                    p.vy += 260 * dt;
                     p.y += p.vy * dt;
-                    const landingPt = getPointOnBeltTop(conveyors[0], 0.06);
-                    if (p.y >= landingPt.y + p.offsetY) {
-                        p.state = 'belt';
-                        p.beltIdx = 0;
-                        p.t = 0.06;
-                        // Spawn dust puff at hopper drop if exhaust fan -M10 is off
-                        spawnTransferDust(landingPt.x, landingPt.y - 6, 135);
-                    }
-                } else if (p.state === 'belt') {
-                    const conv = conveyors[p.beltIdx];
-                    const beltLen = Math.hypot(conv.x2 - conv.x1, conv.y2 - conv.y1);
-                    p.t += (conv.speed * dt) / beltLen;
-                    const pos = getPointOnBeltTop(conv, Math.min(p.t, 1.0));
-                    p.x = pos.x;
-                    p.y = pos.y + p.offsetY;
+                    p.x += 26 * dt;
 
-                    if (p.t >= 1.0) {
-                        // Reached head pulley of current conveyor!
-                        if (p.beltIdx < 3) {
-                            const chuteIdx = p.beltIdx;
-                            const nextConv = conveyors[p.beltIdx + 1];
-                            spawnTransferDust(conv.x2 + 10, conv.y2 - 4, 395 + chuteIdx * 200);
-
-                            // Check if downstream conveyor is stopped while this one dumped ash
-                            if (nextConv.speed < 2 && chuteBuildup[chuteIdx] < 18) {
-                                chuteBuildup[chuteIdx] = Math.min(18, chuteBuildup[chuteIdx] + 0.55);
+                    const c0 = conveyors[0];
+                    const beltTopY0 = c0.y1 - c0.radius - 3;
+                    if (p.y >= beltTopY0) {
+                        if (!breakersHealthy['-Q5'] && !energizedState.k5) {
+                            if (!crewSent[0]) {
+                                intakeBuildup[0] = Math.min(1.0, intakeBuildup[0] + 0.045);
                             }
-
-                            p.state = 'chute_fall';
-                            p.beltIdx = p.beltIdx + 1;
-                            p.vx = 24 + Math.random() * 10;
-                            p.vy = 20;
+                            ashParticles.splice(i, 1);
+                            continue;
                         } else {
-                            // Discharging off Belt 4 (-M8) into Storage Silo!
-                            p.state = 'silo_fall';
-                            p.vx = 38 + Math.random() * 14;
-                            p.vy = 15;
+                            p.stage = 'belt';
+                            p.beltIdx = 0;
+                            p.x = Math.max(c0.x1 + 6, p.x);
+                            p.y = beltTopY0;
                         }
                     }
-                } else if (p.state === 'chute_fall') {
-                    p.x += p.vx * dt;
-                    p.vy += 280 * dt;
-                    p.y += p.vy * dt;
-                    const nextConv = conveyors[p.beltIdx];
-                    const landPt = getPointOnBeltTop(nextConv, 0.05);
-                    if (p.y >= landPt.y + p.offsetY) {
-                        p.state = 'belt';
-                        p.t = 0.05;
-                        p.x = landPt.x;
-                        p.y = landPt.y + p.offsetY;
+                } else if (p.stage === 'belt') {
+                    const c = conveyors[p.beltIdx];
+                    const dx = c.x2 - c.x1;
+                    const dy = c.y2 - c.y1;
+                    const len = Math.hypot(dx, dy);
+                    const ux = dx / len;
+                    const uy = dy / len;
+
+                    p.x += ux * c.speed * dt;
+                    p.y += uy * c.speed * dt;
+
+                    // Subtle dust puff if Dust Exhaust Fan (-M10) is OFF
+                    if (!energizedState.k2 && c.speed > 10 && Math.random() < dt * 0.6) {
+                        dustParticles.push({
+                            x: p.x,
+                            y: p.y - 4,
+                            vx: (Math.random() - 0.5) * 12,
+                            vy: -12 - Math.random() * 10,
+                            life: 1.0,
+                            r: 2.5 + Math.random() * 2
+                        });
                     }
-                } else if (p.state === 'silo_fall') {
-                    p.x += p.vx * dt;
+
+                    // Reached end of current belt
+                    if (p.x >= c.x2 - 2) {
+                        if (p.beltIdx < 3) {
+                            p.stage = 'chute_drop';
+                            p.targetBeltIdx = p.beltIdx + 1;
+                            p.vy = 25;
+                            // Dust at transfer chute
+                            if (Math.random() < 0.7) {
+                                dustParticles.push({
+                                    x: c.x2 + 10,
+                                    y: c.y2 + 6,
+                                    vx: (Math.random() - 0.5) * 10,
+                                    vy: -14 - Math.random() * 10,
+                                    life: 1.0,
+                                    r: 2.4 + Math.random() * 2.4
+                                });
+                            }
+                        } else {
+                            p.stage = 'silo_drop';
+                            p.vy = 30;
+                        }
+                    }
+                } else if (p.stage === 'chute_drop') {
+                    const nextC = conveyors[p.targetBeltIdx];
+                    p.vy += 290 * dt;
+                    p.y += p.vy * dt;
+                    p.x += 18 * dt;
+
+                    const nextTopY = nextC.y1 - nextC.radius - 3;
+                    if (p.y >= nextTopY) {
+                        const brkTag = nextC.breaker;
+                        if (!breakersHealthy[brkTag] && !energizedState[nextC.id]) {
+                            if (!crewSent[p.targetBeltIdx]) {
+                                intakeBuildup[p.targetBeltIdx] = Math.min(1.0, intakeBuildup[p.targetBeltIdx] + 0.05);
+                            }
+                            ashParticles.splice(i, 1);
+                            continue;
+                        } else {
+                            p.stage = 'belt';
+                            p.beltIdx = p.targetBeltIdx;
+                            p.x = nextC.x1 + 5;
+                            p.y = nextTopY;
+                        }
+                    }
+                } else if (p.stage === 'silo_drop') {
                     p.vy += 310 * dt;
                     p.y += p.vy * dt;
-                    // Check silo ash bed height
-                    const fillRatio = Math.min(1, siloMassKg / SILO_CAPACITY_KG);
-                    const bedY = 398 - fillRatio * 145;
-                    if (p.y >= bedY || p.x > 1110) {
+                    p.x += 22 * dt;
+                    if (p.y >= 392) {
                         siloMassKg = Math.min(SILO_CAPACITY_KG, siloMassKg + 0.35);
                         ashParticles.splice(i, 1);
+                        continue;
                     }
                 }
             }
 
-            // Cap particle count for guaranteed 60fps performance
-            if (ashParticles.length > 260) {
-                ashParticles.splice(0, ashParticles.length - 260);
+            // Clear pile-up when crew is dispatched OR once downstream belt resumes running
+            for (let b = 0; b < 4; b++) {
+                if (crewSent[b] && intakeBuildup[b] > 0) {
+                    intakeBuildup[b] = Math.max(0, intakeBuildup[b] - dt * 0.42);
+                    if (intakeBuildup[b] <= 0.02 && !crewCleared[b]) {
+                        crewCleared[b] = true;
+                        lastHmiRenderSignature = '';
+                        logHmiEvent(`MANUAL REMOVAL COMPLETE -> Crew cleared ash pile-up at ${stage2Motors[b].motor}.`);
+                    }
+                } else if (conveyors[b].speed > 15 && intakeBuildup[b] > 0) {
+                    intakeBuildup[b] = Math.max(0, intakeBuildup[b] - dt * 0.45);
+                }
             }
 
-            // 6. Update Dust Extraction Particles (driven by -M10)
+            // Update dust particles (pulled vertically into close-coupled baghouse suction hoods when -M10 runs)
+            const hoodTargetsX = [218, 398, 598, 798];
             for (let i = dustParticles.length - 1; i >= 0; i--) {
-                const dp = dustParticles[i];
+                const d = dustParticles[i];
                 if (energizedState.k2) {
-                    // Sucked upward into hood and swept left to baghouse at x = 235
-                    if (dp.y > 42) {
-                        dp.y -= 85 * dt;
-                        dp.x += (dp.hoodX - dp.x) * dt * 4;
-                    } else {
-                        dp.y = 38;
-                        dp.x -= 145 * dt;
+                    let nearestX = hoodTargetsX[0];
+                    let minDist = Math.abs(d.x - nearestX);
+                    for (let h = 1; h < hoodTargetsX.length; h++) {
+                        const dist = Math.abs(d.x - hoodTargetsX[h]);
+                        if (dist < minDist) {
+                            minDist = dist;
+                            nearestX = hoodTargetsX[h];
+                        }
                     }
-                    dp.alpha -= dt * 0.45;
-                    if (dp.x <= 245 || dp.alpha <= 0) dustParticles.splice(i, 1);
+                    const dx = nearestX - d.x;
+                    const dy = 212 - d.y;
+                    d.x += dx * dt * 4.5;
+                    d.y += dy * dt * 4.2;
+                    d.life -= dt * 1.15;
+                    if (d.y <= 214 || d.life <= 0) {
+                        dustParticles.splice(i, 1);
+                        continue;
+                    }
                 } else {
-                    // Fan -M10 is OFF: dust drifts lazily outward into plant air
-                    dp.x += dp.driftX * dt;
-                    dp.y -= 10 * dt;
-                    dp.alpha -= dt * 0.35;
-                    if (dp.alpha <= 0) dustParticles.splice(i, 1);
+                    d.x += d.vx * dt;
+                    d.y += d.vy * dt;
+                    d.life -= dt * 0.55;
+                    if (d.life <= 0) {
+                        dustParticles.splice(i, 1);
+                        continue;
+                    }
                 }
             }
 
-            // 7. Update Live Telemetry Strip DOM
             updateTelemetryUI();
         }
 
-        function spawnTransferDust(x, y, hoodX) {
-            if (dustParticles.length > 75) return;
-            if (Math.random() > 0.42) return;
-            dustParticles.push({
-                x: x + (Math.random() - 0.5) * 12,
-                y: y,
-                hoodX: hoodX,
-                driftX: (Math.random() - 0.5) * 18,
-                size: 2.5 + Math.random() * 2.5,
-                alpha: energizedState.k2 ? 0.65 : 0.45
-            });
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
         }
 
-        function updateTelemetryUI() {
-            const throughputEl = document.getElementById('telemetry-throughput');
-            const suctionEl = document.getElementById('telemetry-suction');
-            const siloEl = document.getElementById('telemetry-silo');
-            const chutesEl = document.getElementById('telemetry-chutes');
-            const chuteCard = document.getElementById('telemetry-chute-card');
-            const chuteIcon = document.getElementById('telemetry-chute-icon');
+        function drawElectricMotorUnit(ctx, x, y, isRunning, isTripped, label) {
+            // Finned TEFC industrial electric motor body + terminal box + shaft coupling
+            ctx.save();
+            ctx.translate(x, y);
 
-            // Throughput is active when feeder (-M11) and full conveyor cascade (-M5..-M8) run
-            const activeConveyors = conveyors.filter(c => c.speed > 10).length;
-            let rate = 0;
-            if (energizedState.k3 && activeConveyors === 4) {
-                rate = energizedState.k4 ? 48.5 : 24.0;
-            } else if (activeConveyors > 0) {
-                rate = activeConveyors * 6.2;
-            }
-            throughputEl.textContent = `${rate.toFixed(1)} kg/min`;
+            // Mounting foot
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(-13, 8, 26, 4);
 
-            // Suction pressure (-M9 & -M10)
-            if (energizedState.k2 && energizedState.k1) {
-                suctionEl.textContent = '-420 Pa (ACTIVE)';
-                suctionEl.className = 'mono text-sm font-bold text-sky-700';
-            } else if (energizedState.k1 || energizedState.k2) {
-                suctionEl.textContent = '-195 Pa (PARTIAL)';
-                suctionEl.className = 'mono text-sm font-bold text-amber-700';
-            } else {
-                suctionEl.textContent = '0 Pa (OFF)';
-                suctionEl.className = 'mono text-sm font-bold text-slate-600';
+            // Main cylindrical stator casing
+            ctx.fillStyle = isTripped ? '#991b1b' : (isRunning ? '#065f46' : '#334155');
+            ctx.strokeStyle = isTripped ? '#f87171' : (isRunning ? '#34d399' : '#94a3b8');
+            ctx.lineWidth = 1.4;
+            drawRoundRect(ctx, -14, -9, 28, 18, 3);
+            ctx.fill();
+            ctx.stroke();
+
+            // Cooling ribs
+            ctx.strokeStyle = 'rgba(248, 250, 252, 0.25)';
+            ctx.lineWidth = 1;
+            for (let fy = -5; fy <= 5; fy += 3.3) {
+                ctx.beginPath();
+                ctx.moveTo(-9, fy);
+                ctx.lineTo(8, fy);
+                ctx.stroke();
             }
 
-            // Silo mass
-            const pct = Math.min(100, Math.round((siloMassKg / SILO_CAPACITY_KG) * 100));
-            siloEl.textContent = `${siloMassKg.toFixed(1)} kg (${pct}%)`;
+            // Top electrical terminal box
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1;
+            ctx.fillRect(-5, -14, 10, 5);
+            ctx.strokeRect(-5, -14, 10, 5);
 
-            // Chute buildup status
-            const maxBuildup = Math.max(...chuteBuildup);
-            if (maxBuildup > 3.5) {
-                const blockedIdx = chuteBuildup.indexOf(maxBuildup) + 1;
-                chutesEl.textContent = `CHUTE ${blockedIdx} BUILDUP!`;
-                chutesEl.className = 'mono text-sm font-bold text-red-700';
-                chuteCard.className = 'bg-red-50 border border-red-300 rounded-lg px-3 py-2 flex items-center justify-between';
-                chuteIcon.className = 'fa-solid fa-triangle-exclamation text-red-600 text-base';
-            } else {
-                chutesEl.textContent = 'CLEAR';
-                chutesEl.className = 'mono text-sm font-bold text-emerald-700';
-                chuteCard.className = 'bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center justify-between';
-                chuteIcon.className = 'fa-solid fa-circle-check text-emerald-500 text-base';
+            // End fan cowl
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(-17, -7, 3, 14);
+
+            // Status LED on motor housing
+            ctx.fillStyle = isTripped ? '#ef4444' : (isRunning ? '#10b981' : '#64748b');
+            ctx.beginPath();
+            ctx.arc(10, -5, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (label) {
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(label, 0, 20);
             }
+            ctx.restore();
         }
 
-        // =========================================================================
-        // RENDERING THE INDUSTRIAL PLANT SCHEMATIC ON CANVAS
-        // =========================================================================
-        function drawProductionLine() {
+        function drawPlantScene() {
             const canvas = document.getElementById('plant-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-
             interactiveHitboxes = [];
 
             ctx.save();
@@ -1156,136 +1497,361 @@
             const scaleY = canvas.height / LOGICAL_H;
             ctx.scale(scaleX, scaleY);
 
-            // 1. Industrial Plant Background (Clean Slate Blueprint Grid)
+            // 1. Industrial SCADA Plant Backdrop & Structural Steel Frame
             const bgGrad = ctx.createLinearGradient(0, 0, 0, LOGICAL_H);
-            bgGrad.addColorStop(0, '#0f172a');
-            bgGrad.addColorStop(1, '#1e293b');
+            bgGrad.addColorStop(0, '#090f1d');
+            bgGrad.addColorStop(0.78, '#131f33');
+            bgGrad.addColorStop(1, '#0b1322');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
-            // Subtle engineering grid lines
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+            // Fine CAD Engineering Grid
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.05)';
             ctx.lineWidth = 1;
-            for (let gx = 0; gx < LOGICAL_W; gx += 40) {
+            for (let gx = 20; gx < LOGICAL_W; gx += 20) {
                 ctx.beginPath();
                 ctx.moveTo(gx, 0);
                 ctx.lineTo(gx, LOGICAL_H);
                 ctx.stroke();
             }
-            for (let gy = 0; gy < LOGICAL_H; gy += 40) {
+            for (let gy = 20; gy < LOGICAL_H; gy += 20) {
                 ctx.beginPath();
                 ctx.moveTo(0, gy);
                 ctx.lineTo(LOGICAL_W, gy);
                 ctx.stroke();
             }
 
-            // Factory Floor Slab
-            ctx.fillStyle = '#0b1120';
-            ctx.fillRect(0, 425, LOGICAL_W, 35);
-            ctx.strokeStyle = '#334155';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(0, 425);
-            ctx.lineTo(LOGICAL_W, 425);
-            ctx.stroke();
+            // Structural Building Steel Columns & Overhead Crane/Mezzanine Beams
+            const steelCols = [22, 250, 500, 750, 998, 1144];
+            steelCols.forEach(cx => {
+                ctx.fillStyle = 'rgba(51, 65, 85, 0.42)';
+                ctx.fillRect(cx - 4, 42, 8, 386);
+                ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(cx - 4, 42, 8, 386);
+            });
 
-            // Safety yellow/black hazard stripe along floor edge
+            // Mezzanine Steel Deck Platform under Boiler Hopper & Baghouse
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(22, 152, 478, 7);
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(22, 152, 478, 7);
+
+            // Elevation Datum Markers on far left
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.font = '8px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText('EL +6.0m', 28, 56);
+            ctx.fillText('EL +3.2m', 28, 148);
+            ctx.fillText('EL +0.0m', 28, 422);
+
+            // Reinforced Concrete Plant Floor Slab
+            const floorGrad = ctx.createLinearGradient(0, 428, 0, LOGICAL_H);
+            floorGrad.addColorStop(0, '#334155');
+            floorGrad.addColorStop(1, '#1e293b');
+            ctx.fillStyle = floorGrad;
+            ctx.fillRect(0, 428, LOGICAL_W, 52);
+
+            // Industrial Safety Yellow/Black Hazard Curbing
             ctx.fillStyle = '#eab308';
-            for (let sx = 10; sx < LOGICAL_W; sx += 36) {
-                ctx.fillRect(sx, 427, 18, 4);
+            ctx.fillRect(0, 428, LOGICAL_W, 5);
+            ctx.fillStyle = '#0f172a';
+            for (let hx = 0; hx < LOGICAL_W; hx += 28) {
+                ctx.fillRect(hx, 428, 14, 5);
             }
 
-            // 2. Overhead Dust Extraction Ductwork & Baghouse (-M10)
-            drawDustExtractionSystem(ctx);
+            // Stage Zone Header Bars
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+            ctx.lineWidth = 1;
+            drawRoundRect(ctx, 18, 12, 232, 24, 5);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 10px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText('STAGE 1: ASH FEED & DUST CONTROL (1~)', 26, 28);
 
-            // 3. Boiler Ash Hopper, Cooling Blower (-M9), Airlock (-M11), Vibratory Sifter (-M12)
-            drawFeedAndAuxiliaryStation(ctx);
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+            drawRoundRect(ctx, 262, 12, 730, 24, 5);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText('STAGE 2: 4-STAGE CHARCOAL ASH CONVEYOR CASCADE (3~ 400V)', 274, 28);
 
-            // 4. Transfer Chutes (behind belts) + Chute Buildup Mounds
+            // 2. Baghouse Dust Extraction Manifold & Fan (-M10)
+            drawBaghouseDustSystem(ctx);
+
+            // 3. Boiler Hopper, Cooling Blower (-M9), Rotary Airlock (-M11), Vibratory Sifter (-M12)
+            drawBoilerHopperAndAuxiliaries(ctx);
+
+            // 4. Transfer Chutes between Conveyors
             drawTransferChutes(ctx);
 
-            // 5. Four Cascaded Belt Conveyors (-M5, -M6, -M7, -M8) & Clickable Breakers (-Q5..-Q8)
-            conveyors.forEach((conv, idx) => drawConveyorUnit(ctx, conv, idx));
+            // 5. Four 3-Phase Belt Conveyors (-M5, -M6, -M7, -M8) + Clickable Field Breakers (-Q5..-Q8)
+            conveyors.forEach((c, idx) => {
+                drawConveyorBelt(ctx, c, idx);
+            });
 
-            // 6. Final Charcoal Ash Storage Silo
+            // 6. Charcoal Ash Storage Silo (Right)
             drawStorageSilo(ctx);
 
-            // 7. Render Active Charcoal Ash Granules & Extraction Dust Particles
+            // 7. Live Moving Charcoal Ash Granules & Dust Particles
             drawParticles(ctx);
 
-            // 8. Render Hover Inspection Tooltip if pointer is over any motor/breaker
-            if (hoveredHitbox) {
-                drawHoverTooltip(ctx, hoveredHitbox);
+            // 8. Smart HMI On-Canvas Pile-Up & Crew/Electrical Inspection Callouts
+            drawSmartPileupCallouts(ctx);
+
+            // 9. Interactive Hover Tooltip
+            if (hoveredItem) {
+                drawHoverTooltip(ctx, hoveredItem);
             }
 
             ctx.restore();
         }
 
-        function drawDustExtractionSystem(ctx) {
-            // Main overhead duct pipe from Baghouse (x=235) to Chute 3 (x=795)
-            ctx.fillStyle = '#334155';
-            ctx.strokeStyle = '#64748b';
-            ctx.lineWidth = 1.5;
-            ctx.fillRect(235, 28, 565, 18);
-            ctx.strokeRect(235, 28, 565, 18);
+        function drawBaghouseDustSystem(ctx) {
+            const fanOn = energizedState.k2;
 
-            // Suction drop hoods over Hopper & Transfer Chutes 1, 2, 3
-            const hoodXs = [135, 395, 595, 795];
-            const hoodBottoms = [92, 232, 258, 284];
-            hoodXs.forEach((hx, i) => {
-                // Vertical drop pipe
-                ctx.fillStyle = '#334155';
-                ctx.fillRect(hx - 6, 46, 12, hoodBottoms[i] - 58);
-                ctx.strokeRect(hx - 6, 46, 12, hoodBottoms[i] - 58);
+            // Baghouse Collector Housing with Top Pulse-Jet Header & Conical Hopper
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = fanOn ? '#38bdf8' : '#64748b';
+            ctx.lineWidth = 2;
+            drawRoundRect(ctx, 268, 46, 92, 76, 5);
+            ctx.fill();
+            ctx.stroke();
 
-                // Flared suction hood
+            // Pulse-jet compressed air manifold on top of Baghouse
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(274, 40, 80, 6);
+            for (let vx = 282; vx <= 346; vx += 16) {
+                ctx.fillStyle = fanOn ? '#38bdf8' : '#94a3b8';
+                ctx.fillRect(vx - 2, 36, 4, 5);
+            }
+
+            // Pleated filter cartridges inside Baghouse
+            ctx.strokeStyle = fanOn ? 'rgba(56, 189, 248, 0.55)' : 'rgba(148, 163, 184, 0.25)';
+            ctx.lineWidth = 2;
+            for (let fx = 280; fx <= 348; fx += 11) {
                 ctx.beginPath();
-                ctx.moveTo(hx - 6, hoodBottoms[i] - 12);
-                ctx.lineTo(hx + 6, hoodBottoms[i] - 12);
-                ctx.lineTo(hx + 22, hoodBottoms[i]);
-                ctx.lineTo(hx - 22, hoodBottoms[i]);
+                ctx.moveTo(fx, 66);
+                ctx.lineTo(fx, 108);
+                ctx.stroke();
+            }
+
+            // Baghouse conical dust drop-out bottom
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = fanOn ? '#38bdf8' : '#64748b';
+            ctx.lineWidth = 1.75;
+            ctx.beginPath();
+            ctx.moveTo(272, 122);
+            ctx.lineTo(356, 122);
+            ctx.lineTo(330, 142);
+            ctx.lineTo(298, 142);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Differential pressure indicator on Baghouse
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('BAGHOUSE', 314, 59);
+            ctx.fillStyle = fanOn ? '#38bdf8' : '#94a3b8';
+            ctx.font = '8px "JetBrains Mono", monospace';
+            ctx.fillText(fanOn ? 'ΔP: 620 Pa' : 'ΔP: 0 Pa', 314, 118);
+
+            // Centrifugal Exhaust Fan Volute (-M10) + Direct-Drive Motor
+            ctx.fillStyle = fanOn ? '#0369a1' : '#334155';
+            ctx.strokeStyle = fanOn ? '#7dd3fc' : '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(384, 82, 21, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Exhaust discharge stack with weather cap
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(397, 42, 14, 30);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(394, 39, 20, 3);
+
+            // Spinning impeller blades inside -M10
+            ctx.save();
+            ctx.translate(384, 82);
+            ctx.rotate(fanOn ? rotorPhase * 1.6 : 0);
+            ctx.strokeStyle = '#f8fafc';
+            ctx.lineWidth = 2;
+            for (let b = 0; b < 6; b++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(13, 3);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // Realistic TEFC Electric Motor attached to -M10 fan
+            drawElectricMotorUnit(ctx, 434, 82, fanOn, false, '');
+
+            // Motor badge for -M10
+            drawMotorBadge(
+                ctx, 462, 114, '-M10', '-K2', '-F2', fanOn, false,
+                'Dust Exhaust Fan (230V 1~) • Baghouse negative-pressure suction across conveyor transfer hoods'
+            );
+
+            // Close-Coupled Overhead Galvanized Extraction Duct Header with Bolted Flanges
+            const ductColor = fanOn ? '#0ea5e9' : '#475569';
+            ctx.strokeStyle = ductColor;
+            ctx.lineWidth = 8;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Main manifold drop from baghouse bottom (314, 142) down to header at y = 174
+            ctx.beginPath();
+            ctx.moveTo(314, 142);
+            ctx.lineTo(314, 174);
+            ctx.stroke();
+
+            // Horizontal main extraction header from x=218 (directly inline above -M5 feed) to x=798 (Chute 3)
+            ctx.beginPath();
+            ctx.moveTo(218, 174);
+            ctx.lineTo(798, 174);
+            ctx.stroke();
+
+            // Bolted flange rings along horizontal header
+            ctx.fillStyle = '#cbd5e1';
+            [260, 355, 495, 695].forEach(fx => {
+                ctx.fillRect(fx - 2, 168, 4, 12);
+            });
+
+            // 4 Close-Coupled Suction Hoods (Hood 0 at x=218 aligned straight vertically over -M5 loading zone)
+            const hoods = [
+                { x: 218, yTop: 174, yBottom: 224 },
+                { x: 398, yTop: 174, yBottom: 236 },
+                { x: 598, yTop: 174, yBottom: 262 },
+                { x: 798, yTop: 174, yBottom: 288 }
+            ];
+
+            hoods.forEach((h, idx) => {
+                ctx.strokeStyle = ductColor;
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(h.x, h.yTop);
+                ctx.lineTo(h.x, h.yBottom);
+                ctx.stroke();
+
+                // Balancing damper flange on each vertical drop
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillRect(h.x - 6, h.yTop + 14, 12, 3);
+
+                // Flared suction hood bell
+                ctx.fillStyle = fanOn ? '#0369a1' : '#334155';
+                ctx.strokeStyle = fanOn ? '#38bdf8' : '#64748b';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(h.x - 16, h.yBottom + 10);
+                ctx.lineTo(h.x + 16, h.yBottom + 10);
+                ctx.lineTo(h.x + 8, h.yBottom);
+                ctx.lineTo(h.x - 8, h.yBottom);
                 ctx.closePath();
-                ctx.fillStyle = energizedState.k2 ? '#0f766e' : '#475569';
                 ctx.fill();
-                ctx.strokeStyle = energizedState.k2 ? '#2dd4bf' : '#64748b';
+                ctx.stroke();
+
+                // Vertical suction airflow chevrons when -M10 is active
+                if (fanOn) {
+                    const pulse = (rotorPhase * 8 + idx * 4) % 14;
+                    ctx.strokeStyle = 'rgba(125, 211, 252, 0.8)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(h.x - 5, h.yBottom + 24 - pulse);
+                    ctx.lineTo(h.x, h.yBottom + 19 - pulse);
+                    ctx.lineTo(h.x + 5, h.yBottom + 24 - pulse);
+                    ctx.stroke();
+                }
+            });
+        }
+
+        function drawBoilerHopperAndAuxiliaries(ctx) {
+            const blowerOn = energizedState.k1;
+            const feederOn = energizedState.k3;
+            const sifterOn = energizedState.k4;
+
+            // Boiler Ash Hopper Vessel with Stiffener Ribs
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(92, 58);
+            ctx.lineTo(188, 58);
+            ctx.lineTo(188, 134);
+            ctx.lineTo(156, 174);
+            ctx.lineTo(124, 174);
+            ctx.lineTo(92, 134);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Vertical structural stiffener ribs on hopper
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.5;
+            [116, 140, 164].forEach(rx => {
+                ctx.beginPath();
+                ctx.moveTo(rx, 58);
+                ctx.lineTo(rx, 134);
                 ctx.stroke();
             });
 
-            // Baghouse Dust Filter Unit at x=195..255, y=14..68
-            ctx.fillStyle = '#1e293b';
-            ctx.strokeStyle = energizedState.k2 ? '#10b981' : '#64748b';
-            ctx.lineWidth = 2;
+            // Glowing hot ash bed inside hopper (quenches from red-orange to cooled charcoal grey when -M9 runs)
+            const ashGrad = ctx.createLinearGradient(96, 100, 96, 170);
+            if (blowerOn) {
+                ashGrad.addColorStop(0, '#334155');
+                ashGrad.addColorStop(1, '#0f172a');
+            } else {
+                ashGrad.addColorStop(0, '#b45309');
+                ashGrad.addColorStop(1, '#7c2d12');
+            }
+            ctx.fillStyle = ashGrad;
             ctx.beginPath();
-            ctx.roundRect(195, 14, 56, 54, 6);
+            ctx.moveTo(96, 106);
+            ctx.lineTo(184, 106);
+            ctx.lineTo(184, 132);
+            ctx.lineTo(154, 170);
+            ctx.lineTo(126, 170);
+            ctx.lineTo(96, 132);
+            ctx.closePath();
             ctx.fill();
-            ctx.stroke();
 
-            ctx.fillStyle = '#cbd5e1';
+            ctx.fillStyle = '#f1f5f9';
             ctx.font = 'bold 9px "JetBrains Mono", monospace';
             ctx.textAlign = 'center';
-            ctx.fillText('BAGHOUSE', 223, 33);
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = '8px "JetBrains Mono", monospace';
-            ctx.fillText('FILTER', 223, 45);
+            ctx.fillText('BOILER ASH', 140, 76);
+            ctx.fillText('HOPPER', 140, 88);
+            ctx.fillStyle = blowerOn ? '#6ee7b7' : '#fdba74';
+            ctx.font = 'bold 8px "JetBrains Mono", monospace';
+            ctx.fillText(blowerOn ? '48°C COOLED' : '310°C HOT', 140, 100);
 
-            // Exhaust Fan Motor -M10 at (x=515, y=37)
-            const fanX = 515;
-            const fanY = 37;
-            const m10Run = energizedState.k2;
-
-            ctx.fillStyle = m10Run ? '#064e3b' : '#1e293b';
-            ctx.strokeStyle = m10Run ? '#10b981' : '#64748b';
+            // -M9 Ash Cooling Blower (left of hopper)
+            ctx.fillStyle = blowerOn ? '#059669' : '#334155';
+            ctx.strokeStyle = blowerOn ? '#6ee7b7' : '#64748b';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.arc(fanX, fanY, 17, 0, Math.PI * 2);
+            ctx.arc(42, 128, 17, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
-            // Spinning fan impeller blades
+            // Flanged cooling air duct from -M9 into hopper
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(58, 121, 34, 14);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(72, 119, 4, 18);
+
             ctx.save();
-            ctx.translate(fanX, fanY);
-            ctx.rotate(exhaustFanAngle);
-            ctx.strokeStyle = m10Run ? '#34d399' : '#94a3b8';
+            ctx.translate(42, 128);
+            ctx.rotate(blowerOn ? rotorPhase * 1.5 : 0);
+            ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 2;
             for (let b = 0; b < 4; b++) {
                 ctx.rotate(Math.PI / 2);
@@ -1296,138 +1862,28 @@
             }
             ctx.restore();
 
-            // Tag badge for -M10
-            drawMotorBadge(ctx, fanX + 24, fanY - 14, '-M10', 'DUST FAN (1~)', m10Run, false);
-            interactiveHitboxes.push({
-                type: 'motor', motor: '-M10', contactor: '-K2', breaker: '-F2',
-                title: 'Motor -M10 (Baghouse Exhaust Fan)',
-                subtitle: 'Stage 1 • Page 3 Col 3 • Contactor -K2 • Breaker -F2 • 230V 1~',
-                desc: 'Extracts airborne charcoal ash dust from all 4 transfer hoods into the baghouse filter.',
-                x: fanX - 20, y: fanY - 22, w: 132, h: 42
-            });
-        }
+            drawMotorBadge(
+                ctx, 52, 176, '-M9', '-K1', '-F1', blowerOn, false,
+                'Ash Cooling Blower (230V 1~) • Quenches hot boiler charcoal ash inside primary hopper'
+            );
 
-        function drawFeedAndAuxiliaryStation(ctx) {
-            // Structural steel support frame for Hopper & Sifter
-            ctx.strokeStyle = '#475569';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(105, 185);
-            ctx.lineTo(105, 425);
-            ctx.moveTo(185, 185);
-            ctx.lineTo(185, 425);
-            ctx.moveTo(105, 310);
-            ctx.lineTo(185, 310);
-            ctx.stroke();
+            // -M11 Rotary Airlock Feeder below hopper throat with bolted flanges
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(121, 173, 38, 4);
+            ctx.fillRect(121, 209, 38, 4);
 
-            // Boiler Ash Hopper (x=98..192, y=94..186)
-            ctx.beginPath();
-            ctx.moveTo(98, 94);
-            ctx.lineTo(192, 94);
-            ctx.lineTo(170, 186);
-            ctx.lineTo(120, 186);
-            ctx.closePath();
-            ctx.fillStyle = '#1e293b';
-            ctx.fill();
-            ctx.strokeStyle = '#64748b';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-
-            // Charcoal ash fill inside hopper (shifts from warm ember tint to cool slate when -M9 runs)
-            ctx.beginPath();
-            ctx.moveTo(103, 110);
-            ctx.lineTo(187, 110);
-            ctx.lineTo(168, 184);
-            ctx.lineTo(122, 184);
-            ctx.closePath();
-            const ashHopperGrad = ctx.createLinearGradient(0, 110, 0, 184);
-            if (energizedState.k1) {
-                ashHopperGrad.addColorStop(0, '#334155');
-                ashHopperGrad.addColorStop(1, '#0f172a');
-            } else {
-                ashHopperGrad.addColorStop(0, '#7c2d12');
-                ashHopperGrad.addColorStop(0.45, '#334155');
-                ashHopperGrad.addColorStop(1, '#0f172a');
-            }
-            ctx.fillStyle = ashHopperGrad;
-            ctx.fill();
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = 'bold 9px "JetBrains Mono", monospace';
-            ctx.textAlign = 'center';
-            ctx.fillText('BOILER ASH', 145, 134);
-            ctx.fillStyle = energizedState.k1 ? '#38bdf8' : '#fb923c';
-            ctx.font = '8px "JetBrains Mono", monospace';
-            ctx.fillText(energizedState.k1 ? 'QUENCHED' : 'HOT ASH', 145, 146);
-
-            // Cooling Air Streams inside Hopper (-M9)
-            coolingStreams.forEach(cs => {
-                ctx.strokeStyle = `rgba(56, 189, 248, ${cs.life * 0.75})`;
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.moveTo(cs.x, cs.y);
-                ctx.lineTo(cs.x + 14, cs.y);
-                ctx.stroke();
-            });
-
-            // Cooling Blower -M9 on left side of hopper (x=54, y=144)
-            const m9X = 54;
-            const m9Y = 144;
-            const m9Run = energizedState.k1;
-
-            // Duct connecting -M9 to hopper
-            ctx.fillStyle = '#334155';
-            ctx.fillRect(68, 136, 35, 16);
-
-            ctx.fillStyle = m9Run ? '#064e3b' : '#1e293b';
-            ctx.strokeStyle = m9Run ? '#10b981' : '#64748b';
+            ctx.fillStyle = feederOn ? '#0284c7' : '#334155';
+            ctx.strokeStyle = feederOn ? '#7dd3fc' : '#64748b';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.arc(m9X, m9Y, 17, 0, Math.PI * 2);
+            ctx.arc(140, 193, 16, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
             ctx.save();
-            ctx.translate(m9X, m9Y);
-            ctx.rotate(coolingFanAngle);
-            ctx.strokeStyle = m9Run ? '#38bdf8' : '#94a3b8';
-            ctx.lineWidth = 2;
-            for (let b = 0; b < 4; b++) {
-                ctx.rotate(Math.PI / 2);
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(11, 2);
-                ctx.stroke();
-            }
-            ctx.restore();
-
-            drawMotorBadge(ctx, 12, 92, '-M9', 'COOL BLOWER (1~)', m9Run, false);
-            interactiveHitboxes.push({
-                type: 'motor', motor: '-M9', contactor: '-K1', breaker: '-F1',
-                title: 'Motor -M9 (Ash Cooling Blower)',
-                subtitle: 'Stage 1 • Page 3 Col 2 • Contactor -K1 • Breaker -F1 • 230V 1~',
-                desc: 'Starts first to cool hot charcoal ash in the boiler hopper before mechanical handling.',
-                x: 10, y: 90, w: 105, h: 74
-            });
-
-            // Rotary Airlock Valve -M11 below hopper throat (x=145, y=206)
-            const m11X = 145;
-            const m11Y = 206;
-            const m11Run = energizedState.k3;
-
-            ctx.fillStyle = m11Run ? '#064e3b' : '#1e293b';
-            ctx.strokeStyle = m11Run ? '#10b981' : '#64748b';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(m11X, m11Y, 16, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // 6 rotary star-valve vanes
-            ctx.save();
-            ctx.translate(m11X, m11Y);
-            ctx.rotate(airlockAngle);
-            ctx.strokeStyle = m11Run ? '#34d399' : '#94a3b8';
+            ctx.translate(140, 193);
+            ctx.rotate(feederOn ? rotorPhase * 0.75 : 0);
+            ctx.strokeStyle = '#f8fafc';
             ctx.lineWidth = 2;
             for (let v = 0; v < 6; v++) {
                 ctx.rotate(Math.PI / 3);
@@ -1438,540 +1894,584 @@
             }
             ctx.restore();
 
-            drawMotorBadge(ctx, 14, 192, '-M11', 'AIRLOCK FEED (1~)', m11Run, false);
-            interactiveHitboxes.push({
-                type: 'motor', motor: '-M11', contactor: '-K3', breaker: '-F3',
-                title: 'Motor -M11 (Rotary Airlock Feeder)',
-                subtitle: 'Stage 1 • Page 3 Col 4 • Contactor -K3 • Breaker -F3 • 230V 1~',
-                desc: 'Meters cooled charcoal ash from the hopper into the vibratory sifter without air backflow.',
-                x: 14, y: 188, w: 150, h: 36
-            });
+            drawMotorBadge(
+                ctx, 62, 226, '-M11', '-K3', '-F3', feederOn, false,
+                'Rotary Airlock Feeder (230V 1~) • Meters cooled charcoal ash onto vibratory sifter'
+            );
 
-            // Vibratory Sifter Screen -M12 (x=135..205, y=236..252)
-            const m12Run = energizedState.k4;
-            const vibX = m12Run ? Math.sin(sifterPhase) * 2.5 : 0;
+            // -M12 Vibratory Ash Sifter Deck on isolation springs feeding Belt 1 (-M5)
+            const shakeX = sifterOn ? Math.sin(sifterPhase) * 2.5 : 0;
+            const shakeY = sifterOn ? Math.cos(sifterPhase) * 1.2 : 0;
+
+            // Coil isolation springs under sifter deck
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.5;
+            [126, 178].forEach(sx => {
+                ctx.beginPath();
+                ctx.moveTo(sx, 240);
+                ctx.lineTo(sx, 256);
+                ctx.stroke();
+            });
 
             ctx.save();
-            ctx.translate(vibX, 0);
+            ctx.translate(shakeX, shakeY);
+            ctx.fillStyle = sifterOn ? '#d97706' : '#475569';
+            ctx.strokeStyle = sifterOn ? '#fcd34d' : '#94a3b8';
+            ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.moveTo(130, 232);
-            ctx.lineTo(205, 246);
-            ctx.lineTo(202, 256);
-            ctx.lineTo(128, 242);
+            ctx.moveTo(116, 224);
+            ctx.lineTo(194, 246);
+            ctx.lineTo(190, 257);
+            ctx.lineTo(112, 235);
             ctx.closePath();
-            ctx.fillStyle = m12Run ? '#065f46' : '#334155';
             ctx.fill();
-            ctx.strokeStyle = m12Run ? '#34d399' : '#64748b';
-            ctx.lineWidth = 1.8;
             ctx.stroke();
+
+            // Vibratory exciter motor pod on top of sifter
+            ctx.fillStyle = sifterOn ? '#059669' : '#334155';
+            ctx.fillRect(145, 223, 18, 9);
             ctx.restore();
 
-            drawMotorBadge(ctx, 14, 244, '-M12', 'ASH SIFTER (1~)', m12Run, false);
-            interactiveHitboxes.push({
-                type: 'motor', motor: '-M12', contactor: '-K4', breaker: '-F4',
-                title: 'Motor -M12 (Vibratory Ash Sifter)',
-                subtitle: 'Stage 1 • Page 3 Col 5 • Contactor -K4 • Breaker -F4 • 230V 1~',
-                desc: 'Screens charcoal ash onto Conveyor 1 (-M5). Contact -K4 (13-14) unlocks Stage 2 conveyors.',
-                x: 14, y: 232, w: 192, h: 42
-            });
+            drawMotorBadge(
+                ctx, 74, 290, '-M12', '-K4', '-F4', sifterOn, false,
+                'Vibratory Ash Sifter (230V 1~) • Screens charcoal ash lumps onto Belt 1; enables Stage 2 via -K4'
+            );
         }
 
         function drawTransferChutes(ctx) {
-            // Steel transfer chutes connecting Belt 1->2, Belt 2->3, Belt 3->4
             const chutes = [
-                { x: 376, topY: 256, botY: 300, idx: 0 },
-                { x: 576, topY: 282, botY: 326, idx: 1 },
-                { x: 776, topY: 308, botY: 352, idx: 2 }
+                { x: 382, yTop: 270, yBot: 304 },
+                { x: 582, yTop: 296, yBot: 330 },
+                { x: 782, yTop: 322, yBot: 356 }
             ];
 
-            chutes.forEach(ch => {
-                // Chute backplate
-                ctx.fillStyle = 'rgba(51, 65, 85, 0.65)';
-                ctx.strokeStyle = '#64748b';
-                ctx.lineWidth = 1.5;
+            chutes.forEach((ch, idx) => {
+                const pile = intakeBuildup[idx + 1];
+                ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                ctx.strokeStyle = pile >= 0.25 ? '#ef4444' : '#64748b';
+                ctx.lineWidth = 1.75;
                 ctx.beginPath();
-                ctx.moveTo(ch.x, ch.topY);
-                ctx.lineTo(ch.x + 36, ch.topY + 12);
-                ctx.lineTo(ch.x + 38, ch.botY);
-                ctx.lineTo(ch.x + 12, ch.botY);
+                ctx.moveTo(ch.x, ch.yTop);
+                ctx.lineTo(ch.x + 26, ch.yTop + 4);
+                ctx.lineTo(ch.x + 28, ch.yBot);
+                ctx.lineTo(ch.x + 4, ch.yBot);
                 ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
 
-                // Visual charcoal ash pile-up if downstream conveyor tripped while upstream kept running!
-                const pile = chuteBuildup[ch.idx];
-                if (pile > 0.5) {
-                    const h = Math.min(26, pile * 1.45);
-                    ctx.beginPath();
-                    ctx.moveTo(ch.x + 10, ch.botY);
-                    ctx.quadraticCurveTo(ch.x + 24, ch.botY - h * 1.6, ch.x + 39, ch.botY);
-                    ctx.closePath();
-                    ctx.fillStyle = '#0f172a';
-                    ctx.fill();
-                    ctx.strokeStyle = '#ef4444';
-                    ctx.lineWidth = 1.5;
-                    ctx.stroke();
-
-                    // Warning pill above blocked chute
-                    ctx.fillStyle = '#991b1b';
-                    ctx.beginPath();
-                    ctx.roundRect(ch.x - 12, ch.topY - 22, 66, 16, 4);
-                    ctx.fill();
-                    ctx.fillStyle = '#fecaca';
-                    ctx.font = 'bold 8px "JetBrains Mono", monospace';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('ASH PILE-UP!', ch.x + 21, ch.topY - 11);
-                }
+                // Inspection hatch detail on transfer chute
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(ch.x + 8, ch.yTop + 10, 12, 12);
             });
         }
 
-        function drawConveyorUnit(ctx, conv, idx) {
-            const isRunning = energizedState[conv.id];
-            const isTripped = !breakersHealthy[conv.breaker];
-            const isHovered = hoveredHitbox && (hoveredHitbox.motor === conv.motor || hoveredHitbox.breaker === conv.breaker);
+        function drawConveyorBelt(ctx, c, idx) {
+            const isRunning = energizedState[c.id];
+            const isTripped = !breakersHealthy[c.breaker];
+            const mInfo = stage2Motors[idx];
 
-            // Support steel legs down to factory floor (y=425)
+            // Heavy Structural Steel A-Frame Support Legs with Floor Anchor Baseplates (y=428)
             ctx.strokeStyle = '#475569';
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 4;
             ctx.beginPath();
-            ctx.moveTo(conv.x1 + 14, conv.y1 + conv.radius);
-            ctx.lineTo(conv.x1 + 14, 425);
-            ctx.moveTo(conv.x2 - 14, conv.y2 + conv.radius);
-            ctx.lineTo(conv.x2 - 14, 425);
-            // Cross brace
+            ctx.moveTo(c.x1 + 16, c.y1 + c.radius);
+            ctx.lineTo(c.x1 + 12, 428);
+            ctx.moveTo(c.x2 - 16, c.y2 + c.radius);
+            ctx.lineTo(c.x2 - 12, 428);
+            ctx.stroke();
+
+            // Diagonal cross-brace between support legs
+            ctx.strokeStyle = 'rgba(100, 116, 139, 0.5)';
             ctx.lineWidth = 1.5;
-            ctx.moveTo(conv.x1 + 14, 395);
-            ctx.lineTo(conv.x2 - 14, 395);
-            ctx.stroke();
-
-            // Conveyor belt loop outer profile
-            const angle = Math.atan2(conv.y2 - conv.y1, conv.x2 - conv.x1);
-            const nx = -Math.sin(angle) * conv.radius;
-            const ny = Math.cos(angle) * conv.radius;
-
             ctx.beginPath();
-            ctx.moveTo(conv.x1 - nx, conv.y1 - ny);
-            ctx.lineTo(conv.x2 - nx, conv.y2 - ny);
-            ctx.arc(conv.x2, conv.y2, conv.radius, angle - Math.PI / 2, angle + Math.PI / 2);
-            ctx.lineTo(conv.x1 + nx, conv.y1 + ny);
-            ctx.arc(conv.x1, conv.y1, conv.radius, angle + Math.PI / 2, angle - Math.PI / 2);
-            ctx.closePath();
-
-            ctx.fillStyle = '#1e293b';
-            ctx.fill();
-            ctx.lineWidth = isHovered ? 3 : 2.2;
-            ctx.strokeStyle = isTripped ? '#ef4444' : (isRunning ? '#10b981' : '#64748b');
+            ctx.moveTo(c.x1 + 15, c.y1 + 26);
+            ctx.lineTo(c.x2 - 13, 415);
             ctx.stroke();
 
-            // Animated belt cleats along top and bottom runs
-            const beltLen = Math.hypot(conv.x2 - conv.x1, conv.y2 - conv.y1);
-            const ux = (conv.x2 - conv.x1) / beltLen;
-            const uy = (conv.y2 - conv.y1) / beltLen;
-            ctx.fillStyle = isRunning ? '#34d399' : '#64748b';
+            // Anchor baseplates on floor
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(c.x1 + 4, 424, 16, 4);
+            ctx.fillRect(c.x2 - 20, 424, 16, 4);
 
-            for (let d = conv.beltOffset; d < beltLen; d += 24) {
-                // Top cleat
-                const tx = conv.x1 + ux * d - nx;
-                const ty = conv.y1 + uy * d - ny;
-                ctx.fillRect(tx - 1.5, ty - 2, 3, 2);
+            // Conveyor Steel Stringer Frame & Troughed Rubber Belt
+            const angle = Math.atan2(c.y2 - c.y1, c.x2 - c.x1);
+            const len = Math.hypot(c.x2 - c.x1, c.y2 - c.y1);
 
-                // Bottom cleat
-                const bx = conv.x1 + ux * (beltLen - d) + nx;
-                const by = conv.y1 + uy * (beltLen - d) + ny;
-                ctx.fillRect(bx - 1.5, by, 3, 2);
+            ctx.save();
+            ctx.translate(c.x1, c.y1);
+            ctx.rotate(angle);
+
+            // Rubber side skirting along loading intake
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(2, -c.radius - 6, 36, 5);
+
+            // Outer rubber belt loop
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = isTripped ? '#ef4444' : (isRunning ? '#10b981' : '#64748b');
+            ctx.lineWidth = 2.5;
+            drawRoundRect(ctx, -c.radius, -c.radius, len + c.radius * 2, c.radius * 2, c.radius);
+            ctx.fill();
+            ctx.stroke();
+
+            // Moving chevron belt cleats on top surface
+            ctx.fillStyle = isRunning ? '#34d399' : '#94a3b8';
+            for (let bx = c.beltOffset; bx < len; bx += 24) {
+                ctx.fillRect(bx - 2, -c.radius - 2, 5, 3);
             }
 
-            // Head & Tail Drive Pulleys with rotating spokes
-            [
-                { px: conv.x1, py: conv.y1, isDrive: false },
-                { px: conv.x2, py: conv.y2, isDrive: true }
-            ].forEach(pulley => {
-                ctx.fillStyle = pulley.isDrive && isRunning ? '#064e3b' : '#0f172a';
-                ctx.strokeStyle = isTripped ? '#ef4444' : (isRunning ? '#10b981' : '#94a3b8');
-                ctx.lineWidth = 2;
+            // Carrier idlers along middle
+            ctx.fillStyle = '#64748b';
+            for (let rx = 28; rx < len - 22; rx += 32) {
                 ctx.beginPath();
-                ctx.arc(pulley.px, pulley.py, conv.radius - 2, 0, Math.PI * 2);
+                ctx.arc(rx, 0, 3.8, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Belt section tag
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(c.label, len / 2, 3);
+
+            ctx.restore();
+
+            // Tail & Head Drive Pulleys
+            [
+                { px: c.x1, py: c.y1 },
+                { px: c.x2, py: c.y2 }
+            ].forEach(pulley => {
+                ctx.save();
+                ctx.translate(pulley.px, pulley.py);
+                ctx.rotate(c.wheelAngle);
+                ctx.fillStyle = isTripped ? '#991b1b' : (isRunning ? '#065f46' : '#334155');
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(0, 0, c.radius - 3, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
 
-                // Spokes
-                ctx.save();
-                ctx.translate(pulley.px, pulley.py);
-                ctx.rotate(conv.wheelAngle);
-                ctx.strokeStyle = isRunning ? '#6ee7b7' : '#64748b';
-                ctx.lineWidth = 1.5;
                 ctx.beginPath();
-                ctx.moveTo(-conv.radius + 3, 0);
-                ctx.lineTo(conv.radius - 3, 0);
-                ctx.moveTo(0, -conv.radius + 3);
-                ctx.lineTo(0, conv.radius - 3);
+                ctx.moveTo(-(c.radius - 4), 0);
+                ctx.lineTo(c.radius - 4, 0);
+                ctx.moveTo(0, -(c.radius - 4));
+                ctx.lineTo(0, c.radius - 4);
                 ctx.stroke();
                 ctx.restore();
             });
 
-            // Under-belt Control Box: Motor Tag (-M5..-M8) + Clickable MPCB Breaker (-Q5..-Q8)
-            const midX = (conv.x1 + conv.x2) / 2;
-            const midY = (conv.y1 + conv.y2) / 2 + 24;
+            // Realistic 3-Phase Finned TEFC Gearmotor Drive mounted below head pulley
+            const driveX = c.x2 - 34;
+            const driveY = c.y2 + 25;
+            drawElectricMotorUnit(ctx, driveX, driveY, isRunning, isTripped, '');
 
-            // Motor status badge
-            drawMotorBadge(ctx, midX - 66, midY, conv.motor, `${conv.label} (3~)`, isRunning, isTripped);
-            interactiveHitboxes.push({
-                type: 'motor', motor: conv.motor, contactor: conv.contactor, breaker: conv.breaker,
-                title: `Motor ${conv.motor} (${conv.label} Drive)`,
-                subtitle: `Stage 2 • Page 3 Col ${6 + idx} • Contactor ${conv.contactor} • 400V 3~`,
-                desc: `3-phase induction drive controlled by contactor ${conv.contactor} and protected by breaker ${conv.breaker}.`,
-                x: midX - 66, y: midY, w: 76, h: 32
-            });
+            // Charcoal ash pile-up mound if downstream breaker tripped and ash arrived
+            const pile = intakeBuildup[idx];
+            if (pile > 0.04) {
+                const moundR = 8 + pile * 18;
+                ctx.fillStyle = '#090d16';
+                ctx.strokeStyle = pile >= 0.25 ? '#ef4444' : '#f59e0b';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(c.x1 + 12, c.y1 - c.radius, moundR, Math.PI, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
 
-            // Clickable Breaker Switch Pill (-Q5 .. -Q8)
-            const brkX = midX + 14;
-            const brkY = midY;
-            const brkW = 54;
-            const brkH = 32;
+                // Granular texture dots on ash mound
+                ctx.fillStyle = '#64748b';
+                ctx.fillRect(c.x1 + 8, c.y1 - c.radius - moundR * 0.45, 2, 2);
+                ctx.fillRect(c.x1 + 14, c.y1 - c.radius - moundR * 0.35, 2, 2);
+            }
+
+            // Animated Maintenance Crew Technician clearing ash when Send Crew is active
+            if (crewSent[idx]) {
+                const techX = c.x1 - 2;
+                const techY = c.y1 - c.radius - 16;
+                const shovelSwing = !crewCleared[idx] ? Math.sin(rotorPhase * 2.2) * 4 : 0;
+
+                // High-vis technician badge + hard hat
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.arc(techX, techY - 7, 4.5, Math.PI, 0);
+                ctx.fill();
+                ctx.fillStyle = '#fde68a';
+                ctx.beginPath();
+                ctx.arc(techX, techY - 5, 3.5, 0, Math.PI);
+                ctx.fill();
+                ctx.fillStyle = '#eab308';
+                ctx.fillRect(techX - 4, techY - 1, 8, 9);
+
+                // Shovel tool
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(techX + 2, techY + 2);
+                ctx.lineTo(techX + 12 + shovelSwing, techY + 11);
+                ctx.stroke();
+            }
+
+            // Motor Tag Plate Badge below conveyor
+            const badgeX = (c.x1 + c.x2) / 2 - 26;
+            const badgeY = Math.max(c.y1, c.y2) + 46;
+            drawMotorBadge(
+                ctx, badgeX, badgeY, c.motor, c.contactor, c.breaker, isRunning, isTripped,
+                `${mInfo.role} (${mInfo.detail})`
+            );
+
+            // Realistic Field MPCB Breaker Enclosure Box next to Motor Badge (Clickable!)
+            const brkW = 60;
+            const brkH = 30;
+            const brkX = badgeX + 35;
+            const brkY = badgeY - 15;
 
             ctx.fillStyle = isTripped ? '#7f1d1d' : '#064e3b';
             ctx.strokeStyle = isTripped ? '#f87171' : '#34d399';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.roundRect(brkX, brkY, brkW, brkH, 5);
+            ctx.lineWidth = 1.85;
+            drawRoundRect(ctx, brkX, brkY, brkW, brkH, 5);
             ctx.fill();
             ctx.stroke();
 
-            ctx.fillStyle = isTripped ? '#fecaca' : '#a7f3d0';
-            ctx.font = 'bold 9px "JetBrains Mono", monospace';
-            ctx.textAlign = 'center';
-            ctx.fillText(conv.breaker, brkX + brkW / 2, brkY + 13);
+            // Rotary breaker switch visual inside box
+            ctx.fillStyle = isTripped ? '#ef4444' : '#10b981';
+            ctx.beginPath();
+            ctx.arc(brkX + 12, brkY + 15, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            if (isTripped) {
+                ctx.moveTo(brkX + 8, brkY + 11);
+                ctx.lineTo(brkX + 16, brkY + 19);
+            } else {
+                ctx.moveTo(brkX + 12, brkY + 10);
+                ctx.lineTo(brkX + 12, brkY + 20);
+            }
+            ctx.stroke();
+
             ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 9px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(c.breaker, brkX + 22, brkY + 12);
+            ctx.fillStyle = isTripped ? '#fca5a5' : '#6ee7b7';
             ctx.font = 'bold 8px "JetBrains Mono", monospace';
-            ctx.fillText(isTripped ? 'TRIP!' : 'ON ▾', brkX + brkW / 2, brkY + 25);
+            ctx.fillText(isTripped ? 'TRIP!' : 'ON', brkX + 22, brkY + 23);
+
+            // Electrical Team Inspection Beacon if Electrical Team was alarmed for this breaker
+            if (electricalAlarmed[idx]) {
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.5;
+                drawRoundRect(ctx, brkX - 6, brkY + brkH + 4, brkW + 12, 15, 4);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#fde047';
+                ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('⚡ ELEC INSPECTING', brkX + brkW / 2, brkY + brkH + 14);
+            }
 
             interactiveHitboxes.push({
-                type: 'breaker', motor: conv.motor, breaker: conv.breaker,
-                title: `Breaker ${conv.breaker} (Click to Toggle)`,
-                subtitle: isTripped ? `Contactor ${conv.contactor} • STATUS: TRIPPED (OPEN)` : `Contactor ${conv.contactor} • STATUS: CLOSED (HEALTHY)`,
-                desc: `Protects ${conv.motor} and interlocks downstream conveyors. Click to simulate an overload trip.`,
-                x: brkX, y: brkY, w: brkW, h: brkH
+                x: brkX,
+                y: brkY,
+                w: brkW,
+                h: brkH,
+                clickable: true,
+                onClick: () => toggleBreaker(c.breaker),
+                title: `Field MPCB Breaker ${c.breaker} (${isTripped ? 'TRIPPED' : 'CLOSED'})`,
+                desc: `Click to ${isTripped ? 'reset' : 'simulate overload trip on'} ${c.breaker}. Interlocked with contactor ${c.contactor} (${c.motor}).`
             });
         }
 
         function drawStorageSilo(ctx) {
-            const sx = 1008;
-            const sy = 235;
-            const sw = 124;
-            const sh = 163;
+            const sx = 1018;
+            const sy = 214;
+            const sw = 122;
+            const sh = 178;
+            const pct = Math.min(100, Math.round((siloMassKg / SILO_CAPACITY_KG) * 100));
+            const siloReady = pct >= 95;
 
-            // Silo Structural Support Legs down to factory floor (y=425)
+            // Heavy steel support legs anchored to floor (y=428)
             ctx.strokeStyle = '#64748b';
-            ctx.lineWidth = 4;
+            ctx.lineWidth = 4.5;
             ctx.beginPath();
-            ctx.moveTo(sx + 12, sy + sh - 8);
-            ctx.lineTo(sx + 6, 425);
-            ctx.moveTo(sx + sw - 12, sy + sh - 8);
-            ctx.lineTo(sx + sw - 6, 425);
-            // Cross bracing
-            ctx.lineWidth = 2;
-            ctx.moveTo(sx + 8, 408);
-            ctx.lineTo(sx + sw - 8, 408);
+            ctx.moveTo(sx + 14, sy + sh - 24);
+            ctx.lineTo(sx + 14, 428);
+            ctx.moveTo(sx + sw - 14, sy + sh - 24);
+            ctx.lineTo(sx + sw - 14, 428);
             ctx.stroke();
 
-            // Feed Hood connecting Belt 4 discharge (-M8) into Silo left inlet
-            ctx.fillStyle = 'rgba(51, 65, 85, 0.85)';
-            ctx.strokeStyle = '#64748b';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(985, 326);
-            ctx.lineTo(sx + 2, 334);
-            ctx.lineTo(sx + 2, 372);
-            ctx.lineTo(985, 362);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            // Silo Main Cylindrical Vessel + Conical Discharge Hopper
-            ctx.beginPath();
-            ctx.moveTo(sx, sy + 14);
-            ctx.quadraticCurveTo(sx + sw / 2, sy - 8, sx + sw, sy + 14);
-            ctx.lineTo(sx + sw, sy + sh);
-            ctx.lineTo(sx + sw / 2 + 16, sy + sh + 22);
-            ctx.lineTo(sx + sw / 2 - 16, sy + sh + 22);
-            ctx.lineTo(sx, sy + sh);
-            ctx.closePath();
-            ctx.fillStyle = '#1e293b';
-            ctx.fill();
-            ctx.strokeStyle = energizedState.k8 ? '#38bdf8' : '#64748b';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-
-            // Charcoal Ash Fill Level inside Silo
-            const fillRatio = Math.min(1, siloMassKg / SILO_CAPACITY_KG);
-            if (fillRatio > 0.005) {
-                const bedY = 398 - fillRatio * 145;
-                ctx.save();
-                ctx.beginPath();
-                ctx.moveTo(sx + 2, sy + 14);
-                ctx.quadraticCurveTo(sx + sw / 2, sy - 6, sx + sw - 2, sy + 14);
-                ctx.lineTo(sx + sw - 2, sy + sh - 1);
-                ctx.lineTo(sx + sw / 2 + 14, sy + sh + 20);
-                ctx.lineTo(sx + sw / 2 - 14, sy + sh + 20);
-                ctx.lineTo(sx + 2, sy + sh - 1);
-                ctx.closePath();
-                ctx.clip();
-
-                const ashGrad = ctx.createLinearGradient(0, bedY - 12, 0, sy + sh + 22);
-                ashGrad.addColorStop(0, '#475569');
-                ashGrad.addColorStop(0.2, '#1e293b');
-                ashGrad.addColorStop(1, '#090d16');
-                ctx.fillStyle = ashGrad;
-
-                ctx.beginPath();
-                ctx.moveTo(sx, bedY + 6);
-                ctx.quadraticCurveTo(sx + sw * 0.45, bedY - 10, sx + sw, bedY + 4);
-                ctx.lineTo(sx + sw, sy + sh + 24);
-                ctx.lineTo(sx, sy + sh + 24);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-            }
-
-            // Sight-glass level gauge bar on right side of Silo
-            const gaugeX = sx + sw - 14;
-            const gaugeTop = sy + 24;
-            const gaugeH = 128;
-            ctx.fillStyle = '#0f172a';
-            ctx.strokeStyle = '#475569';
-            ctx.lineWidth = 1;
-            ctx.fillRect(gaugeX, gaugeTop, 6, gaugeH);
-            ctx.strokeRect(gaugeX, gaugeTop, 6, gaugeH);
-
-            const fillH = Math.round(gaugeH * fillRatio);
-            if (fillH > 0) {
-                ctx.fillStyle = fillRatio > 0.85 ? '#f59e0b' : '#38bdf8';
-                ctx.fillRect(gaugeX + 1, gaugeTop + gaugeH - fillH, 4, fillH);
-            }
-
-            // Silo Header & Mass Labels
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#f8fafc';
-            ctx.font = 'bold 10px "JetBrains Mono", monospace';
-            ctx.fillText('ASH STORAGE', sx + sw / 2 - 3, sy + 28);
-            ctx.fillText('SILO', sx + sw / 2 - 3, sy + 40);
-
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
-            ctx.fillText(`${siloMassKg.toFixed(0)} / ${SILO_CAPACITY_KG} kg`, sx + sw / 2 - 3, sy + 56);
-
-            // Bottom rotary discharge slide gate
-            ctx.fillStyle = '#334155';
+            // Roof handrail & ultrasonic level sensor mast
             ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.25;
+            ctx.strokeRect(sx + 18, sy - 8, sw - 36, 8);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(sx + sw / 2 - 4, sy - 14, 8, 8);
+
+            // Silo cylindrical body + conical hopper bottom
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = siloReady ? '#f59e0b' : '#38bdf8';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy + 18);
+            ctx.lineTo(sx + sw / 2, sy);
+            ctx.lineTo(sx + sw, sy + 18);
+            ctx.lineTo(sx + sw, sy + sh - 38);
+            ctx.lineTo(sx + sw / 2 + 15, sy + sh);
+            ctx.lineTo(sx + sw / 2 - 15, sy + sh);
+            ctx.lineTo(sx, sy + sh - 38);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Circumferential bolted ring stiffeners
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+            ctx.lineWidth = 1.25;
+            [sy + 54, sy + 94, sy + 134].forEach(ry => {
+                ctx.beginPath();
+                ctx.moveTo(sx + 2, ry);
+                ctx.lineTo(sx + sw - 2, ry);
+                ctx.stroke();
+            });
+
+            // Vertical Sight-Glass Level Bar on right edge of Silo
+            const barX = sx + sw - 18;
+            const barY = sy + 26;
+            const barW = 10;
+            const barH = sh - 68;
+            ctx.fillStyle = '#090f1d';
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1;
+            ctx.fillRect(barX, barY, barW, barH);
+            ctx.strokeRect(barX, barY, barW, barH);
+
+            const fillH = Math.round((pct / 100) * barH);
+            if (fillH > 0) {
+                ctx.fillStyle = siloReady ? '#f59e0b' : '#38bdf8';
+                ctx.fillRect(barX + 1, barY + barH - fillH, barW - 2, fillH);
+            }
+
+            // 95% HI-HI threshold tick on sight glass
+            const hiY = barY + Math.round(barH * 0.05);
+            ctx.strokeStyle = '#ef4444';
             ctx.lineWidth = 1.5;
-            ctx.fillRect(sx + sw / 2 - 18, sy + sh + 22, 36, 7);
-            ctx.strokeRect(sx + sw / 2 - 18, sy + sh + 22, 36, 7);
+            ctx.beginPath();
+            ctx.moveTo(barX - 3, hiY);
+            ctx.lineTo(barX + barW + 2, hiY);
+            ctx.stroke();
+
+            // Pneumatic slide-gate valve at bottom cone
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(sx + sw / 2 - 18, sy + sh, 36, 7);
+
+            // Silo labels & telemetry
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('CHARCOAL ASH', sx + sw / 2 - 6, sy + 28);
+            ctx.fillText('STORAGE SILO', sx + sw / 2 - 6, sy + 40);
+
+            ctx.fillStyle = siloReady ? '#f59e0b' : '#38bdf8';
+            ctx.font = 'bold 10.5px "JetBrains Mono", monospace';
+            ctx.fillText(`${siloMassKg.toFixed(0)} kg`, sx + sw / 2 - 6, sy + 56);
+            ctx.fillStyle = siloReady ? '#fcd34d' : '#94a3b8';
+            ctx.font = '9px "JetBrains Mono", monospace';
+            ctx.fillText(siloReady ? `${pct}% READY!` : `(${pct}% FULL)`, sx + sw / 2 - 6, sy + 69);
+
+            ctx.fillStyle = '#6ee7b7';
+            ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+            ctx.fillText(`DISCHARGED: ${silosDischargedCount}`, sx + sw / 2 - 6, sy + 85);
         }
 
-        function drawMotorBadge(ctx, x, y, tag, label, isRunning, isTripped) {
-            ctx.font = '8px "JetBrains Mono", monospace';
-            const labelW = ctx.measureText(label).width;
-            const boxW = Math.max(76, Math.ceil(labelW + 14));
-            const boxH = 32;
+        function drawMotorBadge(ctx, x, y, motorTag, contactorTag, breakerTag, isRunning, isTripped, subtitle) {
+            const w = 62;
+            const h = 28;
+            const bx = x - w / 2;
+            const by = y - h / 2;
 
-            const bg = isTripped ? '#7f1d1d' : (isRunning ? '#064e3b' : '#1e293b');
-            const border = isTripped ? '#f87171' : (isRunning ? '#10b981' : '#64748b');
-            const tagColor = isTripped ? '#fecaca' : (isRunning ? '#6ee7b7' : '#e2e8f0');
-            const stateText = isTripped ? 'TRIP' : (isRunning ? 'RUN' : 'OFF');
-
-            ctx.fillStyle = bg;
-            ctx.strokeStyle = border;
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.roundRect(x, y, boxW, boxH, 5);
+            ctx.fillStyle = isTripped ? '#7f1d1d' : (isRunning ? '#065f46' : '#1e293b');
+            ctx.strokeStyle = isTripped ? '#ef4444' : (isRunning ? '#10b981' : '#64748b');
+            ctx.lineWidth = 1.75;
+            drawRoundRect(ctx, bx, by, w, h, 6);
             ctx.fill();
             ctx.stroke();
 
-            // Status LED indicator
-            ctx.fillStyle = isTripped ? '#ef4444' : (isRunning ? '#34d399' : '#64748b');
-            ctx.beginPath();
-            ctx.arc(x + 9, y + 10, 3, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Motor Tag (-M5..-M12)
-            ctx.textAlign = 'left';
-            ctx.fillStyle = tagColor;
-            ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
-            ctx.fillText(tag, x + 16, y + 13);
-
-            // Right-aligned status code
-            ctx.textAlign = 'right';
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 8px "JetBrains Mono", monospace';
-            ctx.fillText(stateText, x + boxW - 6, y + 13);
+            ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(motorTag, x, by + 12);
 
-            // Role subtitle
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#cbd5e1';
+            ctx.fillStyle = isTripped ? '#fca5a5' : (isRunning ? '#6ee7b7' : '#94a3b8');
             ctx.font = '8px "JetBrains Mono", monospace';
-            ctx.fillText(label, x + 6, y + 25);
+            ctx.fillText(`${contactorTag}/${breakerTag}`, x, by + 23);
+
+            interactiveHitboxes.push({
+                x: bx,
+                y: by,
+                w: w,
+                h: h,
+                clickable: false,
+                title: `Motor ${motorTag} • Contactor ${contactorTag} • Breaker ${breakerTag}`,
+                desc: subtitle
+            });
         }
 
         function drawParticles(ctx) {
-            // 1. Render Charcoal Ash Granules along hopper, sifter, belts, and chutes
+            // Cooling air streams
+            coolingStreams.forEach(s => {
+                ctx.fillStyle = `rgba(125, 211, 252, ${Math.max(0, s.life * 0.75)})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Charcoal ash granules
             ashParticles.forEach(p => {
-                ctx.fillStyle = p.color;
+                ctx.fillStyle = p.shade;
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 0.6;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                 ctx.fill();
-
-                // Subtle mineral glint so dark charcoal granules remain legible
-                ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
-                ctx.fillRect(p.x - 0.8, p.y - 0.8, 1.4, 1.4);
+                ctx.stroke();
             });
 
-            // 2. Render Dust Extraction Plumes (-M10 suction hoods)
-            dustParticles.forEach(dp => {
-                ctx.fillStyle = energizedState.k2
-                    ? `rgba(125, 211, 252, ${Math.max(0, dp.alpha * 0.65)})`
-                    : `rgba(148, 163, 184, ${Math.max(0, dp.alpha)})`;
+            // Airborne charcoal dust particles
+            dustParticles.forEach(d => {
+                ctx.fillStyle = `rgba(203, 213, 225, ${Math.max(0, d.life * 0.55)})`;
                 ctx.beginPath();
-                ctx.arc(dp.x, dp.y, dp.size, 0, Math.PI * 2);
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
                 ctx.fill();
             });
         }
 
+        function drawSmartPileupCallouts(ctx) {
+            if (activePileupIdx < 0) return;
+            const c = conveyors[activePileupIdx];
+            const mInfo = stage2Motors[activePileupIdx];
+
+            const boxW = 310;
+            const boxH = 54;
+            const bx = Math.min(LOGICAL_W - boxW - 20, Math.max(20, c.x1 - 70));
+            const by = Math.max(46, c.y1 - c.radius - 76);
+
+            // Pointer arrow down to the pile-up location
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(c.x1 + 10, by + boxH);
+            ctx.lineTo(c.x1 + 10, c.y1 - c.radius - 8);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(120, 53, 15, 0.95)';
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            drawRoundRect(ctx, bx, by, boxW, boxH, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#fef3c7';
+            ctx.font = 'bold 10px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(`⚠ ASH PILING UP AT ${mInfo.motor} (${mInfo.breaker} TRIPPED)`, bx + 10, by + 17);
+
+            ctx.fillStyle = '#fde68a';
+            ctx.font = '9.5px "Inter", sans-serif';
+            ctx.fillText('Send Crew for Manual Ash Removal & Alarm Electrical Team.', bx + 10, by + 33);
+
+            const statusTags = [];
+            if (crewSent[activePileupIdx]) statusTags.push('✓ CREW DISPATCHED');
+            if (electricalAlarmed[activePileupIdx]) statusTags.push('✓ ELECTRICAL ALARMED');
+            if (statusTags.length > 0) {
+                ctx.fillStyle = '#6ee7b7';
+                ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+                ctx.fillText(statusTags.join('  |  '), bx + 10, by + 46);
+            }
+        }
+
         function wrapCanvasText(ctx, text, maxWidth) {
-            const words = String(text || '').split(/\s+/);
+            const words = text.split(' ');
             const lines = [];
             let currentLine = '';
 
             words.forEach(word => {
-                const candidate = currentLine ? `${currentLine} ${word}` : word;
-                if (ctx.measureText(candidate).width <= maxWidth) {
-                    currentLine = candidate;
-                } else {
-                    if (currentLine) lines.push(currentLine);
+                const testLine = currentLine ? `${currentLine} ${word}` : word;
+                if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+                    lines.push(currentLine);
                     currentLine = word;
+                } else {
+                    currentLine = testLine;
                 }
             });
             if (currentLine) lines.push(currentLine);
             return lines;
         }
 
-        function drawHoverTooltip(ctx, hb) {
+        function drawHoverTooltip(ctx, item) {
             const padX = 12;
             const padY = 10;
-            const maxTextW = 346;
-            const boxW = maxTextW + padX * 2;
+            const maxW = 340;
 
-            // Measure and wrap all text sections so nothing is ever truncated
-            ctx.font = 'bold 11.5px "Inter", sans-serif';
-            const titleLines = wrapCanvasText(ctx, hb.title, maxTextW);
+            ctx.font = 'bold 11px "JetBrains Mono", monospace';
+            const titleLines = wrapCanvasText(ctx, item.title, maxW - padX * 2);
 
-            ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
-            const subLines = wrapCanvasText(ctx, hb.subtitle, maxTextW);
+            ctx.font = '11px "Inter", sans-serif';
+            const descLines = wrapCanvasText(ctx, item.desc, maxW - padX * 2);
 
-            ctx.font = '10.5px "Inter", sans-serif';
-            const descLines = wrapCanvasText(ctx, hb.desc, maxTextW);
+            const lineH = 15;
+            const boxW = maxW;
+            const boxH = padY * 2 + (titleLines.length + descLines.length) * lineH + 4;
 
-            const titleLineH = 15;
-            const subLineH = 14;
-            const descLineH = 14.5;
-            const boxH = padY * 2 + titleLines.length * titleLineH + subLines.length * subLineH + descLines.length * descLineH + 6;
-
-            const anchorX = hb.x + hb.w / 2;
-            let tx = anchorX - boxW / 2;
+            let tx = item.x + item.w / 2 - boxW / 2;
             tx = Math.max(12, Math.min(LOGICAL_W - boxW - 12, tx));
 
-            // Prefer placing tooltip above target; place below if near top edge
-            let placeBelow = false;
-            let ty = hb.y - boxH - 12;
-            if (ty < 10) {
-                ty = hb.y + hb.h + 12;
-                placeBelow = true;
+            let ty = item.y - boxH - 10;
+            if (ty < 12) {
+                ty = item.y + item.h + 10;
             }
-            ty = Math.max(10, Math.min(LOGICAL_H - boxH - 10, ty));
 
-            const accentColor = hb.type === 'breaker' ? '#f59e0b' : '#38bdf8';
-
-            // Subtle drop shadow + rounded container
-            ctx.save();
-            ctx.shadowColor = 'rgba(2, 6, 23, 0.65)';
-            ctx.shadowBlur = 14;
-            ctx.shadowOffsetY = 4;
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.97)';
-            ctx.strokeStyle = accentColor;
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.roundRect(tx, ty, boxW, boxH, 8);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.96)';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 1.5;
+            drawRoundRect(ctx, tx, ty, boxW, boxH, 8);
             ctx.fill();
-            ctx.restore();
-
-            ctx.strokeStyle = accentColor;
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.roundRect(tx, ty, boxW, boxH, 8);
             ctx.stroke();
 
-            // Pointer triangle linking tooltip to the hovered motor/contactor/breaker
-            const tipX = Math.max(tx + 14, Math.min(tx + boxW - 14, anchorX));
-            ctx.fillStyle = accentColor;
-            ctx.beginPath();
-            if (placeBelow) {
-                ctx.moveTo(tipX - 6, ty);
-                ctx.lineTo(tipX + 6, ty);
-                ctx.lineTo(tipX, ty - 6);
-            } else {
-                ctx.moveTo(tipX - 6, ty + boxH);
-                ctx.lineTo(tipX + 6, ty + boxH);
-                ctx.lineTo(tipX, ty + boxH + 6);
-            }
-            ctx.closePath();
-            ctx.fill();
-
-            // Render wrapped lines
             ctx.textAlign = 'left';
-            let cursorY = ty + padY + 11;
-
-            ctx.fillStyle = '#f8fafc';
-            ctx.font = 'bold 11.5px "Inter", sans-serif';
+            let curY = ty + padY + 11;
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 11px "JetBrains Mono", monospace';
             titleLines.forEach(line => {
-                ctx.fillText(line, tx + padX, cursorY);
-                cursorY += titleLineH;
+                ctx.fillText(line, tx + padX, curY);
+                curY += lineH;
             });
 
-            cursorY += 1;
-            ctx.fillStyle = hb.type === 'breaker' ? '#fbbf24' : '#38bdf8';
-            ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
-            subLines.forEach(line => {
-                ctx.fillText(line, tx + padX, cursorY);
-                cursorY += subLineH;
-            });
-
-            cursorY += 3;
+            curY += 3;
             ctx.fillStyle = '#e2e8f0';
-            ctx.font = '10.5px "Inter", sans-serif';
+            ctx.font = '11px "Inter", sans-serif';
             descLines.forEach(line => {
-                ctx.fillText(line, tx + padX, cursorY);
-                cursorY += descLineH;
+                ctx.fillText(line, tx + padX, curY);
+                curY += lineH;
             });
         }
 
-        function simulationLoop(now) {
-            const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
-            lastFrameTime = now;
+        function plantLoop(timestamp) {
+            if (!lastFrameTime) lastFrameTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastFrameTime) / 1000);
+            lastFrameTime = timestamp;
 
-            try {
-                updatePhysics(dt);
-                drawProductionLine();
-            } catch (err) {
-                console.error('Simulation frame error:', err);
-            }
-
-            requestAnimationFrame(simulationLoop);
+            updatePlantPhysics(dt);
+            drawPlantScene();
+            requestAnimationFrame(plantLoop);
         }
 
         // Boot
         window.onload = function() {
             initCards();
+            setupCanvas();
             renderState();
-            initProductionLineCanvas();
+            requestAnimationFrame(plantLoop);
         };
     </script>
 </body>
