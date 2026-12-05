@@ -1053,7 +1053,7 @@
 
             if (pileIdx >= 0) {
                 const mInfo = stage2Motors[pileIdx];
-                chutesEl.textContent = crewCleared[pileIdx] ? `CLEARED (${mInfo.motor})` : `PILE-UP AT ${mInfo.motor}`;
+                chutesEl.textContent = crewCleared[pileIdx] ? `CLEARING (${mInfo.motor})` : `PILE-UP AT ${mInfo.motor}`;
                 chutesEl.className = crewCleared[pileIdx] ? 'mono text-sm font-bold text-amber-700' : 'mono text-sm font-bold text-red-700';
                 chuteCard.className = 'bg-red-50 border border-red-300 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
                 chuteIcon.className = 'fa-solid fa-triangle-exclamation text-red-600 text-sm';
@@ -1086,7 +1086,7 @@
                 btnCrew.className = crewSent[pileIdx]
                     ? 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5'
                     : 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-amber-600 hover:bg-amber-700 active:scale-95 text-white shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5';
-                btnCrewText.textContent = crewSent[pileIdx] ? (crewCleared[pileIdx] ? 'Ash Cleared (Crew On-Site)' : 'Crew Dispatched') : 'Send Crew (Ash Removal)';
+                btnCrewText.textContent = crewSent[pileIdx] ? (crewCleared[pileIdx] ? 'Ash Clearing in Progress (Crew On-Site)' : 'Crew Dispatched') : 'Send Crew (Ash Removal)';
 
                 btnElec.className = electricalAlarmed[pileIdx]
                     ? 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400 shadow-sm transition-all duration-150 cursor-pointer flex items-center gap-1.5'
