@@ -274,6 +274,24 @@
                 max-width: 100%;
             }
         }
+
+        .reveal-btn {
+            background: none;
+            border: 1px solid #2980b9;
+            color: #2980b9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-family: inherit;
+            cursor: pointer;
+            margin-right: 20px;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-btn:hover {
+            background-color: #2980b9;
+            color: #fff;
+        }
         
     </style>
 </head>
@@ -314,9 +332,11 @@
                 <a href="mailto:rajhoashal@gmail.com">
                     <i class="fa-solid fa-envelope" aria-hidden="true"></i>rajhoashal@gmail.com
                 </a> 
-                <a href="tel:+94779224564">
-                    <i class="fa-solid fa-phone" aria-hidden="true"></i>+94 77 922 4564
-                </a>
+                <span id="phone-container">
+                    <button type="button" class="reveal-btn" onclick="revealPhone()">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i> Show Phone
+                    </button>
+                </span>
                 <a href="https://scholar.google.com/citations?hl=en&user=nbkQiEAAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer">
                     <i class="fa fa-graduation-cap" aria-hidden="true"></i>Google Scholar
                 </a>
@@ -502,6 +522,18 @@
     <footer style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd;">
         <p>&copy; 2026 Hoashalarajh Rajendran</p>
     </footer>
+
+    <script>
+        function revealPhone() {
+            const p1 = "+94 77";
+            const p2 = "922 4564";
+            const fullNumber = p1 + " " + p2;
+            const telHref = "tel:" + fullNumber.replace(/\s+/g, "");
+            
+            document.getElementById("phone-container").innerHTML = 
+                `<a href="${telHref}"><i class="fa-solid fa-phone" aria-hidden="true"></i>${fullNumber}</a>`;
+        }
+    </script>
 
 </body>
 </html>
