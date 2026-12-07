@@ -2970,18 +2970,18 @@
             const feederOn = energizedState.k2;
             const sifterOn = energizedState.k3;
 
-            // Boiler Furnace Header Box (top-left) feeding hot flue gas to Flue Baghouse & bottom ash to Hopper
+            // Boiler Furnace Header Box (top-left) — Always ON (independent boiler control loop)
             ctx.fillStyle = '#1e293b';
-            ctx.strokeStyle = plcEnabled ? '#f97316' : '#64748b';
+            ctx.strokeStyle = '#f97316';
             ctx.lineWidth = 2;
             drawRoundRect(ctx, 24, 36, 164, 42, 5);
             ctx.fill();
             ctx.stroke();
 
-            // Furnace Combustion Glow Window
+            // Furnace Combustion Glow Window (always lit)
             const fireGrad = ctx.createLinearGradient(34, 44, 34, 70);
-            fireGrad.addColorStop(0, plcEnabled ? '#fbbf24' : '#475569');
-            fireGrad.addColorStop(1, plcEnabled ? '#ea580c' : '#334155');
+            fireGrad.addColorStop(0, '#fbbf24');
+            fireGrad.addColorStop(1, '#ea580c');
             ctx.fillStyle = fireGrad;
             drawRoundRect(ctx, 34, 44, 42, 26, 3);
             ctx.fill();
@@ -2990,9 +2990,9 @@
             ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
             ctx.textAlign = 'left';
             ctx.fillText('BIOMASS BOILER', 84, 54);
-            ctx.fillStyle = plcEnabled ? '#fdba74' : '#94a3b8';
+            ctx.fillStyle = '#fdba74';
             ctx.font = '7.5px "JetBrains Mono", monospace';
-            ctx.fillText(plcEnabled ? 'FURNACE ACTIVE' : 'FURNACE STANDBY', 84, 66);
+            ctx.fillText('FURNACE ACTIVE', 84, 66);
 
             // Ash Hopper Casing (below boiler furnace)
             ctx.fillStyle = '#1e293b';
