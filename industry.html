@@ -200,7 +200,7 @@
                         <h1 class="text-xl sm:text-2xl font-bold text-[#2c3e50] tracking-tight">Industrial Motor Control &amp; HMI</h1>
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-800 text-sky-300 border border-slate-700">IEC 81346</span>
                     </div>
-                    <p class="text-xs text-slate-600 mt-0.5">Automated Charcoal Ash Handling &amp; Redundant ID Fan Control — Interactive SCADA Digital Twin</p>
+                    <p class="text-xs text-slate-600 mt-0.5">Biomass Boiler Flue Gas ID Fan, Ash Handling &amp; Conveyor Dust Extraction (-M13) — Interactive SCADA Digital Twin</p>
                 </div>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-[11px] mono">
@@ -247,7 +247,7 @@
                                 <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                 <span class="pointer-events-none">Enable Remote PLC (-X0)</span>
                             </button>
-                            <button type="button" onclick="resetAllFaults()" class="py-2.5 px-3 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 shadow-sm transition-all-300 cursor-pointer" title="Reset All Tripped Breakers (-F4, -F4A..C, -Q5..-Q8)">
+                            <button type="button" onclick="resetAllFaults()" class="py-2.5 px-3 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 shadow-sm transition-all-300 cursor-pointer" title="Reset All Tripped Breakers (-F4, -F4A..C, -F8, -Q5..-Q8)">
                                 Reset All
                             </button>
                         </div>
@@ -258,13 +258,13 @@
                 <div class="lg:col-span-2 scada-panel rounded-xl p-5 flex flex-col justify-between border-t-4 border-t-[#2980b9]">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-[#2980b9] mono">OPERATION SEQUENCE</span>
-                        <span id="active-count" class="mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200/80 text-slate-700">0 / 8 Drives Active</span>
+                        <span id="active-count" class="mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200/80 text-slate-700">0 / 9 Drives Active</span>
                     </div>
 
                     <div id="narrator-box" class="bg-white border border-slate-200 rounded-lg p-3.5 my-auto shadow-inner">
                         <p id="narrator-title" class="text-sm font-bold text-[#2c3e50]">System Standby — Press "Enable Remote PLC (-X0)" to Start</p>
                         <p id="narrator-desc" class="text-xs text-slate-600 mt-1">
-                            Sequence energizes <strong>-K0</strong> via <strong>-X0</strong>, starts 1~ auxiliaries (<strong>-M9..-M11</strong>), then stages the selected ID fan branch (<strong>-M12</strong> or 1~ series <strong>-M12A..C</strong>) to draw hot gas from the boiler furnace to the exhaust stack, followed by conveyors (<strong>-M5..-M8</strong>).
+                            Sequence energizes <strong>-K0</strong> via <strong>-X0</strong>, starts 1~ auxiliaries (<strong>-M9..-M11</strong>), stages the boiler flue ID fan (<strong>-M12</strong> or 1~ series <strong>-M12A..C</strong>), starts Conveyor Dust Exhaust Fan <strong>-M13</strong> (<strong>-F8</strong>), and cascades conveyors (<strong>-M5..-M8</strong>).
                         </p>
                     </div>
 
@@ -273,8 +273,8 @@
                         <div class="grid grid-cols-4 gap-1 text-[10px] font-semibold text-slate-600 mb-1.5 mono">
                             <span>1. -K0 Master</span>
                             <span>2. 1~ Aux (-M9..11)</span>
-                            <span id="progress-id-label">3. 3~ ID Fan (-M12)</span>
-                            <span>4. Belts (-M5..8)</span>
+                            <span id="progress-id-label">3. ID Fan (-M12)</span>
+                            <span>4. -M13 &amp; Belts</span>
                         </div>
                         <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden border border-slate-300/70">
                             <div id="sequence-progress" class="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-600 transition-all-300" style="width: 0%"></div>
@@ -292,10 +292,10 @@
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 mono">
                                 <span id="live-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> HMI • LIVE DIGITAL TWIN
                             </span>
-                            <h3 class="text-base font-bold text-white tracking-tight">Boiler Flue Gas, Ash Handling &amp; Dual-Mode Dust Extraction</h3>
+                            <h3 class="text-base font-bold text-white tracking-tight">Separated Boiler Flue ID Fan (-M12) &amp; Conveyor Dust Exhaust Fan (-M13)</h3>
                         </div>
                         <p class="text-xs text-slate-300 mt-0.5">
-                            Click breakers (<span class="mono text-cyan-300">-F4</span>, <span class="mono text-amber-300">-Q5..-Q8</span>) or selector <span class="mono text-sky-300">-S1</span> directly on the mimic to test fault recovery.
+                            Click breakers (<span class="mono text-cyan-300">-F4</span>, <span class="mono text-teal-300">-F8</span>, <span class="mono text-amber-300">-Q5..-Q8</span>) or selector <span class="mono text-sky-300">-S1</span> directly on the mimic to test fault recovery.
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
@@ -326,8 +326,8 @@
 
                         <div class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm">
                             <div>
-                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mono">Draft &amp; 5 Hoods</span>
-                                <span id="telemetry-suction" class="mono text-sm font-bold text-slate-600">0 Pa (OFF)</span>
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mono">Flue ID &amp; Dust Fan</span>
+                                <span id="telemetry-suction" class="mono text-sm font-bold text-slate-600">0 Pa | -M13 OFF</span>
                             </div>
                             <div class="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
                                 <i class="fa-solid fa-wind text-sm"></i>
@@ -369,7 +369,7 @@
                                         <span id="smart-hmi-location" class="mono text-xs font-bold text-slate-700">System Ready</span>
                                     </div>
                                     <p id="smart-hmi-message" class="text-xs text-slate-600">
-                                        Monitoring interlocks (<span class="mono font-semibold">-F4, -F4A..C, -Q5..-Q8</span>), selector <span class="mono font-semibold">-S1</span>, boiler flue draft, and ash flow across <span class="mono font-semibold">-M5..-M12</span>.
+                                        Monitoring interlocks (<span class="mono font-semibold">-F4, -F4A..C, -F8, -Q5..-Q8</span>), selector <span class="mono font-semibold">-S1</span>, boiler flue draft, and conveyor dust extraction (<span class="mono font-semibold">-M13</span>).
                                     </p>
                                     <p id="smart-hmi-recommendation" class="hidden text-xs font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-lg px-3 py-1.5 mt-1.5"></p>
                                     <div id="smart-hmi-dispatch-status" class="hidden flex-wrap items-center gap-2 pt-1"></div>
@@ -436,43 +436,84 @@
                     </div>
                 </div>
 
-                <!-- Stage 1 & Dual-Mode ID Fan -->
-                <div class="mb-6">
-                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-3 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                        Stage 1: Master Relay (-K0), 1~ Auxiliaries (-M9..-M11) &amp; Dual-Mode ID Fan (-M12 / -M12A..C)
+                <!-- Stage 1: Master Control Relay (-K0) & 1~ Auxiliaries / Boiler ID Fan -->
+                <div class="mb-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        Stage 1: Master Control Relay (-K0), 1~ Auxiliaries (-M9..-M11) &amp; Boiler ID Fan (-M12 / -M12A..C)
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="stage1-grid">
-                        <!-- Master Relay K0 Card -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <!-- Master Control Relay -K0 Card -->
                         <div id="card-k0" class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300">
-                            <div class="flex justify-between items-start">
+                            <div class="flex justify-between items-start gap-1">
                                 <div>
                                     <span class="mono text-[11px] font-bold text-slate-500">MASTER RELAY</span>
                                     <h4 class="text-sm font-bold text-[#2c3e50] mt-0.5">-K0</h4>
-                                    <p class="text-xs text-slate-600">Control Enable</p>
+                                    <p class="text-xs font-semibold text-slate-700">Control Permissive</p>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">230V AC • Latched via -X0</p>
                                 </div>
-                                <span id="status-k0" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">OFF</span>
+                                <span id="status-k0" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600 shrink-0">OFF</span>
                             </div>
-                            <div class="my-3 flex justify-center">
-                                <svg class="w-28 h-16" viewBox="0 0 116 64">
-                                    <line id="wire-plc-k0" x1="8" y1="32" x2="40" y2="32" stroke="#94a3b8" stroke-width="2.5"/>
-                                    <rect id="coil-k0" x="40" y="17" width="36" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-                                    <text x="58" y="36" text-anchor="middle" fill="#1e293b" font-size="11" font-family="monospace" font-weight="bold">-K0</text>
-                                    <line id="wire-k0-out" x1="76" y1="32" x2="108" y2="32" stroke="#94a3b8" stroke-width="2.5"/>
+
+                            <div class="my-3 flex items-center justify-center">
+                                <svg class="w-full h-11" viewBox="0 0 140 44" fill="none">
+                                    <line id="wire-plc-k0" x1="8" y1="22" x2="48" y2="22" stroke="#94a3b8" stroke-width="2.5"/>
+                                    <rect id="coil-k0" x1="48" y1="10" width="44" height="24" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2.2"/>
+                                    <text x="70" y="25" text-anchor="middle" fill="#1e293b" font-family="JetBrains Mono, monospace" font-size="10" font-weight="bold">-K0</text>
+                                    <line id="wire-k0-out" x1="92" y1="22" x2="132" y2="22" stroke="#94a3b8" stroke-width="2.5"/>
                                 </svg>
                             </div>
-                            <p id="interlock-msg-k0" class="text-[11px] text-slate-500 text-center mono">Permissive: -X0 &amp; -S1</p>
+
+                            <div id="interlock-msg-k0" class="text-[11px] text-slate-500 text-center mono border-t border-slate-200 pt-2">
+                                Ready: -F4 + -X0
+                            </div>
                         </div>
-                        <!-- Stage 1 Motor Cards Generated via JS -->
+
+                        <!-- Stage 1 Motors Grid (-M9, -M10, -M11, -M12 / -M12A..C) -->
+                        <div id="stage1-grid" class="sm:col-span-1 lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- Stage 1 Motor Cards Generated via JS -->
+                        </div>
                     </div>
                 </div>
 
-                <!-- Cascade Bridge Banner -->
-                <div class="flex items-center justify-center my-4">
-                    <div id="bridge-banner" class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-xs mono text-slate-600 flex items-center gap-2 transition-all-300">
+                <!-- Cascade Bridge & Conveyor Dust Exhaust Fan (-M13 / -K13 / -F8) -->
+                <div class="my-5 flex flex-col items-center gap-3">
+                    <div id="bridge-banner" class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-xs mono text-slate-600 flex flex-wrap items-center justify-center gap-2 transition-all-300">
                         <span>ID Fan Proven (-K4_READY)</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>Dust Exhaust Fan (-M13 / -F8)</span>
                         <i class="fa-solid fa-arrow-down"></i>
-                        <span>Enables 3~ Conveyor Cascade (-M5..-M8)</span>
+                        <span>Enables 3~ Conveyors (-M5..-M8)</span>
+                    </div>
+
+                    <!-- Dedicated Bridge Drive Card: -M13 (3~ Conveyor Dust Exhaust Fan, Page 3 & Page 7) -->
+                    <div id="card-k13" class="w-full max-w-xl bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all-300">
+                        <div class="flex items-center gap-3">
+                            <div class="relative w-11 h-11 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white shrink-0" id="ring-k13">
+                                <svg id="rotor-k13" class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="mono text-[10px] font-bold text-cyan-700">3~ DEDUSTING DRIVE (PAGE 3)</span>
+                                    <span id="status-k13" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">STOPPED</span>
+                                </div>
+                                <h4 class="text-sm font-bold text-[#2c3e50]">-M13 • Conveyor Dust Exhaust Fan</h4>
+                                <p class="text-[11px] text-slate-600">400V 3~ • Extracts Hoods 1–5 to Dust Baghouse • Interlocks -M5..-M8</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <button type="button" onclick="toggleBreaker('-F8')" id="btn-brk--F8" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer" title="Click to trip/reset Dust Exhaust Fan MPCB -F8">
+                                <span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">MPCB</span>
+                                <span class="mono text-xs font-bold">-F8: ON</span>
+                            </button>
+                            <div class="text-right">
+                                <span class="block text-[10px] mono text-slate-500">Coil</span>
+                                <span class="mono text-xs font-bold text-slate-700">-K13</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -495,14 +536,14 @@
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-[#2980b9] border border-sky-200">REF DOC</span>
                         <h3 class="text-base font-bold text-[#2c3e50]">EPLAN Electric P8 Schematic Drawing (PDF)</h3>
                     </div>
-                    <a id="pdf-download-link" href="./Motor Control.pdf" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-lg font-semibold text-xs bg-[#2c3e50] hover:bg-slate-700 text-white shadow-sm transition-all-300 flex items-center gap-1.5">
+                    <a id="pdf-download-link" href="./Motor Control_updated.pdf" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-lg font-semibold text-xs bg-[#2c3e50] hover:bg-slate-700 text-white shadow-sm transition-all-300 flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         <span>Open Full PDF</span>
                     </a>
                 </div>
 
                 <div class="relative w-full rounded-lg overflow-hidden border border-slate-300 bg-slate-100" style="height: 620px;">
-                    <iframe id="schematic-pdf-frame" src="./Motor Control.pdf#view=FitH" class="w-full h-full border-0" title="Motor Control Schematic PDF"></iframe>
+                    <iframe id="schematic-pdf-frame" src="./Motor Control_updated.pdf#view=FitH" class="w-full h-full border-0" title="Motor Control Schematic PDF"></iframe>
                 </div>
             </div>
         </section>
@@ -517,13 +558,13 @@
     <!-- Application Logic -->
     <script>
         // =========================================================================
-        // 1. EPLAN P8 DATA MODELS & CONTROL STATE (PAGES 1–6)
+        // 1. EPLAN P8 DATA MODELS & CONTROL STATE (PAGES 1–7)
         // =========================================================================
         const stage1Motors = [
-            { id: 'k1', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K1', breaker: '-F1', motor: '-M9', role: 'Cooling Blower', detail: '230V 1~ • Quenches hopper ash' },
-            { id: 'k2', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K2', breaker: '-F2', motor: '-M10', role: 'Rotary Feeder', detail: '230V 1~ • Meters ash to sifter' },
-            { id: 'k3', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K3', breaker: '-F3', motor: '-M11', role: 'Vibratory Sifter', detail: '230V 1~ • Screens lumps to Belt 1' },
-            { id: 'idFan', phase: '3~ / 1~', isThreePhase: true, hasMPCB: true, contactor: '-K4 / -K4A..C', breaker: '-F4', motor: '-M12 / -M12A..C', role: 'Dual-Mode ID Fan', detail: '3~ Primary or 3x1~ Series Backup' }
+            { id: 'k1', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K1', breaker: '-F5', motor: '-M9', role: 'Cooling Blower', detail: '230V 1~ • Quenches hopper ash' },
+            { id: 'k2', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K2', breaker: '-F6', motor: '-M10', role: 'Rotary Feeder', detail: '230V 1~ • Meters ash to sifter' },
+            { id: 'k3', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K3', breaker: '-F7', motor: '-M11', role: 'Vibratory Sifter', detail: '230V 1~ • Screens lumps to Belt 1' },
+            { id: 'idFan', phase: '3~ / 1~', isThreePhase: true, hasMPCB: true, contactor: '-K4 / -K4A..C', breaker: '-F4', motor: '-M12 / -M12A..C', role: 'Boiler Flue ID Fan', detail: '3~ Primary or 3x1~ Series Backup' }
         ];
 
         const stage2Motors = [
@@ -540,6 +581,7 @@
             '-F4A': true,
             '-F4B': true,
             '-F4C': true,
+            '-F8': true,
             '-Q5': true,
             '-Q6': true,
             '-Q7': true,
@@ -552,7 +594,7 @@
             k1: false,      // -M9 Cooling Blower
             k2: false,      // -M10 Rotary Feeder
             k3: false,      // -M11 Vibratory Sifter
-            k4: false,      // -M12 Primary 3~ ID Fan
+            k4: false,      // -M12 Primary 3~ Boiler ID Fan
             kd1: false,     // -MA1 3~ Motor ID Fan Isolation Damper (energized = closed)
             kd2: false,     // -MA2 Bypass Inlet Damper (energized = open)
             kd3: false,     // -MA3 Bypass Outlet Damper (energized = open)
@@ -563,6 +605,7 @@
             k4b: false,     // -M12B 1~ Blower 2 (L2-N)
             k4c: false,     // -M12C 1~ Blower 3 (L3-N)
             k4Ready: false, // -K4_READY Permissive
+            k13: false,     // -M13 3~ Conveyor Dust Exhaust Fan (Page 3 & Page 7)
             k5: false,      // -M5 Belt 1
             k6: false,      // -M6 Belt 2
             k7: false,      // -M7 Belt 3
@@ -577,6 +620,7 @@
         };
 
         let idFanElectricalAlarmed = false;
+        let dustFanElectricalAlarmed = false;
         let freshStartPromptActive = false;
         let freshStartReason = '';
 
@@ -639,42 +683,42 @@
             return { x: last.x, y: last.y, ux: 1, uy: 0, progress: 1 };
         }
 
-        // Complete hot gas path from Boiler Furnace -> Baghouse -> 3~ ID Fan (-M12) -> Exhaust Stack
+        // Complete hot gas path from Boiler Furnace -> Flue Baghouse -> 3~ ID Fan (-M12) -> Exhaust Stack
         const GAS_PATH_3PH = buildPolylinePath([
             { x: 188, y: 47 }, // Boiler Furnace Flue Outlet
             { x: 236, y: 47 }, // Furnace Horizontal Header
-            { x: 236, y: 88 }, // Drop into Baghouse Inlet Level
-            { x: 268, y: 88 }, // Baghouse Inlet
-            { x: 360, y: 88 }, // Baghouse Outlet -> ID Fan Line
-            { x: 475, y: 88 }, // Branch Tee
-            { x: 665, y: 88 }, // Through -MA1 & 3~ ID Fan -M12
-            { x: 855, y: 88 }, // Exhaust Header Merge
-            { x: 895, y: 88 }, // Exhaust Stack Base Elbow
-            { x: 895, y: 40 }  // Exhaust Stack Top Exit
+            { x: 236, y: 78 }, // Drop into Flue Baghouse Inlet Level
+            { x: 268, y: 78 }, // Flue Baghouse Inlet
+            { x: 356, y: 78 }, // Flue Baghouse Outlet -> ID Fan Line
+            { x: 475, y: 78 }, // Branch Tee
+            { x: 665, y: 78 }, // Through -MA1 & 3~ ID Fan -M12
+            { x: 855, y: 78 }, // Exhaust Header Merge
+            { x: 895, y: 78 }, // Exhaust Stack Base Elbow
+            { x: 895, y: 36 }  // Exhaust Stack Top Exit
         ]);
 
-        // Complete hot gas path from Boiler Furnace -> Baghouse -> 1~ Series Bypass (-M12A..C) -> Exhaust Stack
+        // Complete hot gas path from Boiler Furnace -> Flue Baghouse -> 1~ Series Bypass (-M12A..C) -> Exhaust Stack
         const GAS_PATH_1PH = buildPolylinePath([
             { x: 188, y: 47 },  // Boiler Furnace Flue Outlet
             { x: 236, y: 47 },  // Furnace Horizontal Header
-            { x: 236, y: 88 },  // Drop into Baghouse Inlet Level
-            { x: 268, y: 88 },  // Baghouse Inlet
-            { x: 360, y: 88 },  // Baghouse Outlet -> ID Fan Line
-            { x: 475, y: 88 },  // Branch Tee (blocked at -MA1, turns down)
-            { x: 475, y: 164 }, // Down to 1~ Bypass Loop
-            { x: 855, y: 164 }, // Through -MA2 -> -M12A -> -M12B -> -M12C -> -MA3
-            { x: 855, y: 88 },  // Up to Exhaust Header Merge
-            { x: 895, y: 88 },  // Exhaust Stack Base Elbow
-            { x: 895, y: 40 }   // Exhaust Stack Top Exit
+            { x: 236, y: 78 },  // Drop into Flue Baghouse Inlet Level
+            { x: 268, y: 78 },  // Flue Baghouse Inlet
+            { x: 356, y: 78 },  // Flue Baghouse Outlet -> ID Fan Line
+            { x: 475, y: 78 },  // Branch Tee (blocked at -MA1, turns down)
+            { x: 475, y: 146 }, // Down to 1~ Bypass Loop
+            { x: 855, y: 146 }, // Through -MA2 -> -M12A -> -M12B -> -M12C -> -MA3
+            { x: 855, y: 78 },  // Up to Exhaust Header Merge
+            { x: 895, y: 78 },  // Exhaust Stack Base Elbow
+            { x: 895, y: 36 }   // Exhaust Stack Top Exit
         ]);
 
-        // Hood extraction paths (all 5 hoods -> horizontal header y=224 -> Baghouse bottom y=168)
+        // Dedicated Conveyor Dedusting Paths: 5 Hoods -> Dedicated Dust Baghouse -> 3~ Dust Exhaust Fan (-M13) -> Clean Vent
         const HOOD_DUCT_PATHS = [
-            buildPolylinePath([{ x: 218, y: 292 }, { x: 218, y: 224 }, { x: 314, y: 224 }, { x: 314, y: 168 }]),
-            buildPolylinePath([{ x: 398, y: 308 }, { x: 398, y: 224 }, { x: 314, y: 224 }, { x: 314, y: 168 }]),
-            buildPolylinePath([{ x: 598, y: 342 }, { x: 598, y: 224 }, { x: 314, y: 224 }, { x: 314, y: 168 }]),
-            buildPolylinePath([{ x: 798, y: 376 }, { x: 798, y: 224 }, { x: 314, y: 224 }, { x: 314, y: 168 }]),
-            buildPolylinePath([{ x: 965, y: 405 }, { x: 965, y: 224 }, { x: 314, y: 224 }, { x: 314, y: 168 }])
+            buildPolylinePath([{ x: 218, y: 292 }, { x: 218, y: 244 }, { x: 852, y: 244 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
+            buildPolylinePath([{ x: 398, y: 308 }, { x: 398, y: 244 }, { x: 852, y: 244 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
+            buildPolylinePath([{ x: 598, y: 342 }, { x: 598, y: 244 }, { x: 852, y: 244 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
+            buildPolylinePath([{ x: 798, y: 376 }, { x: 798, y: 244 }, { x: 852, y: 244 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
+            buildPolylinePath([{ x: 965, y: 405 }, { x: 965, y: 274 }, { x: 894, y: 274 }, { x: 894, y: 256 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }])
         ];
 
         let ashParticles = [];
@@ -1153,12 +1197,13 @@
             pileupLatched = [false, false, false, false];
             crewSent = [false, false, false, false];
             electricalAlarmed = [false, false, false, false];
+            dustFanElectricalAlarmed = false;
             if (!plcEnabled) {
                 freshStartPromptActive = true;
                 freshStartReason = hadIdTrip
                     ? 'ID Fan breakers restored. Enable Remote PLC (-X0) to energize -K0 for a fresh sequential start.'
                     : 'All breakers closed. Enable Remote PLC (-X0) for a fresh sequential start.';
-                updateNarrator('All Breakers Reset — Ready for Fresh Start (-X0)', 'All MPCBs (-F4, -F4A..C, -Q5..-Q8) are closed. Click "Fresh Start: Enable Remote PLC (-X0)" to start.');
+                updateNarrator('All Breakers Reset — Ready for Fresh Start (-X0)', 'All MPCBs (-F4, -F4A..C, -F8, -Q5..-Q8) are closed. Click "Fresh Start: Enable Remote PLC (-X0)" to start.');
             }
             lastHmiRenderSignature = '';
             logHmiEvent('All MPCB breakers reset and transfer chutes cleared.');
@@ -1199,6 +1244,7 @@
         function alarmElectricalTeam() {
             const f4Tripped = !breakersHealthy['-F4'] && !temp1PhIdBackupMode;
             const tripped1Ph = temp1PhIdBackupMode ? getTripped1PhSeriesBreakers() : [];
+            const f8Tripped = !breakersHealthy['-F8'];
 
             if (f4Tripped || tripped1Ph.length > 0) {
                 idFanElectricalAlarmed = true;
@@ -1209,6 +1255,18 @@
                     `Maintenance team dispatched to inspect ${faultLabel}. Reset the breaker (or switch -S1) and enable Remote PLC (-X0) for a fresh start.`
                 );
                 logHmiEvent(`ELECTRICAL ALARM -> Team dispatched to inspect ${faultLabel}.`);
+                updateTelemetryUI();
+                return;
+            }
+
+            if (f8Tripped) {
+                dustFanElectricalAlarmed = true;
+                lastHmiRenderSignature = '';
+                updateNarrator(
+                    'Electrical Team Alarmed for Dust Exhaust Fan (-M13 / -F8)',
+                    'Maintenance team dispatched to inspect MPCB -F8 and 3~ Dust Exhaust Fan -M13. Reset -F8 to resume dedusting and conveyors.'
+                );
+                logHmiEvent('ELECTRICAL ALARM -> Team dispatched to inspect Dust Exhaust Fan (-M13 / -F8).');
                 updateTelemetryUI();
                 return;
             }
@@ -1235,6 +1293,10 @@
                 ['-F4A', '-F4B', '-F4C'].forEach(b => {
                     if (!breakersHealthy[b]) toggleBreaker(b);
                 });
+                return;
+            }
+            if (!breakersHealthy['-F8']) {
+                toggleBreaker('-F8');
                 return;
             }
             const idx = activePileupIdx >= 0 ? activePileupIdx : pileupLatched.findIndex(v => v);
@@ -1322,7 +1384,7 @@
                     energizedState.kd3 = false;
                     energizedState.k4 = true;
                     energizedState.k4Ready = true;
-                    updateNarrator('Step 5: 3~ ID Fan (-M12) Active', 'Main damper -MA1 open; -M12 pulling hot flue gas from boiler furnace through baghouse to exhaust stack and extracting dust across 5 hoods.');
+                    updateNarrator('Step 5: 3~ Boiler ID Fan (-M12) Active', 'Main damper -MA1 open; -M12 drafting hot flue gas from boiler furnace through Flue Baghouse to Exhaust Stack. Starting -M13 Dust Exhaust Fan...');
                     renderState();
                     startConveyorCascade(instant);
                 } else {
@@ -1362,7 +1424,7 @@
                                     if (!plcEnabled || !temp1PhIdBackupMode || !breakersHealthy['-F4C']) return;
                                     energizedState.k4c = true;
                                     energizedState.k4Ready = true;
-                                    updateNarrator('Step 5e (1~ Backup): All 3 Series Fans (-M12A..C) Online!', '3~ fan -M12 isolated; series 1~ fans pulling hot gas from boiler furnace to exhaust stack. Starting conveyors...');
+                                    updateNarrator('Step 5e (1~ Backup): All 3 Series ID Fans (-M12A..C) Online!', '3~ fan -M12 isolated; series 1~ fans drafting boiler flue gas to Exhaust Stack. Starting -M13 Dust Exhaust Fan & conveyors...');
                                     renderState();
                                     startConveyorCascade(instant);
                                 }, instant ? 0 : 750);
@@ -1374,7 +1436,30 @@
         }
 
         function startConveyorCascade(instant = false) {
-            const d = instant ? 0 : 400;
+            const d = instant ? 0 : 380;
+
+            // EPLAN Page 7 Col 1: -K4_READY + -F8 energizes -K13 (-M13 Dust Exhaust Fan) BEFORE conveyors (-K5..-K8)
+            if (!plcEnabled || !energizedState.k4Ready) return;
+
+            if (!breakersHealthy['-F8']) {
+                energizedState.k13 = false;
+                energizedState.k5 = false;
+                energizedState.k6 = false;
+                energizedState.k7 = false;
+                energizedState.k8 = false;
+                updateNarrator(
+                    '⚠️ Breaker -F8 Tripped — Dust Exhaust Fan (-M13) & Conveyors Halted',
+                    'Per EPLAN Page 7, -F8 opening de-energized -K13 (-M13) and interlocked conveyors -M5..-M8 off to prevent fugitive dust. Boiler ID fan stays online.',
+                    true
+                );
+                renderState();
+                return;
+            }
+
+            energizedState.k13 = true;
+            updateNarrator('Step 6: Conveyor Dust Exhaust Fan (-M13 / -K13) Running', 'Extracting fugitive ash dust across Hoods 1–5 into Dust Baghouse; cascading conveyors (-M5..-M8)...');
+            renderState();
+
             const beltSteps = [
                 { key: 'k5', brk: '-Q5', label: 'Belt 1 (-M5)', fault: 'Breaker -Q5 tripped — Belt 1 halted!' },
                 { key: 'k6', brk: '-Q6', label: 'Belt 2 (-M6)', fault: 'Breaker -Q6 tripped — Ash accumulating at Belt 2 intake!' },
@@ -1384,13 +1469,17 @@
 
             beltSteps.forEach((step, idx) => {
                 scheduleStep(() => {
-                    if (!plcEnabled || !energizedState.k4Ready) return;
-                    const prevOk = idx === 0 ? energizedState.k4Ready : energizedState[beltSteps[idx - 1].key];
+                    if (!plcEnabled || !energizedState.k4Ready || !energizedState.k13 || !breakersHealthy['-F8']) {
+                        energizedState.k5 = energizedState.k6 = energizedState.k7 = energizedState.k8 = false;
+                        renderState();
+                        return;
+                    }
+                    const prevOk = idx === 0 ? energizedState.k13 : energizedState[beltSteps[idx - 1].key];
                     if (prevOk && breakersHealthy[step.brk]) {
                         energizedState[step.key] = true;
                         if (idx === 3) {
-                            const modeText = temp1PhIdBackupMode ? '1~ Series Backup (-M12A..C)' : '3~ ID Fan (-M12)';
-                            updateNarrator(`Full Line Running — ${modeText} + 4 Conveyors Active`, 'Boiler flue gas drafted cleanly to exhaust stack; 5 extraction hoods & 4 conveyors running.');
+                            const modeText = temp1PhIdBackupMode ? '1~ Series ID Backup (-M12A..C)' : '3~ Boiler ID Fan (-M12)';
+                            updateNarrator(`Full Line Running — ${modeText} + Dust Fan (-M13) + 4 Conveyors`, 'Boiler flue gas drafted to Exhaust Stack; 5 extraction hoods (-M13) & 4 conveyors running.');
                         } else {
                             updateNarrator(`Conveyor ${step.label} Running`, 'Cascading downstream belt startup...');
                         }
@@ -1492,13 +1581,43 @@
             }
 
             const bridge = document.getElementById('bridge-banner');
-            if (energizedState.k4Ready) {
-                bridge.className = 'px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-400 text-xs font-semibold mono text-emerald-800 flex items-center gap-2 transition-all-300';
+            if (energizedState.k4Ready && energizedState.k13) {
+                bridge.className = 'px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-400 text-xs font-semibold mono text-emerald-800 flex flex-wrap items-center justify-center gap-2 transition-all-300';
+            } else if (!breakersHealthy['-F8'] && energizedState.k4Ready) {
+                bridge.className = 'px-4 py-1.5 rounded-full bg-red-50 border border-red-400 text-xs font-semibold mono text-red-800 flex flex-wrap items-center justify-center gap-2 transition-all-300';
             } else {
-                bridge.className = 'px-4 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-xs mono text-slate-600 flex items-center gap-2 transition-all-300';
+                bridge.className = 'px-4 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-xs mono text-slate-600 flex flex-wrap items-center justify-center gap-2 transition-all-300';
             }
 
-            let runningCount = 0;
+            // Update -K13 / -M13 Dust Exhaust Fan Bridge Card
+            const cardK13 = document.getElementById('card-k13');
+            const statusK13 = document.getElementById('status-k13');
+            const ringK13 = document.getElementById('ring-k13');
+            const rotorK13 = document.getElementById('rotor-k13');
+            const f8Tripped = !breakersHealthy['-F8'];
+            if (cardK13 && statusK13 && ringK13 && rotorK13) {
+                if (f8Tripped) {
+                    cardK13.className = 'w-full max-w-xl bg-red-50 border border-red-400 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all-300';
+                    statusK13.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-red-100 text-red-800 border border-red-300';
+                    statusK13.textContent = 'TRIPPED (-F8)';
+                    ringK13.className = 'relative w-11 h-11 rounded-full border-2 border-red-500 flex items-center justify-center bg-white shrink-0';
+                    rotorK13.setAttribute('class', 'w-6 h-6 text-red-600');
+                } else if (energizedState.k13) {
+                    cardK13.className = 'w-full max-w-xl bg-cyan-50/90 border border-cyan-400 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all-300 shadow-sm';
+                    statusK13.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-cyan-100 text-cyan-900 border border-cyan-300';
+                    statusK13.textContent = 'RUNNING';
+                    ringK13.className = 'relative w-11 h-11 rounded-full border-2 border-cyan-500 flex items-center justify-center bg-white shrink-0';
+                    rotorK13.setAttribute('class', 'w-6 h-6 text-cyan-600 motor-spinning');
+                } else {
+                    cardK13.className = 'w-full max-w-xl bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all-300';
+                    statusK13.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600';
+                    statusK13.textContent = 'STOPPED';
+                    ringK13.className = 'relative w-11 h-11 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white shrink-0';
+                    rotorK13.setAttribute('class', 'w-6 h-6 text-slate-400');
+                }
+            }
+
+            let runningCount = energizedState.k13 ? 1 : 0;
             const allMotors = [...stage1Motors, ...stage2Motors];
 
             allMotors.forEach(m => {
@@ -1553,10 +1672,10 @@
 
             const idStageDone = energizedState.k4Ready ? 1 : 0;
             const activeSteps = (energizedState.k0 ? 1 : 0) + (energizedState.k1 ? 1 : 0) + (energizedState.k2 ? 1 : 0) + (energizedState.k3 ? 1 : 0)
-                + idStageDone + (energizedState.k5 ? 1 : 0) + (energizedState.k6 ? 1 : 0) + (energizedState.k7 ? 1 : 0) + (energizedState.k8 ? 1 : 0);
-            const pct = Math.round((activeSteps / 9) * 100);
+                + idStageDone + (energizedState.k13 ? 1 : 0) + (energizedState.k5 ? 1 : 0) + (energizedState.k6 ? 1 : 0) + (energizedState.k7 ? 1 : 0) + (energizedState.k8 ? 1 : 0);
+            const pct = Math.round((activeSteps / 10) * 100);
             document.getElementById('sequence-progress').style.width = `${pct}%`;
-            document.getElementById('active-count').textContent = `${runningCount} / 8 Drives Active`;
+            document.getElementById('active-count').textContent = `${runningCount} / 9 Drives Active`;
             updateTelemetryUI();
         }
 
@@ -1584,13 +1703,15 @@
             const f4Tripped = !breakersHealthy['-F4'] && !temp1PhIdBackupMode;
             const tripped1PhList = temp1PhIdBackupMode ? getTripped1PhSeriesBreakers() : [];
             const idBranchTripped = f4Tripped || tripped1PhList.length > 0;
+            const f8Tripped = !breakersHealthy['-F8'];
+            const dustFanStatusStr = f8Tripped ? '-M13 TRIP (-F8)' : (energizedState.k13 ? '-M13 ON' : '-M13 OFF');
 
             if (energizedState.k4) {
-                suctionEl.textContent = '-620 Pa (3~ -M12)';
-                suctionEl.className = 'mono text-sm font-bold text-sky-700';
+                suctionEl.textContent = `-620 Pa | ${dustFanStatusStr}`;
+                suctionEl.className = f8Tripped ? 'mono text-sm font-bold text-red-700' : 'mono text-sm font-bold text-sky-700';
             } else if (seriesCount > 0) {
-                suctionEl.textContent = `-${seriesCount * 225} Pa (1~ ${seriesCount}/3)`;
-                suctionEl.className = 'mono text-sm font-bold text-teal-700';
+                suctionEl.textContent = `-${seriesCount * 225} Pa | ${dustFanStatusStr}`;
+                suctionEl.className = f8Tripped ? 'mono text-sm font-bold text-red-700' : 'mono text-sm font-bold text-teal-700';
             } else if (energizedState.kd2) {
                 suctionEl.textContent = 'Dampers Stroking...';
                 suctionEl.className = 'mono text-sm font-bold text-sky-700';
@@ -1601,8 +1722,8 @@
                 suctionEl.textContent = `0 Pa (${tripped1PhList.join(',')} -> -K0 OFF)`;
                 suctionEl.className = 'mono text-sm font-bold text-red-700';
             } else {
-                suctionEl.textContent = '0 Pa (OFF)';
-                suctionEl.className = 'mono text-sm font-bold text-slate-500';
+                suctionEl.textContent = `0 Pa | ${dustFanStatusStr}`;
+                suctionEl.className = f8Tripped ? 'mono text-sm font-bold text-red-700' : 'mono text-sm font-bold text-slate-500';
             }
 
             const pct = Math.min(100, Math.round((siloMassKg / SILO_CAPACITY_KG) * 100));
@@ -1632,11 +1753,13 @@
 
             const sig = idBranchTripped
                 ? `IDTRIP:${f4Tripped ? 'F4' : tripped1PhList.join(',')}:E${idFanElectricalAlarmed ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
-                : (freshStartPromptActive && !plcEnabled
-                    ? `FRESHSTART:${temp1PhIdBackupMode ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
-                    : (pileIdx >= 0
-                        ? `PILE:${pileIdx}:C${crewSent[pileIdx] ? 1 : 0}:E${electricalAlarmed[pileIdx] ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
-                        : (siloReadyForDischarge ? `SILO:${pct}` : `NOMINAL:${plcEnabled ? 1 : 0}:${temp1PhIdBackupMode ? 1 : 0}`)));
+                : (f8Tripped
+                    ? `F8TRIP:E${dustFanElectricalAlarmed ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                    : (freshStartPromptActive && !plcEnabled
+                        ? `FRESHSTART:${temp1PhIdBackupMode ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                        : (pileIdx >= 0
+                            ? `PILE:${pileIdx}:C${crewSent[pileIdx] ? 1 : 0}:E${electricalAlarmed[pileIdx] ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                            : (siloReadyForDischarge ? `SILO:${pct}` : `NOMINAL:${plcEnabled ? 1 : 0}:${temp1PhIdBackupMode ? 1 : 0}`))));
 
             if (sig === lastHmiRenderSignature) return;
             lastHmiRenderSignature = sig;
@@ -1701,6 +1824,42 @@
                 btnElecText.textContent = idFanElectricalAlarmed ? 'Elec. Team Notified' : 'Alarm Electrical Team';
                 btnReset.className = 'py-2 px-3 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-sm cursor-pointer flex items-center gap-1.5';
                 btnResetText.textContent = `Reset ${tripTagStr}`;
+                btnPlcRestart.className = 'hidden';
+                btnDischarge.className = siloReadyForDischarge
+                    ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer flex items-center gap-1.5'
+                    : 'hidden';
+            } else if (f8Tripped) {
+                chutesEl.textContent = 'HALTED (-F8 / -M13)';
+                chutesEl.className = 'mono text-sm font-bold text-red-700';
+                chuteCard.className = 'bg-red-50 border border-red-300 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
+                chuteIcon.className = 'fa-solid fa-fan text-red-600 text-sm';
+
+                smartPanel.className = 'mb-4 rounded-xl border-2 border-red-500 bg-red-50/95 p-4 shadow-sm transition-all-300';
+                smartIconWrap.className = 'w-9 h-9 rounded-lg bg-red-600 text-white border border-red-700 flex items-center justify-center shrink-0 mt-0.5';
+                smartIcon.className = 'fa-solid fa-triangle-exclamation text-base';
+                smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-600 text-white mono';
+                smartBadge.textContent = 'DUST EXHAUST FAN TRIPPED (-F8)';
+                smartLoc.className = 'mono text-xs font-bold text-red-800';
+                smartLoc.textContent = '3~ Dust Exhaust Fan (-M13 / -F8) Tripped -> Conveyors (-M5..-M8) Halted';
+                smartMsg.className = 'text-xs font-bold text-slate-900 mt-1';
+                smartMsg.textContent = 'Per EPLAN Page 7, -F8 opening de-energized -K13 (-M13) and interlocked conveyors -M5..-M8 off to contain dust. Boiler ID Fan (-M12) remains running.';
+                smartRec.className = 'text-xs font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-lg px-3 py-1.5 mt-1.5';
+                smartRec.textContent = 'Action: Alarm Electrical Team to inspect -M13 / -F8, then click "Reset -F8" to resume dedusting and conveyors.';
+
+                dispatchStatusWrap.className = 'flex flex-wrap items-center gap-2 pt-1';
+                dispatchStatusWrap.innerHTML = dustFanElectricalAlarmed
+                    ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-rose-100 text-rose-800 border border-rose-300"><i class="fa-solid fa-bolt mr-1"></i>ELECTRICAL TEAM INSPECTING -M13 / -F8</span>`
+                    : `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-red-100 text-red-800 border border-red-300">-K13 DE-ENERGIZED • BOILER ID FAN UNAFFECTED</span>`;
+
+                smartActions.className = 'flex flex-wrap items-center gap-2 shrink-0';
+                btnBackup.className = 'hidden';
+                btnCrew.className = 'hidden';
+                btnElec.className = dustFanElectricalAlarmed
+                    ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-slate-800 text-amber-300 border border-amber-400 cursor-pointer flex items-center gap-1.5'
+                    : 'py-2 px-3 rounded-lg font-semibold text-xs bg-rose-600 hover:bg-rose-700 active:scale-95 text-white shadow-sm cursor-pointer flex items-center gap-1.5';
+                btnElecText.textContent = dustFanElectricalAlarmed ? 'Elec. Team Notified' : 'Alarm Electrical Team';
+                btnReset.className = 'py-2 px-3.5 rounded-lg font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md ring-2 ring-emerald-300 cursor-pointer flex items-center gap-1.5';
+                btnResetText.textContent = 'Reset -F8';
                 btnPlcRestart.className = 'hidden';
                 btnDischarge.className = siloReadyForDischarge
                     ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer flex items-center gap-1.5'
@@ -1828,7 +1987,7 @@
                     ? (temp1PhIdBackupMode ? 'Running on 1~ Series Backup (-M12A..C)' : 'Running on 3~ Primary ID Fan (-M12)')
                     : 'System Standby';
                 smartMsg.className = 'text-xs text-slate-600 mt-1';
-                smartMsg.innerHTML = 'Monitoring interlocks (<span class="mono font-semibold">-F4, -Q5..-Q8</span>), selector <span class="mono font-semibold">-S1</span>, boiler flue draft, and ash flow across <span class="mono font-semibold">-M5..-M12</span>.';
+                smartMsg.innerHTML = 'Monitoring interlocks (<span class="mono font-semibold">-F4, -F4A..C, -F8, -Q5..-Q8</span>), selector <span class="mono font-semibold">-S1</span>, boiler flue draft, and conveyor dust extraction (<span class="mono font-semibold">-M13</span>).';
                 smartRec.className = 'hidden';
                 dispatchStatusWrap.className = 'hidden';
                 smartActions.className = 'hidden';
@@ -2084,17 +2243,17 @@
                     intakeBuildup[b] += (targetWorkingPile - intakeBuildup[b]) * Math.min(1, dt * 3.0);
                 }
             }
-
-            // Suction status (either 3~ ID Fan -M12 OR at least one 1~ series fan -M12A..C)
+            // Boiler ID Fan suction (flue gas) vs Dedicated Dust Exhaust Fan -M13 suction (5 conveyor hoods)
             const seriesActive = energizedState.k4a || energizedState.k4b || energizedState.k4c;
-            const anySuctionActive = energizedState.k4 || seriesActive;
+            const anyIdSuctionActive = energizedState.k4 || seriesActive;
+            const dustFanActive = energizedState.k13 && breakersHealthy['-F8'];
 
-            // Update dust particles pulled into all 5 Hoods (HOOD 1..HOOD 5)
+            // Update dust particles pulled into all 5 Hoods (HOOD 1..HOOD 5) by -M13 Dust Exhaust Fan
             const hoodTargetsX = [218, 398, 598, 798, 965];
             const hoodTargetsY = [292, 308, 342, 376, 405];
             for (let i = dustParticles.length - 1; i >= 0; i--) {
                 const d = dustParticles[i];
-                if (anySuctionActive) {
+                if (dustFanActive) {
                     let bestIdx = 0;
                     let minDist = Math.abs(d.x - hoodTargetsX[0]);
                     for (let h = 1; h < hoodTargetsX.length; h++) {
@@ -2122,11 +2281,11 @@
                 }
             }
 
-            // Spawn & advance hot gas along exact centerline path: Boiler Furnace -> Baghouse -> Active ID Fan -> Exhaust Stack
+            // Spawn & advance hot gas along exact centerline path: Boiler Furnace -> Flue Baghouse -> Active ID Fan -> Exhaust Stack
             const useBypass = temp1PhIdBackupMode && seriesActive;
             const activeGasPath = useBypass ? GAS_PATH_1PH : GAS_PATH_3PH;
 
-            if (anySuctionActive) {
+            if (anyIdSuctionActive) {
                 gasSpawnTimer += dt;
                 if (gasSpawnTimer >= 0.065) {
                     gasSpawnTimer = 0;
@@ -2148,17 +2307,17 @@
                 }
             }
 
-            // Spawn & advance captured hood air along exact centerline paths from all 5 hoods into Baghouse
-            if (anySuctionActive) {
+            // Spawn & advance captured hood dust air along centerline ducts -> Dust Baghouse -> -M13 -> Clean Vent
+            if (dustFanActive) {
                 hoodDuctSpawnTimer += dt;
-                if (hoodDuctSpawnTimer >= 0.09) {
+                if (hoodDuctSpawnTimer >= 0.085) {
                     hoodDuctSpawnTimer = 0;
                     const hIdx = Math.floor(Math.random() * HOOD_DUCT_PATHS.length);
                     hoodDuctParticles.push({
                         pathIdx: hIdx,
                         dist: 0,
-                        laneOffset: (Math.random() - 0.5) * 2.2,
-                        speed: 175
+                        laneOffset: (Math.random() - 0.5) * 2.0,
+                        speed: 195
                     });
                 }
             }
@@ -2346,9 +2505,9 @@
             ctx.fill();
             ctx.stroke();
             ctx.fillStyle = '#38bdf8';
-            ctx.fillText('BAGHOUSE, DUAL-MODE ID FAN (-M12 / -M12A..C) & 5-HOOD CONVEYOR LINE', 274, 25);
+            ctx.fillText('FLUE ID FAN (-M12 / -M12A..C)  |  DUST BAGHOUSE & DUST EXHAUST FAN (-M13 / -F8)', 274, 25);
 
-            // 2. Baghouse, Boiler Furnace Flue Line, Upper ID Fan Line, 1~ Bypass, Exhaust Stack & 5 Dust Hoods
+            // 2. Separated Flue Baghouse + ID Fan Stack AND Conveyor Dust Baghouse + -M13 Dust Exhaust Fan
             drawBaghouseDustSystem(ctx);
 
             // 3. Boiler Furnace Header, Ash Hopper, Cooling Blower (-M9), Rotary Airlock (-M10), Vibratory Sifter (-M11)
@@ -2383,63 +2542,61 @@
             const fan3PhOn = energizedState.k4;
             const fanTripped = !breakersHealthy['-F4'];
             const seriesOn = energizedState.k4a || energizedState.k4b || energizedState.k4c;
-            const anySuction = fan3PhOn || seriesOn;
+            const anyIdSuction = fan3PhOn || seriesOn;
+            const dustFanOn = energizedState.k13 && breakersHealthy['-F8'];
+            const dustFanTripped = !breakersHealthy['-F8'];
 
             // =====================================================================
-            // 1. BOILER FURNACE HOT-GAS FLUE LINE -> BAGHOUSE / ID FAN SUCTION LINE
-            // Connects Furnace Flue (188, 47) -> (236, 47) -> (236, 88) -> Baghouse (268, 88)
+            // 1. BOILER FURNACE HOT-GAS FLUE LINE -> FLUE BAGHOUSE (SEPARATE CIRCUIT)
             // =====================================================================
-            const flueOuter = anySuction ? '#fb7185' : '#475569';
+            const flueOuter = anyIdSuction ? '#fb7185' : '#475569';
             drawHollowDuct(
                 ctx,
-                [{ x: 188, y: 47 }, { x: 236, y: 47 }, { x: 236, y: 88 }, { x: 268, y: 88 }],
+                [{ x: 188, y: 47 }, { x: 236, y: 47 }, { x: 236, y: 78 }, { x: 268, y: 78 }],
                 12,
                 7.5,
                 flueOuter,
                 '#0a111e'
             );
-            ctx.fillStyle = anySuction ? '#fda4af' : '#94a3b8';
+            ctx.fillStyle = anyIdSuction ? '#fda4af' : '#94a3b8';
             ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
             ctx.textAlign = 'center';
             ctx.fillText('HOT FLUE GAS', 214, 38);
 
             // =====================================================================
-            // 2. UPPER ID FAN LINE & EXHAUST STACK (Dark-bore hollow ducts for high contrast)
+            // 2. UPPER ID FAN LINE & EXHAUST STACK
             // =====================================================================
             const mainOuter = fan3PhOn ? '#38bdf8' : (seriesOn ? '#2dd4bf' : (fanTripped ? '#ef4444' : '#475569'));
             const bypassOuter = seriesOn ? '#2dd4bf' : '#475569';
 
-            // Upper ID Fan duct: Baghouse (360, 88) -> 3~ ID Fan -M12 (665, 88) -> Exhaust Merge (855, 88) -> Stack Base (895, 88) -> Stack Top (895, 40)
             drawHollowDuct(
                 ctx,
-                [{ x: 360, y: 88 }, { x: 665, y: 88 }, { x: 855, y: 88 }, { x: 895, y: 88 }, { x: 895, y: 40 }],
+                [{ x: 356, y: 78 }, { x: 665, y: 78 }, { x: 855, y: 78 }, { x: 895, y: 78 }, { x: 895, y: 36 }],
                 13,
                 8,
                 mainOuter,
                 '#0a111e'
             );
 
-            // Exhaust Stack Flared Top Rim & Label
-            ctx.strokeStyle = anySuction ? '#38bdf8' : '#64748b';
+            ctx.strokeStyle = anyIdSuction ? '#38bdf8' : '#64748b';
             ctx.lineWidth = 2.5;
             ctx.beginPath();
-            ctx.moveTo(886, 40);
-            ctx.lineTo(904, 40);
+            ctx.moveTo(886, 36);
+            ctx.lineTo(904, 36);
             ctx.stroke();
 
-            ctx.fillStyle = anySuction ? '#7dd3fc' : '#94a3b8';
+            ctx.fillStyle = anyIdSuction ? '#7dd3fc' : '#94a3b8';
             ctx.font = 'bold 8px "JetBrains Mono", monospace';
             ctx.textAlign = 'left';
-            ctx.fillText('EXHAUST', 909, 46);
-            ctx.fillText('STACK', 909, 56);
+            ctx.fillText('FLUE', 909, 44);
+            ctx.fillText('STACK', 909, 54);
 
             // =====================================================================
-            // 3. 1~ SERIES BYPASS LOOP (Dark-bore teal-rimmed duct)
-            // Branches at (475, 88) -> (475, 164) -> (855, 164) -> rejoins at (855, 88)
+            // 3. 1~ SERIES BYPASS LOOP (-M12A..C)
             // =====================================================================
             drawHollowDuct(
                 ctx,
-                [{ x: 475, y: 88 }, { x: 475, y: 164 }, { x: 855, y: 164 }, { x: 855, y: 88 }],
+                [{ x: 475, y: 78 }, { x: 475, y: 146 }, { x: 855, y: 146 }, { x: 855, y: 78 }],
                 11,
                 6.5,
                 bypassOuter,
@@ -2447,54 +2604,42 @@
             );
 
             // =====================================================================
-            // 4. BAGHOUSE COLLECTOR HOUSING (Drawn over duct joint for clean flange)
+            // 4. HIGH-TEMP FLUE GAS BAGHOUSE (DEDICATED TO BOILER FLUE GAS ONLY)
             // =====================================================================
             ctx.fillStyle = '#1e293b';
-            ctx.strokeStyle = anySuction ? '#38bdf8' : (fanTripped ? '#ef4444' : '#64748b');
+            ctx.strokeStyle = anyIdSuction ? '#38bdf8' : (fanTripped ? '#ef4444' : '#64748b');
             ctx.lineWidth = 2;
-            drawRoundRect(ctx, 268, 52, 92, 92, 5);
+            drawRoundRect(ctx, 268, 44, 88, 76, 5);
             ctx.fill();
             ctx.stroke();
 
-            // Internal gas channel indicator inside Baghouse
             ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
             ctx.lineWidth = 7;
             ctx.beginPath();
-            ctx.moveTo(270, 88);
-            ctx.lineTo(358, 88);
+            ctx.moveTo(270, 78);
+            ctx.lineTo(354, 78);
             ctx.stroke();
 
-            // Filter pleats
-            ctx.strokeStyle = anySuction ? 'rgba(56, 189, 248, 0.65)' : 'rgba(148, 163, 184, 0.28)';
+            ctx.strokeStyle = anyIdSuction ? 'rgba(56, 189, 248, 0.65)' : 'rgba(148, 163, 184, 0.28)';
             ctx.lineWidth = 2;
-            for (let fx = 280; fx <= 348; fx += 11) {
-                ctx.beginPath(); ctx.moveTo(fx, 74); ctx.lineTo(fx, 126); ctx.stroke();
+            for (let fx = 280; fx <= 344; fx += 11) {
+                ctx.beginPath(); ctx.moveTo(fx, 64); ctx.lineTo(fx, 104); ctx.stroke();
             }
 
-            // Conical bottom
-            ctx.fillStyle = '#0f172a';
-            ctx.strokeStyle = anySuction ? '#38bdf8' : '#64748b';
-            ctx.lineWidth = 1.75;
-            ctx.beginPath();
-            ctx.moveTo(272, 144); ctx.lineTo(356, 144); ctx.lineTo(330, 168); ctx.lineTo(298, 168);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
             ctx.fillStyle = '#cbd5e1';
-            ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+            ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
             ctx.textAlign = 'center';
-            ctx.fillText('BAGHOUSE', 314, 65);
+            ctx.fillText('FLUE BAGHOUSE', 312, 56);
             ctx.fillStyle = fan3PhOn ? '#38bdf8' : (seriesOn ? '#2dd4bf' : '#94a3b8');
-            ctx.font = '8px "JetBrains Mono", monospace';
-            ctx.fillText(fan3PhOn ? '3~ ACTIVE' : (seriesOn ? '1~ SERIES' : 'STANDBY'), 314, 138);
+            ctx.font = '7.5px "JetBrains Mono", monospace';
+            ctx.fillText(fan3PhOn ? '3~ ID ACTIVE' : (seriesOn ? '1~ SERIES' : 'BOILER FLUE'), 312, 114);
 
-            // Dampers: -MA1 (3~ ID Fan Isol on upper tube), -MA2 (Bypass Inlet), -MA3 (Bypass Outlet)
-            drawDamperValve(ctx, 545, 88, damperState.ma1, '-MA1', energizedState.kd1);
-            drawDamperValve(ctx, 512, 164, damperState.ma2, '-MA2', energizedState.kd2);
-            drawDamperValve(ctx, 818, 164, damperState.ma3, '-MA3', energizedState.kd3);
+            // Dampers: -MA1, -MA2, -MA3
+            drawDamperValve(ctx, 545, 78, damperState.ma1, '-MA1', energizedState.kd1);
+            drawDamperValve(ctx, 512, 146, damperState.ma2, '-MA2', energizedState.kd2);
+            drawDamperValve(ctx, 818, 146, damperState.ma3, '-MA3', energizedState.kd3);
 
-            // Three Series 1~ Blowers (-M12A, -M12B, -M12C) + Clickable Protective Breakers (-F4A, -F4B, -F4C)
+            // Three Series 1~ Blowers (-M12A, -M12B, -M12C) + Clickable Breakers (-F4A, -F4B, -F4C)
             const seriesFans = [
                 { x: 575, tag: '-M12A', brk: '-F4A', on: energizedState.k4a },
                 { x: 665, tag: '-M12B', brk: '-F4B', on: energizedState.k4b },
@@ -2506,31 +2651,30 @@
                 ctx.strokeStyle = sfTripped ? '#f87171' : (sf.on ? '#5eead4' : '#64748b');
                 ctx.lineWidth = 1.8;
                 ctx.beginPath();
-                ctx.arc(sf.x, 164, 15, 0, Math.PI * 2);
+                ctx.arc(sf.x, 146, 14, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
 
                 ctx.save();
-                ctx.translate(sf.x, 164);
+                ctx.translate(sf.x, 146);
                 ctx.rotate(sf.on ? rotorPhase * 1.7 : 0);
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 1.6;
                 for (let b = 0; b < 4; b++) {
                     ctx.rotate(Math.PI / 2);
-                    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(10, 2); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(9, 2); ctx.stroke();
                 }
                 ctx.restore();
 
                 ctx.fillStyle = sfTripped ? '#fca5a5' : (sf.on ? '#5eead4' : '#94a3b8');
-                ctx.font = 'bold 8px "JetBrains Mono", monospace';
+                ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
                 ctx.textAlign = 'center';
-                ctx.fillText(sf.tag, sf.x, 188);
+                ctx.fillText(sf.tag, sf.x, 169);
 
-                // Clickable mini-breaker pill (-F4A, -F4B, -F4C) below each 1~ series fan
                 const mbW = 46;
-                const mbH = 15;
+                const mbH = 14;
                 const mbX = sf.x - mbW / 2;
-                const mbY = 192;
+                const mbY = 173;
                 ctx.fillStyle = sfTripped ? '#7f1d1d' : '#064e3b';
                 ctx.strokeStyle = sfTripped ? '#f87171' : '#34d399';
                 ctx.lineWidth = 1.2;
@@ -2540,42 +2684,42 @@
 
                 ctx.fillStyle = sfTripped ? '#fca5a5' : '#6ee7b7';
                 ctx.font = 'bold 7px "JetBrains Mono", monospace';
-                ctx.fillText(`${sf.brk}:${sfTripped ? 'OFF' : 'ON'}`, sf.x, mbY + 10.5);
+                ctx.fillText(`${sf.brk}:${sfTripped ? 'OFF' : 'ON'}`, sf.x, mbY + 10);
 
                 interactiveHitboxes.push({
                     x: mbX, y: mbY, w: mbW, h: mbH,
                     clickable: true,
                     onClick: () => toggleBreaker(sf.brk),
                     title: `1~ Protective Breaker ${sf.brk} (${sfTripped ? 'OPEN / TRIPPED' : 'CLOSED'}) — ${sf.tag}`,
-                    desc: `Per modified EPLAN Page 4, ${sf.brk} is in series with -K0 in -S1(11-14). Click to ${sfTripped ? 'reset' : 'open'}.`
+                    desc: `Per EPLAN Page 5, ${sf.brk} is in series with -K0 in -S1(11-14). Click to ${sfTripped ? 'reset' : 'open'}.`
                 });
             });
 
-            // Primary 3-Phase Induced Draft Fan (-M12) on Upper Tube (x=665, y=88)
+            // Primary 3-Phase Induced Draft Fan (-M12) on Upper Tube (x=665, y=78)
             ctx.fillStyle = fanTripped ? '#7f1d1d' : (fan3PhOn ? '#0369a1' : '#334155');
             ctx.strokeStyle = fanTripped ? '#f87171' : (fan3PhOn ? '#7dd3fc' : '#64748b');
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.arc(665, 88, 20, 0, Math.PI * 2);
+            ctx.arc(665, 78, 19, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
             ctx.save();
-            ctx.translate(665, 88);
+            ctx.translate(665, 78);
             ctx.rotate(fan3PhOn ? rotorPhase * 1.6 : 0);
             ctx.strokeStyle = '#f8fafc';
             ctx.lineWidth = 2;
             for (let b = 0; b < 6; b++) {
                 ctx.rotate(Math.PI / 3);
-                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(13, 2.5); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(12, 2.5); ctx.stroke();
             }
             ctx.restore();
 
-            drawElectricMotorUnit(ctx, 714, 88, fan3PhOn, fanTripped, '3~ -M12');
+            drawElectricMotorUnit(ctx, 714, 78, fan3PhOn, fanTripped, '3~ -M12');
 
-            // Clickable -S1 Selector Switch Pill on Canvas (x=372, y=126)
+            // Clickable -S1 Selector Switch Pill on Canvas (x=372, y=114)
             const s1X = 372;
-            const s1Y = 126;
+            const s1Y = 114;
             const s1W = 92;
             const s1H = 34;
             ctx.fillStyle = temp1PhIdBackupMode ? '#134e4a' : '#0c4a6e';
@@ -2597,14 +2741,14 @@
                 clickable: true,
                 onClick: () => toggleS1Mode(),
                 title: `Selector Switch -S1 (${temp1PhIdBackupMode ? '11-14: 1~ Series Backup' : '11-12: 3~ Normal'})`,
-                desc: 'Click to switch between 3~ ID Fan (-M12) and 1~ Series Backup (-M12A..C).'
+                desc: 'Click to switch between 3~ Boiler ID Fan (-M12) and 1~ Series Backup (-M12A..C).'
             });
 
-            // Clickable 3-Pole MPCB Breaker Box (-F4) for Primary 3~ ID Fan (-M12)
+            // Clickable 3-Pole MPCB Breaker Box (-F4) for Primary 3~ Boiler ID Fan (-M12)
             const brkW = 64;
             const brkH = 30;
             const brkX = 766;
-            const brkY = 73;
+            const brkY = 63;
 
             ctx.fillStyle = fanTripped ? '#7f1d1d' : '#064e3b';
             ctx.strokeStyle = fanTripped ? '#f87171' : '#34d399';
@@ -2639,35 +2783,158 @@
                 x: brkX, y: brkY, w: brkW, h: brkH,
                 clickable: true,
                 onClick: () => toggleBreaker('-F4'),
-                title: `3-Pole MPCB -F4 (${fanTripped ? 'TRIPPED' : 'CLOSED'}) — 3~ ID Fan (-M12)`,
+                title: `3-Pole MPCB -F4 (${fanTripped ? 'TRIPPED' : 'CLOSED'}) — 3~ Boiler ID Fan (-M12)`,
                 desc: `Click to ${fanTripped ? 'reset' : 'trip'} -F4.`
             });
 
             // =====================================================================
-            // 5. FIVE EXTRACTION HOODS (HOOD 1..HOOD 5 across all 4 Belts)
+            // 5. DEDICATED CONVEYOR DEDUSTING SYSTEM: 5 HOODS -> DUST BAGHOUSE -> -M13 -> VENT
             // =====================================================================
-            const ductOuter = anySuction ? (temp1PhIdBackupMode ? '#2dd4bf' : '#38bdf8') : '#475569';
+            const ductOuter = dustFanOn ? '#38bdf8' : (dustFanTripped ? '#ef4444' : '#475569');
 
-            // Drop from Baghouse bottom (314, 168) to Hood Header (y = 224)
-            drawHollowDuct(ctx, [{ x: 314, y: 168 }, { x: 314, y: 224 }], 9, 5, ductOuter, '#0a111e');
+            // Horizontal Hood Manifold spanning HOOD 1 (x=218) into Dust Baghouse left inlet (x=852) at y=244
+            drawHollowDuct(ctx, [{ x: 218, y: 244 }, { x: 852, y: 244 }], 9, 5, ductOuter, '#0a111e');
 
-            // Horizontal Hood Manifold spanning HOOD 1 (x=218) through HOOD 5 (x=965)
-            drawHollowDuct(ctx, [{ x: 218, y: 224 }, { x: 965, y: 224 }], 9, 5, ductOuter, '#0a111e');
+            // Hood 5 riser into Dust Baghouse conical bottom (x=965, y=405 -> y=274 -> x=894, y=274 -> y=256)
+            drawHollowDuct(
+                ctx,
+                [{ x: 965, y: 405 }, { x: 965, y: 274 }, { x: 894, y: 274 }, { x: 894, y: 256 }],
+                7,
+                3.8,
+                ductOuter,
+                '#0a111e'
+            );
 
+            // Clean Air Discharge Duct from Dust Baghouse (936, 226) -> -M13 (992, 226) -> Vent (1044, 226 -> 1044, 194)
+            drawHollowDuct(
+                ctx,
+                [{ x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }],
+                10,
+                5.5,
+                ductOuter,
+                '#0a111e'
+            );
+
+            // Clean Vent Cap & Label
+            ctx.strokeStyle = dustFanOn ? '#38bdf8' : '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(1036, 194);
+            ctx.lineTo(1052, 194);
+            ctx.stroke();
+
+            ctx.fillStyle = dustFanOn ? '#7dd3fc' : '#94a3b8';
+            ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('CLEAN VENT', 1044, 187);
+
+            // Dedicated Ambient Conveyor Dust Baghouse Housing (x=852..936, y=198..256)
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = dustFanOn ? '#38bdf8' : (dustFanTripped ? '#ef4444' : '#64748b');
+            ctx.lineWidth = 1.9;
+            drawRoundRect(ctx, 852, 198, 84, 58, 5);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.strokeStyle = dustFanOn ? 'rgba(56, 189, 248, 0.65)' : 'rgba(148, 163, 184, 0.28)';
+            ctx.lineWidth = 1.8;
+            for (let fx = 864; fx <= 924; fx += 10) {
+                ctx.beginPath(); ctx.moveTo(fx, 214); ctx.lineTo(fx, 243); ctx.stroke();
+            }
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('DUST BAGHOUSE', 894, 209);
+            ctx.fillStyle = dustFanOn ? '#38bdf8' : (dustFanTripped ? '#fca5a5' : '#94a3b8');
+            ctx.font = '7px "JetBrains Mono", monospace';
+            ctx.fillText(dustFanOn ? '-M13 ACTIVE' : (dustFanTripped ? '-F8 TRIPPED' : 'STANDBY'), 894, 252);
+
+            // 3~ Conveyor Dust Exhaust Fan (-M13, Page 3) at (992, 226)
+            ctx.fillStyle = dustFanTripped ? '#7f1d1d' : (dustFanOn ? '#0369a1' : '#334155');
+            ctx.strokeStyle = dustFanTripped ? '#f87171' : (dustFanOn ? '#7dd3fc' : '#64748b');
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(992, 226, 17, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(992, 226);
+            ctx.rotate(dustFanOn ? rotorPhase * 1.7 : 0);
+            ctx.strokeStyle = '#f8fafc';
+            ctx.lineWidth = 1.8;
+            for (let b = 0; b < 6; b++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(11, 2); ctx.stroke();
+            }
+            ctx.restore();
+
+            ctx.fillStyle = dustFanTripped ? '#fca5a5' : (dustFanOn ? '#7dd3fc' : '#cbd5e1');
+            ctx.font = 'bold 8px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('3~ -M13', 992, 254);
+
+            // Clickable 3-Pole MPCB Breaker Box (-F8) for 3~ Dust Exhaust Fan (-M13)
+            const f8W = 64;
+            const f8H = 30;
+            const f8X = 1064;
+            const f8Y = 211;
+
+            ctx.fillStyle = dustFanTripped ? '#7f1d1d' : '#064e3b';
+            ctx.strokeStyle = dustFanTripped ? '#f87171' : '#34d399';
+            ctx.lineWidth = 1.85;
+            drawRoundRect(ctx, f8X, f8Y, f8W, f8H, 5);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = dustFanTripped ? '#ef4444' : '#10b981';
+            ctx.beginPath();
+            ctx.arc(f8X + 12, f8Y + 15, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            if (dustFanTripped) {
+                ctx.moveTo(f8X + 8, f8Y + 11); ctx.lineTo(f8X + 16, f8Y + 19);
+            } else {
+                ctx.moveTo(f8X + 12, f8Y + 10); ctx.lineTo(f8X + 12, f8Y + 20);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 9px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText('-F8', f8X + 22, f8Y + 12);
+            ctx.fillStyle = dustFanTripped ? '#fca5a5' : '#6ee7b7';
+            ctx.font = 'bold 8px "JetBrains Mono", monospace';
+            ctx.fillText(dustFanTripped ? 'TRIP!' : 'ON (3~)', f8X + 22, f8Y + 23);
+
+            interactiveHitboxes.push({
+                x: f8X, y: f8Y, w: f8W, h: f8H,
+                clickable: true,
+                onClick: () => toggleBreaker('-F8'),
+                title: `3-Pole MPCB -F8 (${dustFanTripped ? 'TRIPPED' : 'CLOSED'}) — 3~ Dust Exhaust Fan (-M13)`,
+                desc: `Per EPLAN Page 3 & 7, -F8 protects -M13 and interlocks conveyors -M5..-M8. Click to ${dustFanTripped ? 'reset' : 'trip'}.`
+            });
+
+            // Five Extraction Hoods (HOOD 1..HOOD 5)
             const hoods = [
-                { tag: 'HOOD 1', x: 218, yTop: 224, yBottom: 292 },
-                { tag: 'HOOD 2', x: 398, yTop: 224, yBottom: 308 },
-                { tag: 'HOOD 3', x: 598, yTop: 224, yBottom: 342 },
-                { tag: 'HOOD 4', x: 798, yTop: 224, yBottom: 376 },
-                { tag: 'HOOD 5', x: 965, yTop: 224, yBottom: 405 }
+                { tag: 'HOOD 1', x: 218, yTop: 244, yBottom: 292 },
+                { tag: 'HOOD 2', x: 398, yTop: 244, yBottom: 308 },
+                { tag: 'HOOD 3', x: 598, yTop: 244, yBottom: 342 },
+                { tag: 'HOOD 4', x: 798, yTop: 244, yBottom: 376 },
+                { tag: 'HOOD 5', x: 965, yTop: 405, yBottom: 405, isBottomFed: true }
             ];
 
             hoods.forEach((h, idx) => {
-                drawHollowDuct(ctx, [{ x: h.x, y: h.yTop }, { x: h.x, y: h.yBottom }], 7, 3.8, ductOuter, '#0a111e');
+                if (!h.isBottomFed) {
+                    drawHollowDuct(ctx, [{ x: h.x, y: h.yTop }, { x: h.x, y: h.yBottom }], 7, 3.8, ductOuter, '#0a111e');
+                }
 
                 // Hood Bell
-                ctx.fillStyle = anySuction ? (temp1PhIdBackupMode ? '#115e59' : '#0369a1') : '#334155';
-                ctx.strokeStyle = anySuction ? (temp1PhIdBackupMode ? '#5eead4' : '#38bdf8') : '#64748b';
+                ctx.fillStyle = dustFanOn ? '#0369a1' : '#334155';
+                ctx.strokeStyle = dustFanOn ? '#38bdf8' : '#64748b';
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
                 ctx.moveTo(h.x - 16, h.yBottom + 10);
@@ -2684,10 +2951,10 @@
                 ctx.textAlign = 'center';
                 ctx.fillText(h.tag, h.x, h.yBottom - 6);
 
-                // Suction chevrons when either 3~ ID fan or 1~ series fans are active
-                if (anySuction) {
+                // Suction chevrons driven exclusively by -M13 Dust Exhaust Fan
+                if (dustFanOn) {
                     const pulse = (rotorPhase * 8 + idx * 3) % 14;
-                    ctx.strokeStyle = temp1PhIdBackupMode ? 'rgba(94, 234, 212, 0.9)' : 'rgba(125, 211, 252, 0.9)';
+                    ctx.strokeStyle = 'rgba(125, 211, 252, 0.9)';
                     ctx.lineWidth = 1.5;
                     ctx.beginPath();
                     ctx.moveTo(h.x - 5, h.yBottom + 24 - pulse);
@@ -2702,43 +2969,50 @@
             const blowerOn = energizedState.k1;
             const feederOn = energizedState.k2;
             const sifterOn = energizedState.k3;
-            const anySuction = energizedState.k4 || energizedState.k4a || energizedState.k4b || energizedState.k4c;
 
-            // Boiler Furnace Flue Header Box (connects to flue pipe at x=188, y=47)
-            ctx.fillStyle = anySuction ? '#4c0519' : '#1e293b';
-            ctx.strokeStyle = anySuction ? '#fb7185' : '#64748b';
-            ctx.lineWidth = 1.8;
-            drawRoundRect(ctx, 92, 37, 96, 22, 4);
+            // Boiler Furnace Header Box (top-left) feeding hot flue gas to Flue Baghouse & bottom ash to Hopper
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = plcEnabled ? '#f97316' : '#64748b';
+            ctx.lineWidth = 2;
+            drawRoundRect(ctx, 24, 36, 164, 42, 5);
             ctx.fill();
             ctx.stroke();
 
-            // Flue collar connecting Boiler Furnace Header to Boiler Ash Hopper
-            ctx.fillStyle = '#334155';
-            ctx.fillRect(130, 59, 20, 13);
+            // Furnace Combustion Glow Window
+            const fireGrad = ctx.createLinearGradient(34, 44, 34, 70);
+            fireGrad.addColorStop(0, plcEnabled ? '#fbbf24' : '#475569');
+            fireGrad.addColorStop(1, plcEnabled ? '#ea580c' : '#334155');
+            ctx.fillStyle = fireGrad;
+            drawRoundRect(ctx, 34, 44, 42, 26, 3);
+            ctx.fill();
 
-            ctx.fillStyle = anySuction ? '#fecdd3' : '#cbd5e1';
-            ctx.font = 'bold 8px "JetBrains Mono", monospace';
-            ctx.textAlign = 'center';
-            ctx.fillText('BOILER FURNACE', 140, 51);
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText('BIOMASS BOILER', 84, 54);
+            ctx.fillStyle = plcEnabled ? '#fdba74' : '#94a3b8';
+            ctx.font = '7.5px "JetBrains Mono", monospace';
+            ctx.fillText(plcEnabled ? 'FURNACE ACTIVE' : 'FURNACE STANDBY', 84, 66);
 
-            // Boiler Ash Hopper Vessel
+            // Ash Hopper Casing (below boiler furnace)
             ctx.fillStyle = '#1e293b';
             ctx.strokeStyle = '#64748b';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.moveTo(92, 72); ctx.lineTo(188, 72); ctx.lineTo(188, 170);
+            ctx.moveTo(92, 82); ctx.lineTo(188, 82); ctx.lineTo(188, 170);
             ctx.lineTo(156, 222); ctx.lineTo(124, 222); ctx.lineTo(92, 170);
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
 
-            const ashGrad = ctx.createLinearGradient(96, 128, 96, 218);
+            // Ash Fill inside Hopper (transitions from hot glowing embers to cooled charcoal ash when -M9 runs)
+            const ashGrad = ctx.createLinearGradient(96, 134, 96, 218);
             if (blowerOn) {
-                ashGrad.addColorStop(0, '#334155');
-                ashGrad.addColorStop(1, '#0f172a');
+                ashGrad.addColorStop(0, '#475569');
+                ashGrad.addColorStop(1, '#1e293b');
             } else {
-                ashGrad.addColorStop(0, '#b45309');
-                ashGrad.addColorStop(1, '#7c2d12');
+                ashGrad.addColorStop(0, '#f97316');
+                ashGrad.addColorStop(1, '#991b1b');
             }
             ctx.fillStyle = ashGrad;
             ctx.beginPath();
@@ -2750,7 +3024,7 @@
             ctx.fillStyle = '#f1f5f9';
             ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
             ctx.textAlign = 'center';
-            ctx.fillText('ASH HOPPER', 140, 96);
+            ctx.fillText('ASH HOPPER', 140, 98);
             ctx.fillStyle = blowerOn ? '#6ee7b7' : '#fdba74';
             ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
             ctx.fillText(blowerOn ? '48°C COOLED' : '310°C HOT', 140, 114);
@@ -2778,7 +3052,7 @@
             }
             ctx.restore();
 
-            drawMotorBadge(ctx, 52, 218, '-M9', '-K1', '-F1', blowerOn, false, 'Ash Cooling Blower (230V 1~)');
+            drawMotorBadge(ctx, 52, 218, '-M9', '-K1', '-F5', blowerOn, false, 'Ash Cooling Blower (230V 1~)');
 
             // -M10 Rotary Airlock Feeder
             ctx.fillStyle = feederOn ? '#0284c7' : '#334155';
@@ -2800,7 +3074,7 @@
             }
             ctx.restore();
 
-            drawMotorBadge(ctx, 62, 276, '-M10', '-K2', '-F2', feederOn, false, 'Rotary Airlock Feeder (230V 1~)');
+            drawMotorBadge(ctx, 62, 276, '-M10', '-K2', '-F6', feederOn, false, 'Rotary Airlock Feeder (230V 1~)');
 
             // -M11 Vibratory Ash Sifter
             const shakeX = sifterOn ? Math.sin(sifterPhase) * 2.5 : 0;
@@ -2818,7 +3092,7 @@
             ctx.stroke();
             ctx.restore();
 
-            drawMotorBadge(ctx, 74, 352, '-M11', '-K3', '-F3', sifterOn, false, 'Vibratory Ash Sifter (230V 1~)');
+            drawMotorBadge(ctx, 74, 352, '-M11', '-K3', '-F7', sifterOn, false, 'Vibratory Ash Sifter (230V 1~)');
         }
 
         function drawTransferChutes(ctx) {
@@ -3102,22 +3376,22 @@
                 ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
             });
 
-            // Captured hood air traveling smoothly along centerline ducts into Baghouse
+            // Captured hood air traveling along dedicated dedusting ducts -> Dust Baghouse -> -M13 -> Clean Vent
             hoodDuctParticles.forEach(hp => {
                 const pt = samplePolylinePath(HOOD_DUCT_PATHS[hp.pathIdx], hp.dist, hp.laneOffset);
-                ctx.fillStyle = temp1PhIdBackupMode ? '#99f6e4' : '#bae6fd';
+                ctx.fillStyle = '#bae6fd';
                 ctx.beginPath();
-                ctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2);
+                ctx.arc(pt.x, pt.y, 1.9, 0, Math.PI * 2);
                 ctx.fill();
             });
 
-            // Exact-centerline hot gas flow from Boiler Furnace -> Baghouse -> Active ID Fan -> Exhaust Stack
+            // Exact-centerline hot gas flow from Boiler Furnace -> Flue Baghouse -> Active ID Fan -> Flue Stack
             gasFlowParticles.forEach(gp => {
                 const pathObj = gp.useBypass ? GAS_PATH_1PH : GAS_PATH_3PH;
                 const pt = samplePolylinePath(pathObj, gp.dist, gp.laneOffset);
 
-                // Hot furnace flue gas before Baghouse (x < 275) vs cleaned draft gas after Baghouse
-                const isHotFlueSegment = pt.x < 275 && pt.y <= 95;
+                // Hot furnace flue gas before Flue Baghouse (x < 275) vs cleaned draft gas after Flue Baghouse
+                const isHotFlueSegment = pt.x < 275 && pt.y <= 85;
                 if (isHotFlueSegment) {
                     // Luminous warm rose/gold inside dark pipe bore
                     ctx.fillStyle = 'rgba(251, 113, 133, 0.45)';
