@@ -200,7 +200,7 @@
                         <h1 class="text-xl sm:text-2xl font-bold text-[#2c3e50] tracking-tight">Industrial Motor Control &amp; HMI</h1>
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-800 text-sky-300 border border-slate-700">IEC 81346</span>
                     </div>
-                    <p class="text-xs text-slate-600 mt-0.5">Biomass Boiler Flue Gas ID Fan, Ash Handling &amp; Conveyor Dust Extraction (-M13) — Interactive SCADA Digital Twin</p>
+                    <p class="text-xs text-slate-600 mt-0.5">Continuous 1~ Auxiliaries (-F5..-F7) &amp; Disconnected Dual-PLC Control: Boiler ID Fan (-X0 / -M12) &amp; Dust/Belts (-X1 / -M13)</p>
                 </div>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-[11px] mono">
@@ -224,14 +224,14 @@
                 <div class="scada-panel rounded-xl p-5 flex flex-col justify-between border-t-4 border-t-emerald-600">
                     <div>
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mono">OPERATOR PANEL</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mono">OPERATOR PANEL • DUAL PLC</span>
                             <span id="plc-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-slate-200 text-slate-700 border border-slate-300">STANDBY</span>
                         </div>
-                        <h2 class="text-base font-bold text-[#2c3e50]">Master Start (<span class="mono">-X0</span>) &amp; Mode (<span class="mono">-S1</span>)</h2>
-                        <p class="text-xs text-slate-600 mt-1">Start the sequence or toggle selector <span class="mono font-semibold text-slate-800">-S1</span> between the 3~ ID Fan and 1~ series backup blowers.</p>
+                        <h2 class="text-base font-bold text-[#2c3e50]">PLC Enables (<span class="mono">-X0</span>, <span class="mono">-X1</span>) &amp; <span class="mono">-S1</span></h2>
+                        <p class="text-xs text-slate-600 mt-1">Independent PLC commands for Boiler ID Fan (<span class="mono font-semibold text-slate-800">-X0</span>) and Dust Fan/Conveyors (<span class="mono font-semibold text-slate-800">-X1</span>).</p>
                     </div>
 
-                    <div class="mt-4 space-y-2.5">
+                    <div class="mt-4 space-y-2">
                         <!-- Selector Switch -S1 Toggle -->
                         <button type="button" id="btn-s1-toggle" onclick="toggleS1Mode()" class="w-full py-2 px-3 rounded-lg font-semibold text-xs flex items-center justify-between bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 shadow-sm transition-all-300 cursor-pointer">
                             <span class="flex items-center gap-2 pointer-events-none">
@@ -241,43 +241,48 @@
                             <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white border border-sky-200 text-sky-700 pointer-events-none">Switch</span>
                         </button>
 
-                        <!-- PLC Enable & Reset Buttons -->
-                        <div class="flex items-center gap-2">
-                            <button type="button" id="btn-plc-toggle" onclick="togglePLC()" class="flex-1 py-2.5 px-3.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all-300 cursor-pointer">
-                                <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                                <span class="pointer-events-none">Enable Remote PLC (-X0)</span>
+                        <!-- Separate PLC Enables (-X0 for ID Fan System, -X1 for Dust Fan & Conveyors) -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btn-plc-x0" onclick="togglePLC_X0()" class="py-2 px-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all-300 cursor-pointer" title="Remote PLC Enable -X0 (Page 5): Boiler ID Fan (-M12/-M12A..C) & 1~ Auxiliaries (-M9..-M11)">
+                                <svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="pointer-events-none">ID Fan (-X0)</span>
                             </button>
-                            <button type="button" onclick="resetAllFaults()" class="py-2.5 px-3 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 shadow-sm transition-all-300 cursor-pointer" title="Reset All Tripped Breakers (-F4, -F4A..C, -F8, -Q5..-Q8)">
-                                Reset All
+                            <button type="button" id="btn-plc-x1" onclick="togglePLC_X1()" class="py-2 px-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 bg-cyan-600 hover:bg-cyan-700 text-white shadow-sm transition-all-300 cursor-pointer" title="Remote PLC Enable -X1 (Page 7): Dust Exhaust Fan (-M13) & 3~ Conveyors (-M5..-M8)">
+                                <svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="pointer-events-none">Dust/Belts (-X1)</span>
                             </button>
                         </div>
+
+                        <button type="button" onclick="resetAllFaults()" class="w-full py-1.5 px-3 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 shadow-sm transition-all-300 cursor-pointer" title="Reset All Tripped Breakers (-F4, -F4A..C, -F5..-F7, -F8, -Q5..-Q8)">
+                            Reset All Breakers
+                        </button>
                     </div>
                 </div>
 
                 <!-- Live Operation Sequence Guide -->
                 <div class="lg:col-span-2 scada-panel rounded-xl p-5 flex flex-col justify-between border-t-4 border-t-[#2980b9]">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#2980b9] mono">OPERATION SEQUENCE</span>
-                        <span id="active-count" class="mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200/80 text-slate-700">0 / 9 Drives Active</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#2980b9] mono">OPERATION SEQUENCE (INDEPENDENT SUBSYSTEMS)</span>
+                        <span id="active-count" class="mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200/80 text-slate-700">3 / 9 Drives Active</span>
                     </div>
 
                     <div id="narrator-box" class="bg-white border border-slate-200 rounded-lg p-3.5 my-auto shadow-inner">
-                        <p id="narrator-title" class="text-sm font-bold text-[#2c3e50]">System Standby — Press "Enable Remote PLC (-X0)" to Start</p>
+                        <p id="narrator-title" class="text-sm font-bold text-[#2c3e50]">1~ Auxiliaries (-M9..-M11) Running via MCBs — Enable "-X0" and/or "-X1"</p>
                         <p id="narrator-desc" class="text-xs text-slate-600 mt-1">
-                            Sequence energizes <strong>-K0</strong> via <strong>-X0</strong>, starts 1~ auxiliaries (<strong>-M9..-M11</strong>), stages the boiler flue ID fan (<strong>-M12</strong> or 1~ series <strong>-M12A..C</strong>), starts Conveyor Dust Exhaust Fan <strong>-M13</strong> (<strong>-F8</strong>), and cascades conveyors (<strong>-M5..-M8</strong>).
+                            <strong>MCBs -F5..-F7 (Page 4–5):</strong> Power 1~ auxiliaries (<strong>-M9..-M11</strong>) continuously &amp; interlock conveyors via <strong>-K3</strong>. <strong>PLC -X0:</strong> Runs Boiler ID Fan (<strong>-M12</strong> or <strong>-M12A..C</strong>). <strong>PLC -X1:</strong> Runs Dust Fan (<strong>-M13</strong>) &amp; conveyors (<strong>-M5..-M8</strong>).
                         </p>
                     </div>
 
                     <!-- 4-Step Quick Guide & Progress Bar -->
                     <div class="mt-4">
                         <div class="grid grid-cols-4 gap-1 text-[10px] font-semibold text-slate-600 mb-1.5 mono">
-                            <span>1. -K0 Master</span>
-                            <span>2. 1~ Aux (-M9..11)</span>
+                            <span>1. 1~ Aux (-F5..-F7)</span>
+                            <span>2. -X0 / -K0</span>
                             <span id="progress-id-label">3. ID Fan (-M12)</span>
-                            <span>4. -M13 &amp; Belts</span>
+                            <span>4. -X1: -K13 &amp; Belts</span>
                         </div>
                         <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden border border-slate-300/70">
-                            <div id="sequence-progress" class="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-600 transition-all-300" style="width: 0%"></div>
+                            <div id="sequence-progress" class="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-600 transition-all-300" style="width: 30%"></div>
                         </div>
                     </div>
                 </div>
@@ -292,10 +297,10 @@
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 mono">
                                 <span id="live-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> HMI • LIVE DIGITAL TWIN
                             </span>
-                            <h3 class="text-base font-bold text-white tracking-tight">Separated Boiler Flue ID Fan (-M12) &amp; Conveyor Dust Exhaust Fan (-M13)</h3>
+                            <h3 class="text-base font-bold text-white tracking-tight">System 1: Boiler ID Fan (-X0) &amp; 1~ Auxiliaries | System 2: Dust Fan (-M13) &amp; Belts (-X1)</h3>
                         </div>
                         <p class="text-xs text-slate-300 mt-0.5">
-                            Click breakers (<span class="mono text-cyan-300">-F4</span>, <span class="mono text-teal-300">-F8</span>, <span class="mono text-amber-300">-Q5..-Q8</span>) or selector <span class="mono text-sky-300">-S1</span> directly on the mimic to test fault recovery.
+                            Dotted white line separates System 1 (-X0) &amp; 1~ Auxiliaries from System 2 (-X1). Tripping <span class="mono text-emerald-300">-M11 (-F7)</span> trips <span class="mono text-cyan-300">-M13</span> &amp; belts (<span class="mono text-amber-300">-M5..-M8</span>), requiring <span class="mono text-cyan-300">-X1</span> after reset.
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
@@ -369,7 +374,7 @@
                                         <span id="smart-hmi-location" class="mono text-xs font-bold text-slate-700">System Ready</span>
                                     </div>
                                     <p id="smart-hmi-message" class="text-xs text-slate-600">
-                                        Monitoring interlocks (<span class="mono font-semibold">-F4, -F4A..C, -F8, -Q5..-Q8</span>), selector <span class="mono font-semibold">-S1</span>, boiler flue draft, and conveyor dust extraction (<span class="mono font-semibold">-M13</span>).
+                                        Monitoring MCBs (<span class="mono font-semibold">-F5..-F7</span>), MPCBs (<span class="mono font-semibold">-F4, -F4A..C, -F8, -Q5..-Q8</span>), selector <span class="mono font-semibold">-S1</span>, boiler flue draft, and conveyor dust extraction (<span class="mono font-semibold">-M13</span>).
                                     </p>
                                     <p id="smart-hmi-recommendation" class="hidden text-xs font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-lg px-3 py-1.5 mt-1.5"></p>
                                     <div id="smart-hmi-dispatch-status" class="hidden flex-wrap items-center gap-2 pt-1"></div>
@@ -397,9 +402,13 @@
                                     <i class="fa-solid fa-rotate-right text-emerald-600 pointer-events-none"></i>
                                     <span id="btn-smart-reset-text" class="pointer-events-none">Reset Breaker</span>
                                 </button>
+                                <button type="button" id="btn-smart-x1-restart" onclick="reenergizeDustFanPlcX1()" class="hidden py-2 px-3.5 rounded-lg font-semibold text-xs bg-cyan-600 hover:bg-cyan-700 active:scale-95 text-white shadow-md ring-2 ring-cyan-300 transition-all duration-150 cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt pointer-events-none"></i>
+                                    <span id="btn-smart-x1-restart-text" class="pointer-events-none">Resend PLC Signal (-X1): Dust Fan &amp; Belts</span>
+                                </button>
                                 <button type="button" id="btn-smart-plc-restart" onclick="freshStartRemotePlc()" class="hidden py-2 px-3.5 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-md ring-2 ring-emerald-300 transition-all duration-150 cursor-pointer flex items-center gap-1.5">
                                     <i class="fa-solid fa-play pointer-events-none"></i>
-                                    <span class="pointer-events-none">Fresh Start: Enable Remote PLC (-X0)</span>
+                                    <span id="btn-smart-plc-restart-text" class="pointer-events-none">Fresh Start: Enable ID Fan (-X0)</span>
                                 </button>
                             </div>
                         </div>
@@ -408,9 +417,9 @@
                         <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] mono">
                             <div class="flex items-center gap-2 text-slate-600 overflow-hidden">
                                 <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 text-[10px] font-bold shrink-0">EVENT</span>
-                                <span id="hmi-last-event" class="truncate text-slate-700 font-medium">System initialized — Ready for operator command.</span>
+                                <span id="hmi-last-event" class="truncate text-slate-700 font-medium">System initialized — Ready for dual-PLC commands (-X0 / -X1).</span>
                             </div>
-                            <span class="text-slate-400 shrink-0">IEC 81346 • DUAL-MODE ID FAN</span>
+                            <span class="text-slate-400 shrink-0">IEC 81346 • DUAL-PLC ISOLATED</span>
                         </div>
                     </div>
 
@@ -440,32 +449,29 @@
                 <div class="mb-4">
                     <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3 flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                        Stage 1: Master Control Relay (-K0), 1~ Auxiliaries (-M9..-M11) &amp; Boiler ID Fan (-M12 / -M12A..C)
+                        Continuous 1~ Auxiliaries (-F5..-F7: -M9..-M11) &amp; System 1 (-X0: -K0, Boiler ID Fan -M12 / -M12A..C)
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                        <!-- Master Control Relay -K0 Card -->
+                        <!-- Master Control Relay Card (-K0) -->
                         <div id="card-k0" class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300">
-                            <div class="flex justify-between items-start gap-1">
-                                <div>
-                                    <span class="mono text-[11px] font-bold text-slate-500">MASTER RELAY</span>
-                                    <h4 class="text-sm font-bold text-[#2c3e50] mt-0.5">-K0</h4>
-                                    <p class="text-xs font-semibold text-slate-700">Control Permissive</p>
-                                    <p class="text-[11px] text-slate-500 mt-0.5">230V AC • Latched via -X0</p>
-                                </div>
-                                <span id="status-k0" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600 shrink-0">OFF</span>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="mono text-xs font-bold text-slate-600">MASTER RELAY</span>
+                                <span id="status-k0" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">OFF</span>
                             </div>
 
-                            <div class="my-3 flex items-center justify-center">
-                                <svg class="w-full h-11" viewBox="0 0 140 44" fill="none">
-                                    <line id="wire-plc-k0" x1="8" y1="22" x2="48" y2="22" stroke="#94a3b8" stroke-width="2.5"/>
-                                    <rect id="coil-k0" x1="48" y1="10" width="44" height="24" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2.2"/>
-                                    <text x="70" y="25" text-anchor="middle" fill="#1e293b" font-family="JetBrains Mono, monospace" font-size="10" font-weight="bold">-K0</text>
-                                    <line id="wire-k0-out" x1="92" y1="22" x2="132" y2="22" stroke="#94a3b8" stroke-width="2.5"/>
+                            <div class="my-2 flex flex-col items-center">
+                                <svg class="w-20 h-14" viewBox="0 0 80 56">
+                                    <line id="wire-plc-k0" x1="6" y1="28" x2="26" y2="28" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+                                    <rect id="coil-k0" x="26" y="15" width="28" height="26" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+                                    <line x1="26" y1="35" x2="54" y2="21" stroke="#94a3b8" stroke-width="1.5"/>
+                                    <line id="wire-k0-out" x1="54" y1="28" x2="74" y2="28" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
                                 </svg>
+                                <span class="mono text-sm font-bold text-[#2c3e50] mt-1">-K0</span>
+                                <span class="text-[11px] text-slate-500">Boiler ID Fan Latch</span>
                             </div>
 
-                            <div id="interlock-msg-k0" class="text-[11px] text-slate-500 text-center mono border-t border-slate-200 pt-2">
-                                Ready: -F4 + -X0
+                            <div class="pt-2 border-t border-slate-200/80">
+                                <p id="interlock-msg-k0" class="text-[11px] text-slate-500 text-center mono">Ready: -F4 + -X0</p>
                             </div>
                         </div>
 
@@ -476,42 +482,54 @@
                     </div>
                 </div>
 
-                <!-- Cascade Bridge & Conveyor Dust Exhaust Fan (-M13 / -K13 / -F8) -->
-                <div class="my-5 flex flex-col items-center gap-3">
-                    <div id="bridge-banner" class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-xs mono text-slate-600 flex flex-wrap items-center justify-center gap-2 transition-all-300">
-                        <span>ID Fan Proven (-K4_READY)</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>Dust Exhaust Fan (-M13 / -F8)</span>
-                        <i class="fa-solid fa-arrow-down"></i>
-                        <span>Enables 3~ Conveyors (-M5..-M8)</span>
+                <!-- Dotted White Separation Line Between System 1 & System 2 -->
+                <div class="my-5 rounded-xl bg-slate-900 px-4 py-3 border border-slate-700 shadow-inner">
+                    <div class="flex items-center gap-3">
+                        <div class="flex-1 border-t-2 border-dotted border-white/85"></div>
+                        <span class="px-2.5 py-0.5 rounded bg-slate-800 border border-white/30 text-[10px] font-bold uppercase tracking-wider text-white mono shrink-0">
+                            SYSTEM BOUNDARY • -K3 (1-2) &rarr; -X1 &rarr; -K13
+                        </span>
+                        <div class="flex-1 border-t-2 border-dotted border-white/85"></div>
                     </div>
 
-                    <!-- Dedicated Bridge Drive Card: -M13 (3~ Conveyor Dust Exhaust Fan, Page 3 & Page 7) -->
-                    <div id="card-k13" class="w-full max-w-xl bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all-300">
-                        <div class="flex items-center gap-3">
-                            <div class="relative w-11 h-11 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white shrink-0" id="ring-k13">
-                                <svg id="rotor-k13" class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="mono text-[10px] font-bold text-cyan-700">3~ DEDUSTING DRIVE (PAGE 3)</span>
-                                    <span id="status-k13" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">STOPPED</span>
-                                </div>
-                                <h4 class="text-sm font-bold text-[#2c3e50]">-M13 • Conveyor Dust Exhaust Fan</h4>
-                                <p class="text-[11px] text-slate-600">400V 3~ • Extracts Hoods 1–5 to Dust Baghouse • Interlocks -M5..-M8</p>
-                            </div>
+                    <div class="mt-3 flex flex-col items-center gap-3">
+                        <div id="bridge-banner" class="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-600 text-xs mono text-slate-200 flex flex-wrap items-center justify-center gap-2 transition-all-300">
+                            <span>-F8 (Dust MPCB)</span>
+                            <span class="font-bold text-slate-400">+</span>
+                            <span>-K3 (1-2 via -M11/-F7)</span>
+                            <span class="font-bold text-slate-400">+</span>
+                            <span>PLC -X1</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>-K13 (-M13) &rarr; -M5..-M8</span>
                         </div>
 
-                        <div class="flex items-center gap-2.5 shrink-0">
-                            <button type="button" onclick="toggleBreaker('-F8')" id="btn-brk--F8" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer" title="Click to trip/reset Dust Exhaust Fan MPCB -F8">
-                                <span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">MPCB</span>
-                                <span class="mono text-xs font-bold">-F8: ON</span>
-                            </button>
-                            <div class="text-right">
-                                <span class="block text-[10px] mono text-slate-500">Coil</span>
-                                <span class="mono text-xs font-bold text-slate-700">-K13</span>
+                        <!-- Dedicated Bridge Drive Card: -M13 (3~ Conveyor Dust Exhaust Fan, Page 3 & Page 7) -->
+                        <div id="card-k13" class="w-full max-w-xl bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all-300">
+                            <div class="flex items-center gap-3">
+                                <div class="relative w-11 h-11 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white shrink-0" id="ring-k13">
+                                    <svg id="rotor-k13" class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="mono text-[10px] font-bold text-cyan-700">SYSTEM 2 (PLC -X1 • PAGE 3 &amp; 7)</span>
+                                        <span id="status-k13" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">STOPPED</span>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-[#2c3e50]">-M13 • Conveyor Dust Exhaust Fan</h4>
+                                    <p class="text-[11px] text-slate-600">400V 3~ • Interlocked by -F8 &amp; -K3 (1-2) • Energized by -X1 &rarr; cascades -M5..-M8</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <button type="button" onclick="toggleBreaker('-F8')" id="btn-brk--F8" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer" title="Click to trip/reset Dust Exhaust Fan MPCB -F8">
+                                    <span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">MPCB</span>
+                                    <span class="mono text-xs font-bold">-F8: ON</span>
+                                </button>
+                                <div class="text-right">
+                                    <span class="block text-[10px] mono text-slate-500">Coil</span>
+                                    <span class="mono text-xs font-bold text-slate-700">-K13</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -521,7 +539,7 @@
                 <div>
                     <div class="text-xs font-bold uppercase tracking-wider text-[#2980b9] mb-3 flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-[#2980b9]"></span>
-                        Stage 2: Three-Phase Conveyor Drives (-M5..-M8)
+                        System 2 (PLC -X1): Three-Phase Conveyor Drives (-M5..-M8)
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="stage2-grid">
                         <!-- 3-Phase Motors Cards Generated via JS -->
@@ -536,14 +554,14 @@
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-[#2980b9] border border-sky-200">REF DOC</span>
                         <h3 class="text-base font-bold text-[#2c3e50]">EPLAN Electric P8 Schematic Drawing (PDF)</h3>
                     </div>
-                    <a id="pdf-download-link" href="./Motor Control.pdf" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-lg font-semibold text-xs bg-[#2c3e50] hover:bg-slate-700 text-white shadow-sm transition-all-300 flex items-center gap-1.5">
+                    <a id="pdf-download-link" href="./Motor Control_2.pdf" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-lg font-semibold text-xs bg-[#2c3e50] hover:bg-slate-700 text-white shadow-sm transition-all-300 flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         <span>Open Full PDF</span>
                     </a>
                 </div>
 
                 <div class="relative w-full rounded-lg overflow-hidden border border-slate-300 bg-slate-100" style="height: 620px;">
-                    <iframe id="schematic-pdf-frame" src="./Motor Control.pdf#view=FitH" class="w-full h-full border-0" title="Motor Control Schematic PDF"></iframe>
+                    <iframe id="schematic-pdf-frame" src="./Motor Control_2.pdf#view=FitH" class="w-full h-full border-0" title="Motor Control Schematic PDF"></iframe>
                 </div>
             </div>
         </section>
@@ -561,9 +579,9 @@
         // 1. EPLAN P8 DATA MODELS & CONTROL STATE (PAGES 1–7)
         // =========================================================================
         const stage1Motors = [
-            { id: 'k1', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K1', breaker: '-F5', motor: '-M9', role: 'Cooling Blower', detail: '230V 1~ • Quenches hopper ash' },
-            { id: 'k2', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K2', breaker: '-F6', motor: '-M10', role: 'Rotary Feeder', detail: '230V 1~ • Meters ash to sifter' },
-            { id: 'k3', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K3', breaker: '-F7', motor: '-M11', role: 'Vibratory Sifter', detail: '230V 1~ • Screens lumps to Belt 1' },
+            { id: 'k1', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K1', breaker: '-F5', motor: '-M9', role: 'Cooling Blower', detail: '230V 1~ • Direct via MCB -F5' },
+            { id: 'k2', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K2', breaker: '-F6', motor: '-M10', role: 'Rotary Feeder', detail: '230V 1~ • Direct via -F6 & -K1' },
+            { id: 'k3', phase: '1~', isThreePhase: false, hasMPCB: false, contactor: '-K3', breaker: '-F7', motor: '-M11', role: 'Vibratory Sifter', detail: '230V 1~ • Direct via -F7 & -K2' },
             { id: 'idFan', phase: '3~ / 1~', isThreePhase: true, hasMPCB: true, contactor: '-K4 / -K4A..C', breaker: '-F4', motor: '-M12 / -M12A..C', role: 'Boiler Flue ID Fan', detail: '3~ Primary or 3x1~ Series Backup' }
         ];
 
@@ -574,26 +592,31 @@
             { id: 'k8', contactor: '-K8', breaker: '-Q8', motor: '-M8', role: 'Conveyor Belt 4', detail: '400V 3~ • Silo discharge belt' }
         ];
 
-        let plcEnabled = false;
+        let plcX0Enabled = false; // Remote PLC Enable -X0 (Page 5): Boiler ID Fan (-M12 / -M12A..C)
+        let plcX1Enabled = false; // Remote PLC Enable -X1 (Page 7): Conveyor Dust Exhaust Fan (-M13) & Conveyors (-M5..-M8)
         let temp1PhIdBackupMode = false; // -S1: false = 11-12 (3~ Normal), true = 11-14 (1~ Series Backup)
         let breakersHealthy = {
             '-F4': true,
             '-F4A': true,
             '-F4B': true,
             '-F4C': true,
+            '-F5': true,
+            '-F6': true,
+            '-F7': true,
             '-F8': true,
             '-Q5': true,
             '-Q6': true,
             '-Q7': true,
             '-Q8': true
         };
-        let sequenceTimers = [];
+        let sequenceTimersX0 = [];
+        let sequenceTimersX1 = [];
 
         const energizedState = {
             k0: false,
-            k1: false,      // -M9 Cooling Blower
-            k2: false,      // -M10 Rotary Feeder
-            k3: false,      // -M11 Vibratory Sifter
+            k1: true,       // -M9 Cooling Blower (always powered via MCB -F5, Page 4 & 5)
+            k2: true,       // -M10 Rotary Feeder (always powered via MCB -F6 & -K1, Page 4 & 5)
+            k3: true,       // -M11 Vibratory Sifter (always powered via MCB -F7 & -K2, Page 4 & 5)
             k4: false,      // -M12 Primary 3~ Boiler ID Fan
             kd1: false,     // -MA1 3~ Motor ID Fan Isolation Damper (energized = closed)
             kd2: false,     // -MA2 Bypass Inlet Damper (energized = open)
@@ -621,25 +644,53 @@
 
         let idFanElectricalAlarmed = false;
         let dustFanElectricalAlarmed = false;
+        let auxMcbElectricalAlarmed = false;
         let freshStartPromptActive = false;
         let freshStartReason = '';
+        let dustFanRequiresX1Restart = false;
+        let dustFanRestartReason = '';
 
         // =========================================================================
-        // 2. DIGITAL TWIN SIMULATION STATE & EXACT DUCT CENTERLINE PATHS
+        // 2. CANVAS GEOMETRY, SILO TELEMETRY & POLYLINE PATH HELPERS
         // =========================================================================
         const LOGICAL_W = 1160;
         const LOGICAL_H = 620;
+        const SILO_CAPACITY_KG = 500;
+
+        let siloMassKg = 42.0;
+        let silosDischargedCount = 0;
+        let pileupLatched = [false, false, false, false];
+        let crewSent = [false, false, false, false];
+        let electricalAlarmed = [false, false, false, false];
+        let beltClearGrace = [0, 0, 0, 0];
+        let intakeBuildup = [0, 0, 0, 0];
+        let activePileupIdx = -1;
+        let lastHmiRenderSignature = '';
+
+        let interactiveHitboxes = [];
+        let hoveredItem = null;
+        let lastFrameTime = 0;
+        let rotorPhase = 0;
+        let sifterPhase = 0;
+        let feedSpawnTimer = 0;
+        let gasSpawnTimer = 0;
+        let hoodDuctSpawnTimer = 0;
+
+        let coolingStreams = [];
+        let ashParticles = [];
+        let dustParticles = [];
+        let gasFlowParticles = [];
+        let hoodDuctParticles = [];
 
         const conveyors = [
-            { id: 'k5', motor: '-M5', breaker: '-Q5', contactor: '-K5', label: 'BELT 1', x1: 205, y1: 368, x2: 385, y2: 348, radius: 13, beltOffset: 0, wheelAngle: 0, speed: 0, targetSpeed: 58 },
-            { id: 'k6', motor: '-M6', breaker: '-Q6', contactor: '-K6', label: 'BELT 2', x1: 405, y1: 402, x2: 585, y2: 382, radius: 13, beltOffset: 0, wheelAngle: 0, speed: 0, targetSpeed: 58 },
-            { id: 'k7', motor: '-M7', breaker: '-Q7', contactor: '-K7', label: 'BELT 3', x1: 605, y1: 436, x2: 785, y2: 416, radius: 13, beltOffset: 0, wheelAngle: 0, speed: 0, targetSpeed: 58 },
-            { id: 'k8', motor: '-M8', breaker: '-Q8', contactor: '-K8', label: 'BELT 4', x1: 805, y1: 470, x2: 985, y2: 450, radius: 13, beltOffset: 0, wheelAngle: 0, speed: 0, targetSpeed: 58 }
+            { id: 'k5', label: 'BELT 1 (-M5)', motor: '-M5', contactor: '-K5', breaker: '-Q5', x1: 212, y1: 356, x2: 385, y2: 342, radius: 12, speed: 0, targetSpeed: 58, beltOffset: 0, wheelAngle: 0 },
+            { id: 'k6', label: 'BELT 2 (-M6)', motor: '-M6', contactor: '-K6', breaker: '-Q6', x1: 405, y1: 394, x2: 585, y2: 376, radius: 12, speed: 0, targetSpeed: 62, beltOffset: 0, wheelAngle: 0 },
+            { id: 'k7', label: 'BELT 3 (-M7)', motor: '-M7', contactor: '-K7', breaker: '-Q7', x1: 605, y1: 428, x2: 785, y2: 410, radius: 12, speed: 0, targetSpeed: 66, beltOffset: 0, wheelAngle: 0 },
+            { id: 'k8', label: 'BELT 4 (-M8)', motor: '-M8', contactor: '-K8', breaker: '-Q8', x1: 805, y1: 462, x2: 965, y2: 432, radius: 12, speed: 0, targetSpeed: 70, beltOffset: 0, wheelAngle: 0 }
         ];
 
-        // Precompute exact arc-length polyline tables for zero-jump gas flow through ductwork
         function buildPolylinePath(points) {
-            const segs = [];
+            const segments = [];
             let totalLen = 0;
             for (let i = 0; i < points.length - 1; i++) {
                 const p0 = points[i];
@@ -647,237 +698,211 @@
                 const dx = p1.x - p0.x;
                 const dy = p1.y - p0.y;
                 const len = Math.hypot(dx, dy);
-                if (len > 0.001) {
-                    segs.push({
+                if (len > 0) {
+                    segments.push({
                         x0: p0.x, y0: p0.y,
                         x1: p1.x, y1: p1.y,
                         ux: dx / len, uy: dy / len,
                         nx: -dy / len, ny: dx / len,
                         len,
-                        startDist: totalLen,
-                        endDist: totalLen + len
+                        startDist: totalLen
                     });
                     totalLen += len;
                 }
             }
-            return { points, segs, totalLen };
+            return { segments, totalLen };
         }
 
         function samplePolylinePath(pathObj, dist, laneOffset = 0) {
             const clamped = Math.max(0, Math.min(pathObj.totalLen, dist));
-            for (let i = 0; i < pathObj.segs.length; i++) {
-                const s = pathObj.segs[i];
-                if (clamped <= s.endDist || i === pathObj.segs.length - 1) {
-                    const local = clamped - s.startDist;
-                    const t = Math.max(0, Math.min(1, local / s.len));
+            for (let i = 0; i < pathObj.segments.length; i++) {
+                const seg = pathObj.segments[i];
+                if (clamped <= seg.startDist + seg.len || i === pathObj.segments.length - 1) {
+                    const t = Math.max(0, Math.min(seg.len, clamped - seg.startDist));
                     return {
-                        x: s.x0 + s.ux * local + s.nx * laneOffset,
-                        y: s.y0 + s.uy * local + s.ny * laneOffset,
-                        ux: s.ux,
-                        uy: s.uy,
-                        progress: clamped / pathObj.totalLen
+                        x: seg.x0 + seg.ux * t + seg.nx * laneOffset,
+                        y: seg.y0 + seg.uy * t + seg.ny * laneOffset
                     };
                 }
             }
-            const last = pathObj.points[pathObj.points.length - 1];
-            return { x: last.x, y: last.y, ux: 1, uy: 0, progress: 1 };
+            return { x: 0, y: 0 };
         }
 
-        // Complete hot gas path from Boiler Furnace -> Flue Baghouse -> 3~ ID Fan (-M12) -> Exhaust Stack
         const GAS_PATH_3PH = buildPolylinePath([
-            { x: 188, y: 47 }, // Boiler Furnace Flue Outlet
-            { x: 236, y: 47 }, // Furnace Horizontal Header
-            { x: 236, y: 78 }, // Drop into Flue Baghouse Inlet Level
-            { x: 268, y: 78 }, // Flue Baghouse Inlet
-            { x: 356, y: 78 }, // Flue Baghouse Outlet -> ID Fan Line
-            { x: 475, y: 78 }, // Branch Tee
-            { x: 665, y: 78 }, // Through -MA1 & 3~ ID Fan -M12
-            { x: 855, y: 78 }, // Exhaust Header Merge
-            { x: 895, y: 78 }, // Exhaust Stack Base Elbow
-            { x: 895, y: 36 }  // Exhaust Stack Top Exit
+            { x: 188, y: 47 }, { x: 236, y: 47 }, { x: 236, y: 78 }, { x: 895, y: 78 }, { x: 895, y: 36 }
         ]);
 
-        // Complete hot gas path from Boiler Furnace -> Flue Baghouse -> 1~ Series Bypass (-M12A..C) -> Exhaust Stack
         const GAS_PATH_1PH = buildPolylinePath([
-            { x: 188, y: 47 },  // Boiler Furnace Flue Outlet
-            { x: 236, y: 47 },  // Furnace Horizontal Header
-            { x: 236, y: 78 },  // Drop into Flue Baghouse Inlet Level
-            { x: 268, y: 78 },  // Flue Baghouse Inlet
-            { x: 356, y: 78 },  // Flue Baghouse Outlet -> ID Fan Line
-            { x: 475, y: 78 },  // Branch Tee (blocked at -MA1, turns down)
-            { x: 475, y: 146 }, // Down to 1~ Bypass Loop
-            { x: 855, y: 146 }, // Through -MA2 -> -M12A -> -M12B -> -M12C -> -MA3
-            { x: 855, y: 78 },  // Up to Exhaust Header Merge
-            { x: 895, y: 78 },  // Exhaust Stack Base Elbow
-            { x: 895, y: 36 }   // Exhaust Stack Top Exit
+            { x: 188, y: 47 }, { x: 236, y: 47 }, { x: 236, y: 78 }, { x: 475, y: 78 },
+            { x: 475, y: 146 }, { x: 855, y: 146 }, { x: 855, y: 78 }, { x: 895, y: 78 }, { x: 895, y: 36 }
         ]);
 
-        // Dedicated Conveyor Dedusting Paths: 5 Hoods -> Dedicated Dust Baghouse -> 3~ Dust Exhaust Fan (-M13) -> Clean Vent
         const HOOD_DUCT_PATHS = [
-            buildPolylinePath([{ x: 218, y: 292 }, { x: 218, y: 244 }, { x: 852, y: 244 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
-            buildPolylinePath([{ x: 398, y: 308 }, { x: 398, y: 244 }, { x: 852, y: 244 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
-            buildPolylinePath([{ x: 598, y: 342 }, { x: 598, y: 244 }, { x: 852, y: 244 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
-            buildPolylinePath([{ x: 798, y: 376 }, { x: 798, y: 244 }, { x: 852, y: 244 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
-            buildPolylinePath([{ x: 965, y: 405 }, { x: 965, y: 274 }, { x: 894, y: 274 }, { x: 894, y: 256 }, { x: 936, y: 226 }, { x: 992, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }])
+            buildPolylinePath([{ x: 218, y: 292 }, { x: 218, y: 244 }, { x: 852, y: 244 }, { x: 894, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
+            buildPolylinePath([{ x: 398, y: 308 }, { x: 398, y: 244 }, { x: 852, y: 244 }, { x: 894, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
+            buildPolylinePath([{ x: 598, y: 342 }, { x: 598, y: 244 }, { x: 852, y: 244 }, { x: 894, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
+            buildPolylinePath([{ x: 798, y: 376 }, { x: 798, y: 244 }, { x: 852, y: 244 }, { x: 894, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }]),
+            buildPolylinePath([{ x: 965, y: 405 }, { x: 965, y: 274 }, { x: 894, y: 274 }, { x: 894, y: 226 }, { x: 1044, y: 226 }, { x: 1044, y: 194 }])
         ];
-
-        let ashParticles = [];
-        let dustParticles = [];
-        let gasFlowParticles = [];
-        let hoodDuctParticles = [];
-        let coolingStreams = [];
-
-        // Pile-up & Crew state (with post-reset purge & grace buffer)
-        // Pile-up & Crew state (crew clearing stays continuously in progress until tripped breaker resets)
-        let intakeBuildup = [0, 0, 0, 0];
-        let beltClearGrace = [0, 0, 0, 0];
-        let pileupLatched = [false, false, false, false];
-        let crewSent = [false, false, false, false];
-        let electricalAlarmed = [false, false, false, false];
-        let activePileupIdx = -1;
-        let lastHmiRenderSignature = '';
-
-        let siloMassKg = 42.0;
-        const SILO_CAPACITY_KG = 500.0;
-        let silosDischargedCount = 0;
-        let feedSpawnTimer = 0;
-        let gasSpawnTimer = 0;
-        let hoodDuctSpawnTimer = 0;
-        let lastFrameTime = 0;
-        let rotorPhase = 0;
-        let sifterPhase = 0;
-
-        let interactiveHitboxes = [];
-        let hoveredItem = null;
-
-        function logHmiEvent(text) {
-            const el = document.getElementById('hmi-last-event');
-            if (!el) return;
-            const ts = new Date().toTimeString().slice(0, 8);
-            el.textContent = `[${ts}] ${text}`;
-        }
 
         function purgeBeltPileup(idx) {
             intakeBuildup[idx] = 0;
-            beltClearGrace[idx] = 1.6;
-            const c = conveyors[idx];
-            ashParticles = ashParticles.filter(p => {
-                if (idx === 0 && p.stage === 'sifter_drop') return false;
-                if (p.stage === 'chute_drop' && p.targetBeltIdx === idx) return false;
-                if (p.stage === 'belt' && p.beltIdx === idx && p.x < c.x1 + 55) return false;
-                return true;
-            });
+            beltClearGrace[idx] = 0.6;
+        }
+
+        function logHmiEvent(msg) {
+            const el = document.getElementById('hmi-last-event');
+            if (!el) return;
+            const now = new Date();
+            const ts = now.toTimeString().slice(0, 8);
+            el.textContent = `[${ts}] ${msg}`;
         }
 
         // =========================================================================
-        // 3. UI CARDS INITIALIZATION
+        // 3. CASCADE DRIVE CARD GENERATOR
         // =========================================================================
         function initCards() {
-            const stage1Grid = document.getElementById('stage1-grid');
-            stage1Motors.forEach(item => {
-                const card = document.createElement('div');
-                card.id = `card-${item.id}`;
-                card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300';
+            const s1Grid = document.getElementById('stage1-grid');
+            const s2Grid = document.getElementById('stage2-grid');
 
-                const breakerWidget = item.hasMPCB
-                    ? `<div class="flex flex-col gap-1">
-                            <button type="button" onclick="toggleBreaker('-F4')" id="btn-brk--F4" class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer" title="Click to trip/reset 3~ ID Fan MPCB -F4">
-                                <span class="block text-[8px] uppercase tracking-wider font-semibold opacity-80">3~ MPCB</span>
-                                <span class="mono text-[11px] font-bold">-F4: ON</span>
-                            </button>
-                            <div class="grid grid-cols-3 gap-0.5">
-                                <button type="button" onclick="toggleBreaker('-F4A')" id="btn-brk--F4A" class="px-1 py-0.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 mono text-[9px] font-bold cursor-pointer" title="Trip/Reset 1~ Blower 1 Fuse/MPCB -F4A">-F4A</button>
-                                <button type="button" onclick="toggleBreaker('-F4B')" id="btn-brk--F4B" class="px-1 py-0.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 mono text-[9px] font-bold cursor-pointer" title="Trip/Reset 1~ Blower 2 Fuse/MPCB -F4B">-F4B</button>
-                                <button type="button" onclick="toggleBreaker('-F4C')" id="btn-brk--F4C" class="px-1 py-0.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 mono text-[9px] font-bold cursor-pointer" title="Trip/Reset 1~ Blower 3 Fuse/MPCB -F4C">-F4C</button>
+            if (s1Grid) {
+                s1Grid.innerHTML = stage1Motors.map(m => {
+                    const isId = m.id === 'idFan';
+                    const protectionControls = isId
+                        ? `<div class="flex flex-col items-end gap-1">
+                               <button type="button" onclick="toggleBreaker('-F4')" id="btn-brk--F4" class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer" title="Click to trip/reset 3~ ID Fan MPCB -F4">
+                                   <span class="block text-[8px] uppercase tracking-wider font-semibold opacity-80">3~ MPCB</span>
+                                   <span class="mono text-[11px] font-bold">-F4: ON</span>
+                               </button>
+                               <div class="flex items-center gap-1">
+                                   <button type="button" onclick="toggleBreaker('-F4A')" id="btn-brk--F4A" class="px-1 py-0.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 mono text-[9px] font-bold cursor-pointer" title="Toggle 1~ Blower 1 Breaker -F4A">-F4A</button>
+                                   <button type="button" onclick="toggleBreaker('-F4B')" id="btn-brk--F4B" class="px-1 py-0.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 mono text-[9px] font-bold cursor-pointer" title="Toggle 1~ Blower 2 Breaker -F4B">-F4B</button>
+                                   <button type="button" onclick="toggleBreaker('-F4C')" id="btn-brk--F4C" class="px-1 py-0.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 mono text-[9px] font-bold cursor-pointer" title="Toggle 1~ Blower 3 Breaker -F4C">-F4C</button>
+                               </div>
+                           </div>`
+                        : `<button type="button" onclick="toggleBreaker('${m.breaker}')" id="btn-brk-${m.breaker}" class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer shrink-0" title="Click to trip/reset 1~ Auxiliary MCB ${m.breaker}">
+                               <span class="block text-[8px] uppercase tracking-wider font-semibold opacity-80">MCB</span>
+                               <span class="mono text-[11px] font-bold">${m.breaker}: ON</span>
+                           </button>`;
+
+                    return `
+                        <div id="card-${m.id}" class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300">
+                            <div>
+                                <div class="flex items-center justify-between gap-1 mb-2">
+                                    <span class="mono text-[10px] font-bold text-slate-500">${m.phase} • ${m.contactor}</span>
+                                    <span id="status-${m.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600 shrink-0">STOPPED</span>
+                                </div>
+                                <div class="flex items-center gap-3 my-2">
+                                    <div id="ring-${m.id}" class="relative w-11 h-11 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white shrink-0">
+                                        <svg id="rotor-${m.id}" class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h4 class="text-sm font-bold text-[#2c3e50] truncate">${m.motor}</h4>
+                                        <p class="text-xs font-semibold text-slate-700 truncate">${m.role}</p>
+                                    </div>
+                                </div>
                             </div>
-                       </div>`
-                    : `<div class="text-center">
-                            <span class="block text-[10px] mono text-slate-500">Fuse</span>
-                            <span class="mono text-xs font-semibold text-slate-700">${item.breaker}</span>
-                       </div>`;
+                            <div class="pt-2.5 mt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                                <span id="footer-${m.id}" class="text-[10px] text-slate-500 leading-tight">${m.detail}</span>
+                                ${protectionControls}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
 
-                card.innerHTML = `
-                    <div class="flex justify-between items-start gap-1">
+            if (s2Grid) {
+                s2Grid.innerHTML = stage2Motors.map(m => `
+                    <div id="card-${m.id}" class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300">
                         <div>
-                            <span class="mono text-[11px] font-bold text-slate-500">${item.phase} DRIVE</span>
-                            <h4 class="text-sm font-bold text-[#2c3e50] mt-0.5">${item.motor}</h4>
-                            <p class="text-xs font-semibold text-slate-700">${item.role}</p>
-                            <p class="text-[11px] text-slate-500 mt-0.5">${item.detail}</p>
+                            <div class="flex items-center justify-between gap-1 mb-2">
+                                <span class="mono text-[10px] font-bold text-slate-500">3~ • ${m.contactor}</span>
+                                <span id="status-${m.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600 shrink-0">STOPPED</span>
+                            </div>
+                            <div class="flex items-center gap-3 my-2">
+                                <div id="ring-${m.id}" class="relative w-11 h-11 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white shrink-0">
+                                    <svg id="rotor-${m.id}" class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="text-sm font-bold text-[#2c3e50] truncate">${m.motor}</h4>
+                                    <p class="text-xs font-semibold text-slate-700 truncate">${m.role}</p>
+                                </div>
+                            </div>
                         </div>
-                        <span id="status-${item.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600 shrink-0">STOPPED</span>
-                    </div>
-                    <div class="my-3 flex items-center justify-around gap-1">
-                        ${breakerWidget}
-                        <div class="relative w-11 h-11 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white shrink-0" id="ring-${item.id}">
-                            <svg id="rotor-${item.id}" class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
-                            </svg>
-                        </div>
-                        <div class="text-center">
-                            <span class="block text-[10px] mono text-slate-500">Coil</span>
-                            <span class="mono text-xs font-semibold text-slate-700">${item.contactor}</span>
-                        </div>
-                    </div>
-                    <div id="footer-${item.id}" class="text-[10px] text-slate-500 text-center mono border-t border-slate-200 pt-2">
-                        ${item.hasMPCB ? 'Active: 3~ -M12 (-S1: 11-12)' : 'Cascade Interlock'}
-                    </div>
-                `;
-                stage1Grid.appendChild(card);
-            });
-
-            const stage2Grid = document.getElementById('stage2-grid');
-            stage2Motors.forEach(item => {
-                const card = document.createElement('div');
-                card.id = `card-${item.id}`;
-                card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between transition-all-300';
-                card.innerHTML = `
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <span class="mono text-[11px] font-bold text-slate-500">3~ CONVEYOR</span>
-                            <h4 class="text-sm font-bold text-[#2c3e50] mt-0.5">${item.motor}</h4>
-                            <p class="text-xs font-semibold text-slate-700">${item.role}</p>
-                            <p class="text-[11px] text-slate-500 mt-0.5">${item.detail}</p>
-                        </div>
-                        <span id="status-${item.id}" class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-slate-200 text-slate-600">STOPPED</span>
-                    </div>
-                    
-                    <div class="my-3.5 flex items-center justify-between gap-2">
-                        <button type="button" onclick="toggleBreaker('${item.breaker}')" id="btn-brk-${item.breaker}" class="px-2.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer" title="Click to trip/reset ${item.breaker}">
-                            <span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">MPCB</span>
-                            <span class="mono text-xs font-bold">${item.breaker}: ON</span>
-                        </button>
-
-                        <div class="relative w-12 h-12 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white" id="ring-${item.id}">
-                            <svg id="rotor-${item.id}" class="w-7 h-7 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <circle cx="12" cy="12" r="3" stroke-width="2"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4m0 12v4M2 12h4m12 0h4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M19.07 4.93l-2.83 2.83M7.76 16.24l-2.83 2.83"/>
-                            </svg>
-                        </div>
-
-                        <div class="text-right">
-                            <span class="block text-[10px] mono text-slate-500">Coil</span>
-                            <span class="mono text-xs font-bold text-slate-700">${item.contactor}</span>
+                        <div class="pt-2.5 mt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                            <span id="footer-${m.id}" class="text-[10px] text-slate-500 leading-tight">${m.detail}</span>
+                            <button type="button" onclick="toggleBreaker('${m.breaker}')" id="btn-brk-${m.breaker}" class="px-2.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition-all-300 text-left cursor-pointer shrink-0" title="Click to trip/reset MPCB ${m.breaker}">
+                                <span class="block text-[9px] uppercase tracking-wider font-semibold opacity-80">MPCB</span>
+                                <span class="mono text-xs font-bold">${m.breaker}: ON</span>
+                            </button>
                         </div>
                     </div>
-
-                    <div id="interlock-msg-${item.id}" class="text-[10px] text-slate-500 text-center mono border-t border-slate-200 pt-2">
-                        Protected by ${item.breaker}
-                    </div>
-                `;
-                stage2Grid.appendChild(card);
-            });
+                `).join('');
+            }
         }
 
-        // =========================================================================
-        // 4. EPLAN SEQUENCE & SELECTOR -S1 CONTROL LOGIC
-        // =========================================================================
-        function clearTimers() {
-            sequenceTimers.forEach(t => clearTimeout(t));
-            sequenceTimers = [];
+        function evaluateAuxiliariesFromMCBs() {
+            // Per EPLAN Page 4 & Page 5 (Cols 2–4): -K1, -K2, -K3 are fed directly from Line1 ahead of -K0
+            // and run continuously whenever their MCBs (-F5, -F6, -F7) are closed.
+            energizedState.k1 = breakersHealthy['-F5'];
+            energizedState.k2 = breakersHealthy['-F6'] && energizedState.k1;
+            energizedState.k3 = breakersHealthy['-F7'] && energizedState.k2;
         }
 
-        function scheduleStep(fn, delayMs) {
-            sequenceTimers.push(setTimeout(fn, delayMs));
+        function getTrippedAuxMCBs() {
+            return ['-F5', '-F6', '-F7'].filter(b => !breakersHealthy[b]);
+        }
+
+        function resetSystem1States() {
+            energizedState.k0 = false;
+            energizedState.k4 = false;
+            energizedState.kd1 = false;
+            energizedState.kd2 = false;
+            energizedState.kd3 = false;
+            energizedState.kt0 = false;
+            energizedState.kt1 = false;
+            energizedState.kt2 = false;
+            energizedState.k4a = false;
+            energizedState.k4b = false;
+            energizedState.k4c = false;
+            energizedState.k4Ready = false;
+            evaluateAuxiliariesFromMCBs();
+        }
+
+        function resetConveyorsOnly() {
+            energizedState.k5 = false;
+            energizedState.k6 = false;
+            energizedState.k7 = false;
+            energizedState.k8 = false;
+        }
+
+        function resetSystem2States() {
+            energizedState.k13 = false;
+            resetConveyorsOnly();
+        }
+
+        function clearTimersX0() {
+            sequenceTimersX0.forEach(t => clearTimeout(t));
+            sequenceTimersX0 = [];
+        }
+
+        function clearTimersX1() {
+            sequenceTimersX1.forEach(t => clearTimeout(t));
+            sequenceTimersX1 = [];
+        }
+
+        function scheduleStepX0(fn, delay) {
+            const id = setTimeout(fn, delay);
+            sequenceTimersX0.push(id);
+        }
+
+        function scheduleStepX1(fn, delay) {
+            const id = setTimeout(fn, delay);
+            sequenceTimersX1.push(id);
         }
 
         function are1PhSeriesBreakersHealthy() {
@@ -888,80 +913,70 @@
             return ['-F4A', '-F4B', '-F4C'].filter(b => !breakersHealthy[b]);
         }
 
-        function setPlcButtonStandby() {
-            plcEnabled = false;
-            const btn = document.getElementById('btn-plc-toggle');
+        function syncPlcButtonsAndBadge() {
+            const btnX0 = document.getElementById('btn-plc-x0');
+            const btnX1 = document.getElementById('btn-plc-x1');
             const badge = document.getElementById('plc-badge');
-            if (btn) {
-                btn.className = 'flex-1 py-2.5 px-3.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all-300 cursor-pointer';
-                btn.innerHTML = `<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="pointer-events-none">Enable Remote PLC (-X0)</span>`;
+
+            if (btnX0) {
+                if (plcX0Enabled) {
+                    btnX0.className = 'py-2 px-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 bg-red-600 hover:bg-red-700 text-white shadow-sm transition-all-300 cursor-pointer';
+                    btnX0.innerHTML = `<svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="pointer-events-none">Stop -X0</span>`;
+                } else {
+                    btnX0.className = 'py-2 px-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all-300 cursor-pointer';
+                    btnX0.innerHTML = `<svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="pointer-events-none">ID Fan (-X0)</span>`;
+                }
             }
+
+            if (btnX1) {
+                if (plcX1Enabled) {
+                    btnX1.className = 'py-2 px-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 bg-red-600 hover:bg-red-700 text-white shadow-sm transition-all-300 cursor-pointer';
+                    btnX1.innerHTML = `<svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="pointer-events-none">Stop -X1</span>`;
+                } else {
+                    btnX1.className = 'py-2 px-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 bg-cyan-600 hover:bg-cyan-700 text-white shadow-sm transition-all-300 cursor-pointer';
+                    btnX1.innerHTML = `<svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="pointer-events-none">Dust/Belts (-X1)</span>`;
+                }
+            }
+
             if (badge) {
-                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-slate-200 text-slate-700 border border-slate-300';
-                badge.textContent = 'STANDBY';
+                if (plcX0Enabled && plcX1Enabled) {
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-emerald-100 text-emerald-800 border border-emerald-300';
+                    badge.textContent = 'BOTH ACTIVE';
+                } else if (plcX0Enabled) {
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-sky-100 text-sky-800 border border-sky-300';
+                    badge.textContent = '-X0 ACTIVE';
+                } else if (plcX1Enabled) {
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-cyan-100 text-cyan-800 border border-cyan-300';
+                    badge.textContent = '-X1 ACTIVE';
+                } else {
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-slate-200 text-slate-700 border border-slate-300';
+                    badge.textContent = 'STANDBY';
+                }
             }
         }
 
         function toggleS1Mode() {
             temp1PhIdBackupMode = !temp1PhIdBackupMode;
+            clearTimersX0();
+            plcX0Enabled = false;
+            resetSystem1States();
+            freshStartPromptActive = true;
+            freshStartReason = temp1PhIdBackupMode
+                ? 'Selector -S1 switched to 11-14 (1~ Series Backup -M12A..C). Enable ID Fan PLC (-X0) to energize -K0 and stage -M12A -> -M12B -> -M12C.'
+                : 'Selector -S1 switched to 11-12 (3~ Normal -M12). Enable ID Fan PLC (-X0) to energize -K0 and start 3~ ID Fan.';
+            syncPlcButtonsAndBadge();
+            updateNarrator(
+                temp1PhIdBackupMode ? 'Selector -S1: 11-14 (1~ Series Backup Mode Selected)' : 'Selector -S1: 11-12 (3~ Normal Mode Selected)',
+                'Relay -K0 dropped during selector changeover; 1~ auxiliaries (-M9..-M11) and System 2 (-X1) remain unaffected. Enable -X0 to start.'
+            );
+            logHmiEvent(`Selector -S1 switched to ${temp1PhIdBackupMode ? '11-14 (1~ Series Backup)' : '11-12 (3~ Normal)'} -> Ready for -X0.`);
             lastHmiRenderSignature = '';
-            gasFlowParticles = [];
-            clearTimers();
-
-            // Per EPLAN Page 4 Col 1: switching selector -S1 (11-12 <-> 11-14) breaks the holding path to -K0,
-            // requiring a fresh start by enabling the Remote PLC signal (-X0).
-            if (plcEnabled || energizedState.k0) {
-                setPlcButtonStandby();
-                Object.keys(energizedState).forEach(k => energizedState[k] = false);
-            }
-
-            if (temp1PhIdBackupMode) {
-                const tripped1Ph = getTripped1PhSeriesBreakers();
-                if (tripped1Ph.length > 0) {
-                    freshStartPromptActive = false;
-                    updateNarrator(
-                        `⚠️ Selector -S1 Switched to 1~ Backup (11-14) — ${tripped1Ph.join(', ')} Open`,
-                        `Relay -K0 de-energized. Protective device ${tripped1Ph.join(', ')} in the -S1(11-14) series chain is open. Reset ${tripped1Ph.join(', ')} before enabling Remote PLC (-X0).`,
-                        true
-                    );
-                    logHmiEvent(`-S1 switched to 11-14 (1~ Backup): -K0 de-energized; ${tripped1Ph.join(', ')} open.`);
-                } else {
-                    freshStartPromptActive = true;
-                    freshStartReason = 'Selector -S1 switched to 11-14 (1~ Series Staged Motors -M12A..C). Relay -K0 de-energized — Enable Remote PLC (-X0) for a fresh start.';
-                    updateNarrator(
-                        'Selector -S1 Switched to 1~ Backup (11-14) — Ready for Fresh Start',
-                        'Relay -K0 de-energized during mode changeover. Click "Fresh Start: Enable Remote PLC (-X0)" to stage dampers (-MA1..-MA3) and 1~ series fans (-M12A..C).'
-                    );
-                    logHmiEvent('Selector -S1 switched to 11-14 (1~ Series Backup): -K0 de-energized; awaiting Remote PLC Enable (-X0).');
-                }
-            } else {
-                if (!breakersHealthy['-F4']) {
-                    freshStartPromptActive = false;
-                    updateNarrator(
-                        '⚠️ Selector -S1 Switched to 3~ Mode (11-12) — MPCB -F4 Tripped',
-                        'Relay -K0 de-energized. 3~ ID Fan MPCB -F4 in the -S1(11-12) path is open. Reset -F4 before enabling Remote PLC (-X0).',
-                        true
-                    );
-                    logHmiEvent('-S1 switched to 11-12 (3~ Mode): -K0 de-energized; -F4 open.');
-                } else {
-                    freshStartPromptActive = true;
-                    freshStartReason = 'Selector -S1 switched to 11-12 (3~ ID Fan Motor -M12). Relay -K0 de-energized — Enable Remote PLC (-X0) for a fresh start.';
-                    updateNarrator(
-                        'Selector -S1 Switched to 3~ Normal (11-12) — Ready for Fresh Start',
-                        'Relay -K0 de-energized during mode changeover. Click "Fresh Start: Enable Remote PLC (-X0)" to start 3~ ID Fan (-M12) and conveyors.'
-                    );
-                    logHmiEvent('Selector -S1 switched to 11-12 (3~ Normal): -K0 de-energized; awaiting Remote PLC Enable (-X0).');
-                }
-            }
             renderState();
         }
 
         function switchTo1PhBackupMode() {
             if (!temp1PhIdBackupMode) {
                 toggleS1Mode();
-            } else {
-                lastHmiRenderSignature = '';
-                renderState();
             }
         }
 
@@ -976,21 +991,20 @@
             }
             freshStartPromptActive = false;
             lastHmiRenderSignature = '';
-            if (!plcEnabled) {
-                togglePLC();
+            if (!plcX0Enabled) {
+                togglePLC_X0();
             }
         }
 
-        function togglePLC() {
-            // EPLAN Page 4 Col 1: Check permissive chain upstream of -X0 (Remote PLC Enable) -> -K0
-            if (!plcEnabled) {
+        function togglePLC_X0() {
+            if (!plcX0Enabled) {
                 if (!temp1PhIdBackupMode && !breakersHealthy['-F4']) {
                     updateNarrator(
                         '⚠️ Cannot Energize -K0 in 3~ Mode — MPCB -F4 Open',
                         'In -S1 (11-12), -F4 is in series with Remote PLC Enable (-X0) and -K0. Switch -S1 to "11-14 (1~ Backup)" or reset -F4 first.',
                         true
                     );
-                    logHmiEvent('START BLOCKED: -F4 open in -S1(11-12) path to -K0.');
+                    logHmiEvent('START BLOCKED (-X0): -F4 open in -S1(11-12) path to -K0.');
                     lastHmiRenderSignature = '';
                     updateTelemetryUI();
                     return;
@@ -999,38 +1013,94 @@
                     const tripped1Ph = getTripped1PhSeriesBreakers();
                     updateNarrator(
                         `⚠️ Cannot Energize -K0 in 1~ Backup — ${tripped1Ph.join(', ')} Open`,
-                        `Per modified EPLAN Page 4, -F4A, -F4B, and -F4C are wired in series before -X0 and -K0. Reset ${tripped1Ph.join(', ')} first.`,
+                        `Per EPLAN Page 5, -F4A, -F4B, and -F4C are wired in series before -X0 and -K0. Reset ${tripped1Ph.join(', ')} first.`,
                         true
                     );
-                    logHmiEvent(`START BLOCKED: ${tripped1Ph.join(', ')} open in -S1(11-14) path to -K0.`);
+                    logHmiEvent(`START BLOCKED (-X0): ${tripped1Ph.join(', ')} open in -S1(11-14) path to -K0.`);
                     lastHmiRenderSignature = '';
                     updateTelemetryUI();
                     return;
                 }
             }
 
-            plcEnabled = !plcEnabled;
+            plcX0Enabled = !plcX0Enabled;
             freshStartPromptActive = false;
-            clearTimers();
+            clearTimersX0();
+            syncPlcButtonsAndBadge();
 
-            const btn = document.getElementById('btn-plc-toggle');
-            const badge = document.getElementById('plc-badge');
-
-            if (plcEnabled) {
-                btn.className = 'flex-1 py-2.5 px-3.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white shadow-sm transition-all-300 cursor-pointer';
-                btn.innerHTML = `<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="pointer-events-none">Stop Remote PLC (-X0)</span>`;
-                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold mono bg-emerald-100 text-emerald-800 border border-emerald-300';
-                badge.textContent = 'RUNNING';
-                logHmiEvent(`Remote PLC Enable (-X0) energized -> -K0 latched in ${temp1PhIdBackupMode ? '1~ Series Backup' : '3~ Normal'} mode.`);
+            if (plcX0Enabled) {
+                logHmiEvent(`Remote PLC Enable (-X0) energized -> System 1 (-K0, Boiler ID Fan & Auxiliaries) started in ${temp1PhIdBackupMode ? '1~ Backup' : '3~ Normal'} mode.`);
                 lastHmiRenderSignature = '';
-                runCascadeSequence();
+                runSystem1Sequence();
             } else {
-                setPlcButtonStandby();
+                resetSystem1States();
                 freshStartPromptActive = true;
-                freshStartReason = 'Remote PLC Enable (-X0) turned OFF and relay -K0 de-energized. Enable Remote PLC (-X0) for a fresh start.';
-                logHmiEvent('Remote PLC Enable (-X0) stopped — Relay -K0 de-energized.');
+                freshStartReason = 'ID Fan Remote PLC Enable (-X0) turned OFF and relay -K0 de-energized. System 2 (-X1) remains independent.';
+                logHmiEvent('Remote PLC Enable (-X0) stopped — System 1 (-K0 & Boiler ID Fan) stopped.');
+                updateNarrator('System 1 Stopped (-X0 OFF) — Relay -K0 De-Energized', 'Boiler ID Fan & 1~ auxiliaries stopped; System 2 (-X1 Dust Fan & Conveyors) operates independently.');
                 lastHmiRenderSignature = '';
-                shutdownAll();
+                renderState();
+            }
+        }
+
+        function togglePLC_X1() {
+            if (!plcX1Enabled) {
+                if (!breakersHealthy['-F8']) {
+                    updateNarrator(
+                        '⚠️ Cannot Start System 2 (-X1) — MPCB -F8 Open',
+                        'Per EPLAN Page 7 Col 1, -F8 is wired in series with -K3 (1-2), Remote PLC Enable (-X1), and -K13 (-M13). Reset -F8 first.',
+                        true
+                    );
+                    logHmiEvent('START BLOCKED (-X1): -F8 open in path to -K13 (-M13).');
+                    lastHmiRenderSignature = '';
+                    updateTelemetryUI();
+                    return;
+                }
+                if (!energizedState.k3) {
+                    const trippedAux = getTrippedAuxMCBs();
+                    const auxStr = trippedAux.length > 0 ? trippedAux.join(', ') : '-F7';
+                    updateNarrator(
+                        `⚠️ Cannot Start System 2 (-X1) — Interlock -K3 (1-2) Open (${auxStr})`,
+                        `Per EPLAN Page 7 Col 1, -K3 (1-2) is open because ${auxStr} tripped (-M11 stopped). Reset ${auxStr} first, then energize -X1.`,
+                        true
+                    );
+                    logHmiEvent(`START BLOCKED (-X1): -K3 (1-2) open due to ${auxStr} trip.`);
+                    lastHmiRenderSignature = '';
+                    updateTelemetryUI();
+                    return;
+                }
+            }
+
+            plcX1Enabled = !plcX1Enabled;
+            dustFanRequiresX1Restart = false;
+            dustFanRestartReason = '';
+            clearTimersX1();
+            syncPlcButtonsAndBadge();
+
+            if (plcX1Enabled) {
+                logHmiEvent('Remote PLC Enable (-X1) energized -> Dust Fan relay -K13 (-M13) energized & sequential conveyor drives (-M5..-M8) starting.');
+                lastHmiRenderSignature = '';
+                runSystem2Sequence();
+            } else {
+                resetSystem2States();
+                dustFanRequiresX1Restart = true;
+                dustFanRestartReason = 'System 2 PLC signal (-X1) turned OFF. Resend PLC signal (-X1) to energize Dust Fan relay (-K13 / -M13) and start the operation sequence of Dust Exhaust Fan and conveyor drives (-M5 -> -M6 -> -M7 -> -M8).';
+                logHmiEvent('Remote PLC Enable (-X1) stopped — Dust Fan relay -K13 (-M13) & Conveyors stopped.');
+                updateNarrator('System 2 Stopped (-X1 OFF) — Resend PLC Signal (-X1) for Dust Fan & Belts', dustFanRestartReason);
+                lastHmiRenderSignature = '';
+                renderState();
+            }
+        }
+
+        function reenergizeDustFanPlcX1() {
+            if (!energizedState.k3 || !breakersHealthy['-F8']) {
+                return;
+            }
+            dustFanRequiresX1Restart = false;
+            dustFanRestartReason = '';
+            lastHmiRenderSignature = '';
+            if (!plcX1Enabled) {
+                togglePLC_X1();
             }
         }
 
@@ -1068,16 +1138,71 @@
             const idxMap = { '-Q5': 0, '-Q6': 1, '-Q7': 2, '-Q8': 3 };
             const bIdx = idxMap[brkName];
             const is1PhIdBreaker = brkName === '-F4A' || brkName === '-F4B' || brkName === '-F4C';
+            const isAuxMCB = brkName === '-F5' || brkName === '-F6' || brkName === '-F7';
+
+            if (isAuxMCB) {
+                evaluateAuxiliariesFromMCBs();
+                const allAuxHealthy = getTrippedAuxMCBs().length === 0;
+                if (isHealthy) {
+                    if (allAuxHealthy) {
+                        auxMcbElectricalAlarmed = false;
+                    }
+                    logHmiEvent(`MCB ${brkName} reset to CLOSED (ON) -> 1~ Auxiliaries (-M9..-M11) restarted (-K3 closed).`);
+                    lastHmiRenderSignature = '';
+                    if (allAuxHealthy && dustFanRequiresX1Restart && !plcX1Enabled) {
+                        const restoredMotor = brkName === '-F7' ? '-M11' : (brkName === '-F6' ? '-M10 & -M11' : '-M9, -M10 & -M11');
+                        dustFanRestartReason = `Motor ${restoredMotor} restarted after ${brkName} reset (-K3 closed). Resend PLC signal (-X1) to energize Dust Fan relay (-K13 / -M13) and start the operation sequence of Dust Fan and conveyor drives (-M5 -> -M6 -> -M7 -> -M8).`;
+                        updateNarrator(
+                            `${restoredMotor} Restarted (${brkName} Reset) — Resend PLC Signal (-X1) for Dust Fan & Belts`,
+                            dustFanRestartReason
+                        );
+                        logHmiEvent(`${restoredMotor} running (-K3 closed) — Ready to resend PLC signal (-X1) for Dust Fan (-M13) & conveyors.`);
+                        renderState();
+                    } else {
+                        if (allAuxHealthy) {
+                            updateNarrator(
+                                '1~ Auxiliary MCBs (-F5..-F7) Restored — -M9, -M10, -M11 Running',
+                                '1~ auxiliaries (-M9..-M11) are running continuously and -K3 (1-2) is closed for PLC -X1.'
+                            );
+                        }
+                        renderState();
+                    }
+                } else {
+                    auxMcbElectricalAlarmed = false;
+                    const wasSystem2Active = plcX1Enabled || energizedState.k13 || energizedState.k5 || energizedState.k6 || energizedState.k7 || energizedState.k8;
+                    clearTimersX1();
+                    // Per EPLAN Page 5 & Page 7 Col 1: opening -F7 (-M11), -F6, or -F5 drops -K3,
+                    // which opens -K3(1-2) in series with -X1 and -K13, tripping BOTH Dust Fan (-M13) and all downstream conveyors (-M5..-M8)!
+                    plcX1Enabled = false;
+                    resetSystem2States();
+                    syncPlcButtonsAndBadge();
+                    if (wasSystem2Active) {
+                        dustFanRequiresX1Restart = true;
+                    }
+                    const stoppedAux = brkName === '-F5'
+                        ? '-M9, -M10 & -M11'
+                        : (brkName === '-F6' ? '-M10 & -M11' : '-M11');
+                    updateNarrator(
+                        `⚠️ ${brkName} (${stoppedAux}) Tripped -> Dust Fan (-M13) & Conveyors (-M5..-M8) Tripped`,
+                        `Per Page 7 Col 1, ${brkName} opening de-energized -K3, opening -K3 (1-2) in series with -X1 and -K13. Dust Fan (-M13) and conveyors tripped; reset ${brkName} then re-energize -X1.`,
+                        true
+                    );
+                    logHmiEvent(`FAULT: ${brkName} (${stoppedAux}) tripped -> -K3 (1-2) opened -> Dust Fan (-M13) & conveyors (-M5..-M8) tripped.`);
+                    lastHmiRenderSignature = '';
+                    renderState();
+                }
+                return;
+            }
 
             if (isHealthy) {
                 if (brkName === '-F4') {
                     idFanElectricalAlarmed = false;
-                    if (!plcEnabled && !temp1PhIdBackupMode) {
+                    if (!plcX0Enabled && !temp1PhIdBackupMode) {
                         freshStartPromptActive = true;
-                        freshStartReason = 'MPCB -F4 closed. Enable Remote PLC (-X0) to energize -K0 and start the 3~ ID Fan sequence.';
+                        freshStartReason = 'MPCB -F4 closed. Enable ID Fan PLC (-X0) to energize -K0 and start the 3~ ID Fan sequence.';
                         updateNarrator(
                             'MPCB -F4 Restored — Ready for Fresh Start (-X0)',
-                            '3~ ID Fan breaker -F4 is closed. Click "Fresh Start: Enable Remote PLC (-X0)" to energize -K0.'
+                            '3~ ID Fan breaker -F4 is closed. Click "Fresh Start: Enable ID Fan (-X0)" to energize -K0.'
                         );
                     }
                     lastHmiRenderSignature = '';
@@ -1087,12 +1212,12 @@
                 }
                 if (is1PhIdBreaker) {
                     idFanElectricalAlarmed = false;
-                    if (!plcEnabled && temp1PhIdBackupMode && are1PhSeriesBreakersHealthy()) {
+                    if (!plcX0Enabled && temp1PhIdBackupMode && are1PhSeriesBreakersHealthy()) {
                         freshStartPromptActive = true;
-                        freshStartReason = `${brkName} closed (all -F4A..C healthy). Enable Remote PLC (-X0) to energize -K0 and start 1~ series blowers.`;
+                        freshStartReason = `${brkName} closed (all -F4A..C healthy). Enable ID Fan PLC (-X0) to energize -K0 and start 1~ series blowers.`;
                         updateNarrator(
                             `${brkName} Restored — Ready for Fresh Start (-X0)`,
-                            'All 1~ ID fan protective devices (-F4A, -F4B, -F4C) are closed. Click "Fresh Start: Enable Remote PLC (-X0)" to energize -K0.'
+                            'All 1~ ID fan protective devices (-F4A, -F4B, -F4C) are closed. Click "Fresh Start: Enable ID Fan (-X0)" to energize -K0.'
                         );
                     }
                     lastHmiRenderSignature = '';
@@ -1100,13 +1225,27 @@
                     logHmiEvent(`Breaker ${brkName} reset to CLOSED (ON).`);
                     return;
                 }
+                if (brkName === '-F8') {
+                    dustFanElectricalAlarmed = false;
+                    if (dustFanRequiresX1Restart && !plcX1Enabled && energizedState.k3) {
+                        dustFanRestartReason = 'MPCB -F8 restored. Resend PLC signal (-X1) to energize Dust Fan relay (-K13 / -M13) and start the operation sequence of Dust Fan and conveyor drives (-M5 -> -M6 -> -M7 -> -M8).';
+                        updateNarrator(
+                            'MPCB -F8 Restored — Resend PLC Signal (-X1) for Dust Fan & Belts',
+                            dustFanRestartReason
+                        );
+                        lastHmiRenderSignature = '';
+                        renderState();
+                        logHmiEvent('Breaker -F8 reset to CLOSED (ON) -> Ready to resend PLC signal (-X1) for Dust Fan & conveyors.');
+                        return;
+                    }
+                }
                 if (bIdx !== undefined) {
                     pileupLatched[bIdx] = false;
                     crewSent[bIdx] = false;
                     electricalAlarmed[bIdx] = false;
                     purgeBeltPileup(bIdx);
                 }
-                logHmiEvent(`Breaker ${brkName} reset to CLOSED (ON) — Conveyor resumed & chute cleared.`);
+                logHmiEvent(`Breaker ${brkName} reset to CLOSED (ON).`);
             } else {
                 // BREAKER OPENED / TRIPPED
                 if (brkName === '-F4') {
@@ -1114,19 +1253,20 @@
                     energizedState.k4 = false;
 
                     if (!temp1PhIdBackupMode) {
-                        // Per EPLAN Page 4 Col 1: -F4 opening de-energizes -K0 immediately!
-                        clearTimers();
-                        setPlcButtonStandby();
+                        // Per EPLAN Page 5 Col 1: -F4 opening de-energizes -K0 (System 1 ONLY; System 2 -X1 keeps running!)
+                        clearTimersX0();
+                        plcX0Enabled = false;
                         freshStartPromptActive = false;
-                        Object.keys(energizedState).forEach(k => energizedState[k] = false);
+                        resetSystem1States();
+                        syncPlcButtonsAndBadge();
                         lastHmiRenderSignature = '';
                         renderState();
                         updateNarrator(
-                            '⚠️ -F4 Tripped -> Relay -K0 De-Energized',
-                            'Per EPLAN Page 4, -F4 opening de-energized -K0 and halted the line. Switch -S1 to 1~ Backup (-M12A..C) or reset -F4, then enable Remote PLC (-X0).',
+                            '⚠️ -F4 Tripped -> System 1 (-K0) De-Energized (System 2 Unaffected)',
+                            'Per EPLAN Page 5, -F4 opening de-energized -K0 and stopped the Boiler ID Fan. System 2 (-X1 Dust Fan & Conveyors) continues running independently.',
                             true
                         );
-                        logHmiEvent('FAULT: -F4 opened -> Relay -K0 de-energized (-M12 stopped).');
+                        logHmiEvent('FAULT: -F4 opened -> Relay -K0 de-energized (-M12 stopped; System 2 -X1 unaffected).');
                         return;
                     } else {
                         logHmiEvent('NOTE: -F4 opened while isolated on 1~ Series Backup (-S1: 11-14).');
@@ -1142,24 +1282,33 @@
                     if (brkName === '-F4C') energizedState.k4c = false;
 
                     if (temp1PhIdBackupMode) {
-                        // Per modified EPLAN Page 4 Col 1: -F4A, -F4B, -F4C are in series before -X0 -> opening any one de-energizes -K0!
-                        clearTimers();
-                        setPlcButtonStandby();
+                        // Per EPLAN Page 5 Col 1: -F4A..C opening de-energizes -K0 (System 1 ONLY; System 2 -X1 keeps running!)
+                        clearTimersX0();
+                        plcX0Enabled = false;
                         freshStartPromptActive = false;
-                        Object.keys(energizedState).forEach(k => energizedState[k] = false);
+                        resetSystem1States();
+                        syncPlcButtonsAndBadge();
                         lastHmiRenderSignature = '';
                         renderState();
                         updateNarrator(
-                            `⚠️ ${brkName} Opened -> Relay -K0 De-Energized`,
-                            `Per modified EPLAN Page 4, ${brkName} opening in the -S1(11-14) series branch de-energized relay -K0. Reset ${brkName} (or switch -S1 to 3~ mode), then enable Remote PLC (-X0).`,
+                            `⚠️ ${brkName} Opened -> System 1 (-K0) De-Energized (System 2 Unaffected)`,
+                            `Per EPLAN Page 5, ${brkName} opening in -S1(11-14) de-energized relay -K0. System 2 (-X1 Dust Fan & Conveyors) continues running independently.`,
                             true
                         );
-                        logHmiEvent(`FAULT: ${brkName} opened in 1~ series chain -> Relay -K0 de-energized.`);
+                        logHmiEvent(`FAULT: ${brkName} opened in 1~ series chain -> Relay -K0 de-energized (System 2 -X1 unaffected).`);
                         return;
                     } else {
-                        logHmiEvent(`NOTE: ${brkName} opened while standby in 3~ mode (-S1: 11-12).`);
+                        logHmiEvent(`NOTE: ${brkName} opened while isolated on 3~ Normal Mode (-S1: 11-12).`);
                         renderState();
                         return;
+                    }
+                }
+
+                if (brkName === '-F8') {
+                    dustFanElectricalAlarmed = false;
+                    const wasSystem2Active = plcX1Enabled || energizedState.k13 || energizedState.k5 || energizedState.k6 || energizedState.k7 || energizedState.k8;
+                    if (wasSystem2Active) {
+                        dustFanRequiresX1Restart = true;
                     }
                 }
 
@@ -1174,15 +1323,20 @@
             }
 
             lastHmiRenderSignature = '';
-            if (plcEnabled) {
-                clearTimers();
-                if (energizedState.k4Ready && brkName !== '-F4' && !is1PhIdBreaker) {
-                    startConveyorCascade(true);
+            if (brkName === '-F4' || is1PhIdBreaker) {
+                if (plcX0Enabled) {
+                    clearTimersX0();
+                    runSystem1Sequence(true);
                 } else {
-                    runCascadeSequence(true);
+                    renderState();
                 }
             } else {
-                renderState();
+                if (plcX1Enabled) {
+                    clearTimersX1();
+                    runSystem2Sequence(true);
+                } else {
+                    renderState();
+                }
             }
         }
 
@@ -1191,6 +1345,7 @@
             Object.keys(breakersHealthy).forEach(brk => {
                 if (!breakersHealthy[brk]) toggleBreaker(brk);
             });
+            evaluateAuxiliariesFromMCBs();
             for (let i = 0; i < 4; i++) {
                 purgeBeltPileup(i);
             }
@@ -1198,15 +1353,18 @@
             crewSent = [false, false, false, false];
             electricalAlarmed = [false, false, false, false];
             dustFanElectricalAlarmed = false;
-            if (!plcEnabled) {
+            auxMcbElectricalAlarmed = false;
+            if (!plcX0Enabled) {
                 freshStartPromptActive = true;
                 freshStartReason = hadIdTrip
-                    ? 'ID Fan breakers restored. Enable Remote PLC (-X0) to energize -K0 for a fresh sequential start.'
-                    : 'All breakers closed. Enable Remote PLC (-X0) for a fresh sequential start.';
-                updateNarrator('All Breakers Reset — Ready for Fresh Start (-X0)', 'All MPCBs (-F4, -F4A..C, -F8, -Q5..-Q8) are closed. Click "Fresh Start: Enable Remote PLC (-X0)" to start.');
+                    ? 'ID Fan breakers restored. Enable ID Fan PLC (-X0) to energize -K0 for a fresh sequential start.'
+                    : 'All breakers closed. 1~ auxiliaries (-M9..-M11) running; enable -X0 and/or -X1 to run.';
+                if (!dustFanRequiresX1Restart) {
+                    updateNarrator('All Breakers Reset — 1~ Auxiliaries Running (-M9..-M11)', 'All MCBs/MPCBs (-F4..-F8, -Q5..-Q8) are closed. Enable -X0 and/or -X1 to run.');
+                }
             }
             lastHmiRenderSignature = '';
-            logHmiEvent('All MPCB breakers reset and transfer chutes cleared.');
+            logHmiEvent('All MCB/MPCB breakers reset and transfer chutes cleared.');
             renderState();
         }
 
@@ -1242,6 +1400,20 @@
         }
 
         function alarmElectricalTeam() {
+            const trippedAuxList = getTrippedAuxMCBs();
+            if (trippedAuxList.length > 0) {
+                auxMcbElectricalAlarmed = true;
+                lastHmiRenderSignature = '';
+                const auxTags = trippedAuxList.join(', ');
+                updateNarrator(
+                    `Electrical Team Alarmed for 1~ Auxiliary MCB (${auxTags})`,
+                    `Maintenance team dispatched to inspect ${auxTags} and associated 1~ auxiliary drive. Reset ${auxTags} once cleared to restore -K3 and downstream conveyors.`
+                );
+                logHmiEvent(`ELECTRICAL ALARM -> Team dispatched to rectify 1~ Auxiliary MCB (${auxTags}).`);
+                updateTelemetryUI();
+                return;
+            }
+
             const f4Tripped = !breakersHealthy['-F4'] && !temp1PhIdBackupMode;
             const tripped1Ph = temp1PhIdBackupMode ? getTripped1PhSeriesBreakers() : [];
             const f8Tripped = !breakersHealthy['-F8'];
@@ -1285,6 +1457,11 @@
         }
 
         function resetActiveTrippedBreaker() {
+            const trippedAuxList = getTrippedAuxMCBs();
+            if (trippedAuxList.length > 0) {
+                trippedAuxList.forEach(b => toggleBreaker(b));
+                return;
+            }
             if (!breakersHealthy['-F4'] && !temp1PhIdBackupMode) {
                 toggleBreaker('-F4');
                 return;
@@ -1311,72 +1488,54 @@
         }
 
         function shutdownAll() {
-            Object.keys(energizedState).forEach(k => energizedState[k] = false);
+            plcX0Enabled = false;
+            plcX1Enabled = false;
+            resetSystem1States();
+            resetSystem2States();
+            syncPlcButtonsAndBadge();
             renderState();
-            updateNarrator('System Stopped — Relay -K0 De-Energized', 'Remote PLC Enable (-X0) removed; all motors and dampers returned to standby.');
+            updateNarrator('PLC Subsystems Stopped (-X0 & -X1 OFF)', 'Boiler ID Fan & Dust/Conveyors stopped; 1~ auxiliaries (-M9..-M11) remain powered via -F5..-F7.');
         }
 
-        // Exact EPLAN Sequence Logic (Modified Page 4, Pages 5 & 6)
-        function runCascadeSequence(instant = false) {
+        // System 1 Sequence (EPLAN Page 5 & 6 — Controlled by Remote PLC Enable -X0)
+        function runSystem1Sequence(instant = false) {
             const d = instant ? 0 : 420;
-            Object.keys(energizedState).forEach(k => energizedState[k] = false);
+            resetSystem1States();
 
-            if (!plcEnabled) {
+            if (!plcX0Enabled) {
                 renderState();
                 return;
             }
 
-            // Step 1: Master Relay -K0 (Modified Page 4 Col 0-1)
             if (!temp1PhIdBackupMode && !breakersHealthy['-F4']) {
-                setPlcButtonStandby();
+                plcX0Enabled = false;
+                syncPlcButtonsAndBadge();
                 updateNarrator('⚠️ Interlock Open at -F4', '3~ ID Fan breaker -F4 is open in -S1(11-12). Switch -S1 to 1~ Backup or reset -F4.', true);
                 renderState();
                 return;
             }
             if (temp1PhIdBackupMode && !are1PhSeriesBreakersHealthy()) {
                 const tripped1Ph = getTripped1PhSeriesBreakers();
-                setPlcButtonStandby();
+                plcX0Enabled = false;
+                syncPlcButtonsAndBadge();
                 updateNarrator(`⚠️ Interlock Open at ${tripped1Ph.join(', ')}`, `Protective device ${tripped1Ph.join(', ')} is open in -S1(11-14). Reset before starting.`, true);
                 renderState();
                 return;
             }
 
             energizedState.k0 = true;
-            updateNarrator('Step 1: Master Relay -K0 Energized via -X0', 'Control power active. Starting 1~ auxiliary drives...');
+            updateNarrator('System 1 (-X0): Master Relay -K0 Energized', 'Control power active for Boiler Flue ID Fan circuit...');
             renderState();
 
-            // Step 2: -K1 (-M9 Cooling Blower)
-            scheduleStep(() => {
-                if (!plcEnabled || !energizedState.k0) return;
-                energizedState.k1 = true;
-                updateNarrator('Step 2: Cooling Blower -M9 Running', 'Quenching hot boiler ash in primary hopper.');
-                renderState();
-            }, d);
-
-            // Step 3: -K2 (-M10 Rotary Feeder)
-            scheduleStep(() => {
-                if (!plcEnabled || !energizedState.k1) return;
-                energizedState.k2 = true;
-                updateNarrator('Step 3: Rotary Feeder -M10 Running', 'Metering cooled charcoal ash onto vibratory sifter.');
-                renderState();
-            }, d * 2);
-
-            // Step 4: -K3 (-M11 Vibratory Sifter)
-            scheduleStep(() => {
-                if (!plcEnabled || !energizedState.k2) return;
-                energizedState.k3 = true;
-                updateNarrator('Step 4: Vibratory Sifter -M11 Running', 'Screening ash onto Belt 1; staging ID fan extraction...');
-                renderState();
-            }, d * 3);
-
-            // Step 5: ID Fan Stage (3~ Normal -M12 vs 1~ Series Backup -M12A..C)
-            scheduleStep(() => {
-                if (!plcEnabled || !energizedState.k3) return;
+            scheduleStepX0(() => {
+                if (!plcX0Enabled || !energizedState.k0) return;
 
                 if (!temp1PhIdBackupMode) {
                     if (!breakersHealthy['-F4']) {
-                        setPlcButtonStandby();
-                        shutdownAll();
+                        plcX0Enabled = false;
+                        resetSystem1States();
+                        syncPlcButtonsAndBadge();
+                        renderState();
                         return;
                     }
                     energizedState.kd1 = false;
@@ -1384,72 +1543,100 @@
                     energizedState.kd3 = false;
                     energizedState.k4 = true;
                     energizedState.k4Ready = true;
-                    updateNarrator('Step 5: 3~ Boiler ID Fan (-M12) Active', 'Main damper -MA1 open; -M12 drafting hot flue gas from boiler furnace through Flue Baghouse to Exhaust Stack. Starting -M13 Dust Exhaust Fan...');
+                    updateNarrator(
+                        plcX1Enabled
+                            ? 'Both Subsystems Running — 3~ Boiler ID Fan (-X0) & Dust/Conveyors (-X1)'
+                            : 'System 1 (-X0) Online — 3~ Boiler ID Fan (-M12) Drafting Flue Gas',
+                        plcX1Enabled
+                            ? 'Boiler flue gas drafted to Flue Stack; Dust Fan (-M13) & 4 conveyors running via -X1.'
+                            : 'Boiler flue gas drafted through Flue Baghouse to Flue Stack. Enable "Dust/Belts (-X1)" to run -M13 and conveyors.'
+                    );
                     renderState();
-                    startConveyorCascade(instant);
                 } else {
                     if (!are1PhSeriesBreakersHealthy()) {
-                        setPlcButtonStandby();
-                        shutdownAll();
+                        plcX0Enabled = false;
+                        resetSystem1States();
+                        syncPlcButtonsAndBadge();
+                        renderState();
                         return;
                     }
                     energizedState.k4 = false;
                     energizedState.kd2 = true;
                     energizedState.kd3 = true;
                     energizedState.kt0 = true;
-                    updateNarrator('Step 5a (1~ Backup): Opening Bypass Dampers -MA2 & -MA3', '3~ ID Fan (-M12) stopped. Timer -KT0 running before closing 3~ isolation damper -MA1...');
+                    updateNarrator('System 1 (1~ Backup): Opening Bypass Dampers -MA2 & -MA3', '3~ ID Fan (-M12) stopped. Timer -KT0 running before closing 3~ isolation damper -MA1...');
                     renderState();
 
-                    scheduleStep(() => {
-                        if (!plcEnabled || !temp1PhIdBackupMode) return;
+                    scheduleStepX0(() => {
+                        if (!plcX0Enabled || !temp1PhIdBackupMode) return;
                         energizedState.kd1 = true;
-                        updateNarrator('Step 5b (1~ Backup): Closing 3~ Isolation Damper -MA1', 'Isolating 3~ fan -M12; proving damper end-switches...');
+                        updateNarrator('System 1 (1~ Backup): Closing 3~ Isolation Damper -MA1', 'Isolating 3~ fan -M12; proving damper end-switches...');
                         renderState();
 
-                        scheduleStep(() => {
-                            if (!plcEnabled || !temp1PhIdBackupMode || !breakersHealthy['-F4A']) return;
+                        scheduleStepX0(() => {
+                            if (!plcX0Enabled || !temp1PhIdBackupMode || !breakersHealthy['-F4A']) return;
                             energizedState.k4a = true;
                             energizedState.kt1 = true;
-                            updateNarrator('Step 5c (1~ Backup): Series Fan 1 (-M12A) Started', 'Dampers proven; staggering series 1~ fans (-M12A -> -M12B -> -M12C)...');
+                            updateNarrator('System 1 (1~ Backup): Series Fan 1 (-M12A) Started', 'Dampers proven; staggering series 1~ fans (-M12A -> -M12B -> -M12C)...');
                             renderState();
 
-                            scheduleStep(() => {
-                                if (!plcEnabled || !temp1PhIdBackupMode || !breakersHealthy['-F4B']) return;
+                            scheduleStepX0(() => {
+                                if (!plcX0Enabled || !temp1PhIdBackupMode || !breakersHealthy['-F4B']) return;
                                 energizedState.k4b = true;
                                 energizedState.kt2 = true;
-                                updateNarrator('Step 5d (1~ Backup): Series Fan 2 (-M12B) Started', 'Boosting series draft across bypass loop...');
+                                updateNarrator('System 1 (1~ Backup): Series Fan 2 (-M12B) Started', 'Boosting series draft across bypass loop...');
                                 renderState();
 
-                                scheduleStep(() => {
-                                    if (!plcEnabled || !temp1PhIdBackupMode || !breakersHealthy['-F4C']) return;
+                                scheduleStepX0(() => {
+                                    if (!plcX0Enabled || !temp1PhIdBackupMode || !breakersHealthy['-F4C']) return;
                                     energizedState.k4c = true;
                                     energizedState.k4Ready = true;
-                                    updateNarrator('Step 5e (1~ Backup): All 3 Series ID Fans (-M12A..C) Online!', '3~ fan -M12 isolated; series 1~ fans drafting boiler flue gas to Exhaust Stack. Starting -M13 Dust Exhaust Fan & conveyors...');
+                                    updateNarrator(
+                                        plcX1Enabled
+                                            ? 'Both Subsystems Running — 1~ Series ID Backup (-X0) & Dust/Conveyors (-X1)'
+                                            : 'System 1 (1~ Backup) Online — All 3 Series ID Fans (-M12A..C) Running',
+                                        plcX1Enabled
+                                            ? 'Series 1~ fans drafting boiler flue gas; Dust Fan (-M13) & 4 conveyors running via -X1.'
+                                            : 'Series 1~ fans drafting boiler flue gas to Flue Stack. Enable "Dust/Belts (-X1)" to run -M13 and conveyors.'
+                                    );
                                     renderState();
-                                    startConveyorCascade(instant);
                                 }, instant ? 0 : 750);
                             }, instant ? 0 : 750);
                         }, instant ? 0 : 650);
                     }, instant ? 0 : 800);
                 }
-            }, d * 4);
+            }, d);
         }
 
-        function startConveyorCascade(instant = false) {
+        // System 2 Sequence (EPLAN Page 7 — Controlled by Remote PLC Enable -X1 in series with -F8 & -K3)
+        function runSystem2Sequence(instant = false) {
             const d = instant ? 0 : 380;
+            resetSystem2States();
 
-            // EPLAN Page 7 Col 1: -K4_READY + -F8 energizes -K13 (-M13 Dust Exhaust Fan) BEFORE conveyors (-K5..-K8)
-            if (!plcEnabled || !energizedState.k4Ready) return;
+            if (!plcX1Enabled) {
+                renderState();
+                return;
+            }
 
             if (!breakersHealthy['-F8']) {
-                energizedState.k13 = false;
-                energizedState.k5 = false;
-                energizedState.k6 = false;
-                energizedState.k7 = false;
-                energizedState.k8 = false;
+                plcX1Enabled = false;
+                syncPlcButtonsAndBadge();
                 updateNarrator(
                     '⚠️ Breaker -F8 Tripped — Dust Exhaust Fan (-M13) & Conveyors Halted',
-                    'Per EPLAN Page 7, -F8 opening de-energized -K13 (-M13) and interlocked conveyors -M5..-M8 off to prevent fugitive dust. Boiler ID fan stays online.',
+                    'Per EPLAN Page 7 Col 1, -F8 opening de-energized -K13 (-M13) and interlocked conveyors -M5..-M8 off. Boiler ID fan (-X0) stays unaffected.',
+                    true
+                );
+                renderState();
+                return;
+            }
+
+            if (!energizedState.k3) {
+                const trippedAux = getTrippedAuxMCBs();
+                plcX1Enabled = false;
+                syncPlcButtonsAndBadge();
+                updateNarrator(
+                    `⚠️ Interlock -K3 (1-2) Open (${trippedAux.join(', ')}) — Dust Fan (-M13) & Conveyors Blocked`,
+                    `Per EPLAN Page 7 Col 1, -K3 (1-2) is open in series with -X1 and -K13. Reset ${trippedAux.join(', ')} first, then energize -X1.`,
                     true
                 );
                 renderState();
@@ -1457,7 +1644,7 @@
             }
 
             energizedState.k13 = true;
-            updateNarrator('Step 6: Conveyor Dust Exhaust Fan (-M13 / -K13) Running', 'Extracting fugitive ash dust across Hoods 1–5 into Dust Baghouse; cascading conveyors (-M5..-M8)...');
+            updateNarrator('System 2 (-X1): Dust Fan Relay -K13 (-M13) Energized', 'Extracting fugitive ash dust across Hoods 1–5; -K13 (13-14) closed -> cascading conveyors (-M5..-M8)...');
             renderState();
 
             const beltSteps = [
@@ -1468,20 +1655,22 @@
             ];
 
             beltSteps.forEach((step, idx) => {
-                scheduleStep(() => {
-                    if (!plcEnabled || !energizedState.k4Ready || !energizedState.k13 || !breakersHealthy['-F8']) {
-                        energizedState.k5 = energizedState.k6 = energizedState.k7 = energizedState.k8 = false;
+                scheduleStepX1(() => {
+                    if (!plcX1Enabled || !energizedState.k13 || !breakersHealthy['-F8'] || !energizedState.k3) {
+                        resetSystem2States();
                         renderState();
                         return;
                     }
-                    const prevOk = idx === 0 ? energizedState.k13 : energizedState[beltSteps[idx - 1].key];
+                    const prevOk = idx === 0 ? (energizedState.k13 && energizedState.k3) : energizedState[beltSteps[idx - 1].key];
                     if (prevOk && breakersHealthy[step.brk]) {
                         energizedState[step.key] = true;
                         if (idx === 3) {
-                            const modeText = temp1PhIdBackupMode ? '1~ Series ID Backup (-M12A..C)' : '3~ Boiler ID Fan (-M12)';
-                            updateNarrator(`Full Line Running — ${modeText} + Dust Fan (-M13) + 4 Conveyors`, 'Boiler flue gas drafted to Exhaust Stack; 5 extraction hoods (-M13) & 4 conveyors running.');
+                            const idState = energizedState.k4Ready
+                                ? (temp1PhIdBackupMode ? '1~ Series ID Backup (-X0)' : '3~ Boiler ID Fan (-X0)')
+                                : 'System 1 (-X0) Standby';
+                            updateNarrator(`System 2 (-X1) Online — Dust Fan (-M13) & 4 Conveyors Running`, `${idState} | Hoods 1–5 (-M13) & 4 conveyors running via PLC -X1.`);
                         } else {
-                            updateNarrator(`Conveyor ${step.label} Running`, 'Cascading downstream belt startup...');
+                            updateNarrator(`System 2 (-X1): Conveyor ${step.label} Running`, 'Cascading downstream belt startup...');
                         }
                     } else {
                         for (let j = idx; j < beltSteps.length; j++) {
@@ -1535,7 +1724,7 @@
 
             const liveDot = document.getElementById('live-dot');
             if (liveDot) {
-                liveDot.className = plcEnabled
+                liveDot.className = (plcX0Enabled || plcX1Enabled)
                     ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping'
                     : 'w-1.5 h-1.5 rounded-full bg-emerald-400';
             }
@@ -1581,12 +1770,12 @@
             }
 
             const bridge = document.getElementById('bridge-banner');
-            if (energizedState.k4Ready && energizedState.k13) {
-                bridge.className = 'px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-400 text-xs font-semibold mono text-emerald-800 flex flex-wrap items-center justify-center gap-2 transition-all-300';
-            } else if (!breakersHealthy['-F8'] && energizedState.k4Ready) {
-                bridge.className = 'px-4 py-1.5 rounded-full bg-red-50 border border-red-400 text-xs font-semibold mono text-red-800 flex flex-wrap items-center justify-center gap-2 transition-all-300';
+            if (energizedState.k3 && energizedState.k13) {
+                bridge.className = 'px-4 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-400 text-xs font-semibold mono text-emerald-300 flex flex-wrap items-center justify-center gap-2 transition-all-300';
+            } else if ((!breakersHealthy['-F8'] && plcX1Enabled) || getTrippedAuxMCBs().length > 0 || dustFanRequiresX1Restart) {
+                bridge.className = 'px-4 py-1.5 rounded-full bg-red-950/90 border border-red-400 text-xs font-semibold mono text-red-300 flex flex-wrap items-center justify-center gap-2 transition-all-300';
             } else {
-                bridge.className = 'px-4 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-xs mono text-slate-600 flex flex-wrap items-center justify-center gap-2 transition-all-300';
+                bridge.className = 'px-4 py-1.5 rounded-full bg-slate-800 border border-slate-600 text-xs mono text-slate-200 flex flex-wrap items-center justify-center gap-2 transition-all-300';
             }
 
             // Update -K13 / -M13 Dust Exhaust Fan Bridge Card
@@ -1632,6 +1821,7 @@
                 const rotor = document.getElementById(`rotor-${m.id}`);
                 const footer = document.getElementById(`footer-${m.id}`);
                 const hasInteractiveBreaker = m.breaker in breakersHealthy;
+                const isAuxCascadeStopped = !isIdCard && hasInteractiveBreaker && breakersHealthy[m.breaker] && !energizedState[m.id];
                 const isTripped = isIdCard
                     ? (!temp1PhIdBackupMode ? !breakersHealthy['-F4'] : !are1PhSeriesBreakersHealthy())
                     : (hasInteractiveBreaker && !breakersHealthy[m.breaker]);
@@ -1648,6 +1838,12 @@
                     status.textContent = 'TRIPPED';
                     ring.className = 'relative w-11 h-11 rounded-full border-2 border-red-500 flex items-center justify-center bg-white shrink-0';
                     rotor.setAttribute('class', 'w-6 h-6 text-red-600');
+                } else if (isAuxCascadeStopped) {
+                    card.className = 'bg-amber-50 border border-amber-300 rounded-xl p-4 flex flex-col justify-between transition-all-300';
+                    status.className = 'px-2 py-0.5 rounded text-[10px] font-bold mono bg-amber-100 text-amber-800 border border-amber-300 shrink-0';
+                    status.textContent = 'UPSTREAM OFF';
+                    ring.className = 'relative w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-white shrink-0';
+                    rotor.setAttribute('class', 'w-6 h-6 text-amber-500');
                 } else if (isRunning) {
                     const useTeal = isIdCard && temp1PhIdBackupMode;
                     card.className = useTeal
@@ -1671,9 +1867,10 @@
             });
 
             const idStageDone = energizedState.k4Ready ? 1 : 0;
-            const activeSteps = (energizedState.k0 ? 1 : 0) + (energizedState.k1 ? 1 : 0) + (energizedState.k2 ? 1 : 0) + (energizedState.k3 ? 1 : 0)
+            const auxStageDone = energizedState.k3 ? 1 : 0;
+            const activeSteps = auxStageDone + (energizedState.k0 ? 1 : 0)
                 + idStageDone + (energizedState.k13 ? 1 : 0) + (energizedState.k5 ? 1 : 0) + (energizedState.k6 ? 1 : 0) + (energizedState.k7 ? 1 : 0) + (energizedState.k8 ? 1 : 0);
-            const pct = Math.round((activeSteps / 10) * 100);
+            const pct = Math.round((activeSteps / 8) * 100);
             document.getElementById('sequence-progress').style.width = `${pct}%`;
             document.getElementById('active-count').textContent = `${runningCount} / 9 Drives Active`;
             updateTelemetryUI();
@@ -1703,6 +1900,8 @@
             const f4Tripped = !breakersHealthy['-F4'] && !temp1PhIdBackupMode;
             const tripped1PhList = temp1PhIdBackupMode ? getTripped1PhSeriesBreakers() : [];
             const idBranchTripped = f4Tripped || tripped1PhList.length > 0;
+            const trippedAuxList = getTrippedAuxMCBs();
+            const auxMcbTripped = trippedAuxList.length > 0;
             const f8Tripped = !breakersHealthy['-F8'];
             const dustFanStatusStr = f8Tripped ? '-M13 TRIP (-F8)' : (energizedState.k13 ? '-M13 ON' : '-M13 OFF');
 
@@ -1751,15 +1950,19 @@
             }
             activePileupIdx = pileIdx;
 
-            const sig = idBranchTripped
-                ? `IDTRIP:${f4Tripped ? 'F4' : tripped1PhList.join(',')}:E${idFanElectricalAlarmed ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
-                : (f8Tripped
-                    ? `F8TRIP:E${dustFanElectricalAlarmed ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
-                    : (freshStartPromptActive && !plcEnabled
-                        ? `FRESHSTART:${temp1PhIdBackupMode ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
-                        : (pileIdx >= 0
-                            ? `PILE:${pileIdx}:C${crewSent[pileIdx] ? 1 : 0}:E${electricalAlarmed[pileIdx] ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
-                            : (siloReadyForDischarge ? `SILO:${pct}` : `NOMINAL:${plcEnabled ? 1 : 0}:${temp1PhIdBackupMode ? 1 : 0}`))));
+            const sig = auxMcbTripped
+                ? `AUXTRIP:${trippedAuxList.join(',')}:E${auxMcbElectricalAlarmed ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                : (idBranchTripped
+                    ? `IDTRIP:${f4Tripped ? 'F4' : tripped1PhList.join(',')}:E${idFanElectricalAlarmed ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                    : (f8Tripped
+                        ? `F8TRIP:E${dustFanElectricalAlarmed ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                        : (dustFanRequiresX1Restart && !plcX1Enabled
+                            ? `X1RESTART:F${freshStartPromptActive && !plcX0Enabled ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                            : (freshStartPromptActive && !plcX0Enabled
+                                ? `FRESHSTART:${temp1PhIdBackupMode ? 1 : 0}:X1${!plcX1Enabled && energizedState.k3 && breakersHealthy['-F8'] ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                                : (pileIdx >= 0
+                                    ? `PILE:${pileIdx}:C${crewSent[pileIdx] ? 1 : 0}:E${electricalAlarmed[pileIdx] ? 1 : 0}:S${siloReadyForDischarge ? 1 : 0}`
+                                    : (siloReadyForDischarge ? `SILO:${pct}` : `NOMINAL:${plcX0Enabled ? 1 : 0}:${plcX1Enabled ? 1 : 0}:${energizedState.k3 ? 1 : 0}:${temp1PhIdBackupMode ? 1 : 0}`))))));
 
             if (sig === lastHmiRenderSignature) return;
             lastHmiRenderSignature = sig;
@@ -1781,38 +1984,81 @@
             const btnDischarge = document.getElementById('btn-smart-discharge');
             const btnReset = document.getElementById('btn-smart-reset');
             const btnResetText = document.getElementById('btn-smart-reset-text');
+            const btnX1Restart = document.getElementById('btn-smart-x1-restart');
+            const btnX1RestartText = document.getElementById('btn-smart-x1-restart-text');
             const btnPlcRestart = document.getElementById('btn-smart-plc-restart');
+            const btnPlcRestartText = document.getElementById('btn-smart-plc-restart-text');
 
-            if (idBranchTripped) {
-                const tripTagStr = f4Tripped ? '-F4' : tripped1PhList.join(', ');
-                chutesEl.textContent = 'HALTED (-K0 OFF)';
+            if (auxMcbTripped) {
+                const auxTagStr = trippedAuxList.join(', ');
+                const trippedMotorLabel = trippedAuxList.includes('-F7') && trippedAuxList.length === 1
+                    ? '-M11 (-F7)'
+                    : `${auxTagStr}`;
+                chutesEl.textContent = `TRIPPED (${trippedMotorLabel} -> -M13 & BELTS)`;
                 chutesEl.className = 'mono text-sm font-bold text-red-700';
                 chuteCard.className = 'bg-red-50 border border-red-300 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
-                chuteIcon.className = 'fa-solid fa-fan text-red-600 text-sm';
+                chuteIcon.className = 'fa-solid fa-triangle-exclamation text-red-600 text-sm';
 
                 smartPanel.className = 'mb-4 rounded-xl border-2 border-red-500 bg-red-50/95 p-4 shadow-sm transition-all-300';
                 smartIconWrap.className = 'w-9 h-9 rounded-lg bg-red-600 text-white border border-red-700 flex items-center justify-center shrink-0 mt-0.5';
                 smartIcon.className = 'fa-solid fa-triangle-exclamation text-base';
                 smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-600 text-white mono';
-                smartBadge.textContent = `RELAY -K0 DE-ENERGIZED (${tripTagStr})`;
+                smartBadge.textContent = `AUXILIARY TRIP (${trippedMotorLabel}) -> DUST FAN & BELTS TRIPPED`;
+                smartLoc.className = 'mono text-xs font-bold text-red-800';
+                smartLoc.textContent = `${trippedMotorLabel} Tripped -> -K3 (1-2) Opened -> Dust Fan (-M13) & Conveyors (-M5..-M8) Tripped`;
+                smartMsg.className = 'text-xs font-bold text-slate-900 mt-1';
+                smartMsg.textContent = `Per EPLAN Page 7 Col 1, ${trippedMotorLabel} tripping opened -K3 (1-2) in series with -X1 and -K13, tripping both Dust Exhaust Fan (-M13) and all downstream conveyors (-M5..-M8).`;
+                smartRec.className = 'text-xs font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-lg px-3 py-1.5 mt-1.5';
+                smartRec.textContent = `Action: Alarm Electrical Team, click "Reset ${auxTagStr}" to restart ${trippedMotorLabel}, then re-energize Dust Fan relay (-K13) via PLC signal (-X1).`;
+
+                dispatchStatusWrap.className = 'flex flex-wrap items-center gap-2 pt-1';
+                dispatchStatusWrap.innerHTML = auxMcbElectricalAlarmed
+                    ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-rose-100 text-rose-800 border border-rose-300"><i class="fa-solid fa-bolt mr-1"></i>ELECTRICAL TEAM INSPECTING ${auxTagStr}</span>`
+                    : `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-red-100 text-red-800 border border-red-300">-K3 (1-2) OPEN • -M13 &amp; CONVEYORS TRIPPED</span>`;
+
+                smartActions.className = 'flex flex-wrap items-center gap-2 shrink-0';
+                btnBackup.className = 'hidden';
+                btnCrew.className = 'hidden';
+                btnElec.className = auxMcbElectricalAlarmed
+                    ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-slate-800 text-amber-300 border border-amber-400 cursor-pointer flex items-center gap-1.5'
+                    : 'py-2 px-3 rounded-lg font-semibold text-xs bg-rose-600 hover:bg-rose-700 active:scale-95 text-white shadow-sm cursor-pointer flex items-center gap-1.5';
+                btnElecText.textContent = auxMcbElectricalAlarmed ? 'Elec. Team Notified' : 'Alarm Electrical Team';
+                btnReset.className = 'py-2 px-3.5 rounded-lg font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md ring-2 ring-emerald-300 cursor-pointer flex items-center gap-1.5';
+                btnResetText.textContent = `Reset ${auxTagStr}`;
+                btnX1Restart.className = 'hidden';
+                btnPlcRestart.className = 'hidden';
+                btnDischarge.className = siloReadyForDischarge
+                    ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer flex items-center gap-1.5'
+                    : 'hidden';
+            } else if (idBranchTripped) {
+                const tripTagStr = f4Tripped ? '-F4' : tripped1PhList.join(', ');
+                chutesEl.textContent = plcX1Enabled ? 'CLEAR (-X1 ON)' : 'STANDBY (-X1 OFF)';
+                chutesEl.className = plcX1Enabled ? 'mono text-sm font-bold text-emerald-700' : 'mono text-sm font-bold text-slate-600';
+                chuteCard.className = 'bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
+                chuteIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-sm';
+
+                smartPanel.className = 'mb-4 rounded-xl border-2 border-red-500 bg-red-50/95 p-4 shadow-sm transition-all-300';
+                smartIconWrap.className = 'w-9 h-9 rounded-lg bg-red-600 text-white border border-red-700 flex items-center justify-center shrink-0 mt-0.5';
+                smartIcon.className = 'fa-solid fa-triangle-exclamation text-base';
+                smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-600 text-white mono';
+                smartBadge.textContent = `SYSTEM 1 (-K0) DE-ENERGIZED (${tripTagStr})`;
                 smartLoc.className = 'mono text-xs font-bold text-red-800';
                 smartLoc.textContent = f4Tripped
-                    ? '3~ ID Fan (-M12 / -F4) Tripped -> -K0 Dropped'
-                    : `1~ Series ID Fan (${tripTagStr}) Tripped -> -K0 Dropped`;
+                    ? '3~ ID Fan (-M12 / -F4) Tripped -> -K0 Dropped (System 2 -X1 Unaffected)'
+                    : `1~ Series ID Fan (${tripTagStr}) Tripped -> -K0 Dropped (System 2 -X1 Unaffected)`;
                 smartMsg.className = 'text-xs font-bold text-slate-900 mt-1';
                 smartMsg.textContent = f4Tripped
-                    ? 'Per EPLAN Page 4, -F4 opening de-energized relay -K0. Switch -S1 to 1~ Backup (-M12A..C) or reset -F4, then enable Remote PLC (-X0) for a fresh start.'
-                    : `Per modified EPLAN Page 4, ${tripTagStr} opening in the -S1(11-14) series branch de-energized relay -K0. Reset ${tripTagStr}, then enable Remote PLC (-X0) for a fresh start.`;
+                    ? 'Per EPLAN Page 5, -F4 opening de-energized relay -K0 only. System 2 (-X1 Dust Fan & Conveyors) continues running independently.'
+                    : `Per EPLAN Page 5, ${tripTagStr} opening in -S1(11-14) de-energized relay -K0 only. System 2 (-X1 Dust Fan & Conveyors) continues running independently.`;
                 smartRec.className = 'text-xs font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-lg px-3 py-1.5 mt-1.5';
                 smartRec.textContent = f4Tripped
-                    ? 'Action: Click "Switch -S1 to 1~ Backup" or "Reset -F4", then click "Fresh Start: Enable Remote PLC (-X0)".'
-                    : `Action: Click "Reset ${tripTagStr}", then click "Fresh Start: Enable Remote PLC (-X0)".`;
+                    ? 'Action: Click "Switch -S1 to 1~ Backup" or "Reset -F4", then click "Fresh Start: Enable ID Fan (-X0)".'
+                    : `Action: Click "Reset ${tripTagStr}", then click "Fresh Start: Enable ID Fan (-X0)".`;
 
                 dispatchStatusWrap.className = 'flex flex-wrap items-center gap-2 pt-1';
                 dispatchStatusWrap.innerHTML = (idFanElectricalAlarmed
                     ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-rose-100 text-rose-800 border border-rose-300"><i class="fa-solid fa-bolt mr-1"></i>ELECTRICAL TEAM INSPECTING ${tripTagStr}</span>`
-                    : `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-red-100 text-red-800 border border-red-300">-K0 DE-ENERGIZED • -X0 STANDBY</span>`);
-
+                    : `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-red-100 text-red-800 border border-red-300">-K0 DE-ENERGIZED • SYSTEM 2 (-X1) ISOLATED</span>`);
                 smartActions.className = 'flex flex-wrap items-center gap-2 shrink-0';
                 btnBackup.className = f4Tripped
                     ? 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-amber-600 hover:bg-amber-700 active:scale-95 text-white shadow-md ring-2 ring-amber-300 transition-all duration-150 cursor-pointer flex items-center gap-1.5'
@@ -1824,6 +2070,7 @@
                 btnElecText.textContent = idFanElectricalAlarmed ? 'Elec. Team Notified' : 'Alarm Electrical Team';
                 btnReset.className = 'py-2 px-3 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-sm cursor-pointer flex items-center gap-1.5';
                 btnResetText.textContent = `Reset ${tripTagStr}`;
+                btnX1Restart.className = 'hidden';
                 btnPlcRestart.className = 'hidden';
                 btnDischarge.className = siloReadyForDischarge
                     ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer flex items-center gap-1.5'
@@ -1844,7 +2091,7 @@
                 smartMsg.className = 'text-xs font-bold text-slate-900 mt-1';
                 smartMsg.textContent = 'Per EPLAN Page 7, -F8 opening de-energized -K13 (-M13) and interlocked conveyors -M5..-M8 off to contain dust. Boiler ID Fan (-M12) remains running.';
                 smartRec.className = 'text-xs font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-lg px-3 py-1.5 mt-1.5';
-                smartRec.textContent = 'Action: Alarm Electrical Team to inspect -M13 / -F8, then click "Reset -F8" to resume dedusting and conveyors.';
+                smartRec.textContent = 'Action: Alarm Electrical Team to inspect -M13 / -F8, click "Reset -F8" below, then resend PLC signal (-X1) to restart Dust Fan & conveyors.';
 
                 dispatchStatusWrap.className = 'flex flex-wrap items-center gap-2 pt-1';
                 dispatchStatusWrap.innerHTML = dustFanElectricalAlarmed
@@ -1860,27 +2107,61 @@
                 btnElecText.textContent = dustFanElectricalAlarmed ? 'Elec. Team Notified' : 'Alarm Electrical Team';
                 btnReset.className = 'py-2 px-3.5 rounded-lg font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md ring-2 ring-emerald-300 cursor-pointer flex items-center gap-1.5';
                 btnResetText.textContent = 'Reset -F8';
+                btnX1Restart.className = 'hidden';
                 btnPlcRestart.className = 'hidden';
                 btnDischarge.className = siloReadyForDischarge
                     ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer flex items-center gap-1.5'
                     : 'hidden';
-            } else if (freshStartPromptActive && !plcEnabled) {
-                chutesEl.textContent = 'READY (-K0 OFF)';
-                chutesEl.className = 'mono text-sm font-bold text-amber-700';
-                chuteCard.className = 'bg-amber-50 border border-amber-300 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
-                chuteIcon.className = 'fa-solid fa-play-circle text-amber-600 text-sm';
+            } else if (dustFanRequiresX1Restart && !plcX1Enabled) {
+                chutesEl.textContent = 'AWAITING PLC -X1';
+                chutesEl.className = 'mono text-sm font-bold text-cyan-800';
+                chuteCard.className = 'bg-cyan-50 border border-cyan-400 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
+                chuteIcon.className = 'fa-solid fa-bolt text-cyan-700 text-sm';
+
+                smartPanel.className = 'mb-4 rounded-xl border-2 border-cyan-500 bg-cyan-50/95 p-4 shadow-sm transition-all-300';
+                smartIconWrap.className = 'w-9 h-9 rounded-lg bg-cyan-600 text-white border border-cyan-700 flex items-center justify-center shrink-0 mt-0.5';
+                smartIcon.className = 'fa-solid fa-bolt text-base';
+                smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-700 text-white mono';
+                smartBadge.textContent = 'RESEND PLC SIGNAL (-X1) • DUST FAN & CONVEYORS';
+                smartLoc.className = 'mono text-xs font-bold text-cyan-950';
+                smartLoc.textContent = '-K3 Closed • Dust Fan Relay (-K13 / -M13) & Conveyors (-M5..-M8) Ready for PLC Signal -X1';
+                smartMsg.className = 'text-xs font-bold text-slate-900 mt-1';
+                smartMsg.textContent = dustFanRestartReason || 'Resend PLC signal (-X1) to energize Dust Fan relay (-K13 / -M13) and start the operation sequence of Dust Exhaust Fan and conveyor drives (-M5 -> -M6 -> -M7 -> -M8).';
+                smartRec.className = 'hidden';
+                dispatchStatusWrap.className = 'flex flex-wrap items-center gap-2 pt-1';
+                dispatchStatusWrap.innerHTML = `<span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-emerald-100 text-emerald-900 border border-emerald-300">-K3 CLOSED &amp; -F8 HEALTHY</span><span class="px-2 py-0.5 rounded text-[10px] font-bold mono bg-cyan-100 text-cyan-900 border border-cyan-300">RESEND PLC SIGNAL (-X1) FOR -K13 &amp; BELTS</span>`;
+
+                smartActions.className = 'flex flex-wrap items-center gap-2 shrink-0';
+                btnBackup.className = 'hidden';
+                btnCrew.className = 'hidden';
+                btnElec.className = 'hidden';
+                btnReset.className = 'hidden';
+                btnX1Restart.className = 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-cyan-600 hover:bg-cyan-700 active:scale-95 text-white shadow-md ring-2 ring-cyan-300 cursor-pointer flex items-center gap-1.5';
+                if (btnX1RestartText) btnX1RestartText.textContent = 'Resend PLC Signal (-X1): Dust Fan & Belts';
+                btnPlcRestart.className = (freshStartPromptActive && !plcX0Enabled)
+                    ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer flex items-center gap-1.5'
+                    : 'hidden';
+                if (btnPlcRestartText) btnPlcRestartText.textContent = 'Fresh Start: Enable ID Fan (-X0)';
+                btnDischarge.className = siloReadyForDischarge
+                    ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer flex items-center gap-1.5'
+                    : 'hidden';
+            } else if (freshStartPromptActive && !plcX0Enabled) {
+                chutesEl.textContent = plcX1Enabled ? 'CLEAR (-X1 ON)' : 'STANDBY (-X1 OFF)';
+                chutesEl.className = plcX1Enabled ? 'mono text-sm font-bold text-emerald-700' : 'mono text-sm font-bold text-slate-600';
+                chuteCard.className = 'bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
+                chuteIcon.className = 'fa-solid fa-play-circle text-emerald-600 text-sm';
 
                 smartPanel.className = 'mb-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/90 p-4 shadow-sm transition-all-300';
                 smartIconWrap.className = 'w-9 h-9 rounded-lg bg-emerald-600 text-white border border-emerald-700 flex items-center justify-center shrink-0 mt-0.5';
                 smartIcon.className = 'fa-solid fa-power-off text-base';
                 smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-700 text-white mono';
-                smartBadge.textContent = 'FRESH START READY';
+                smartBadge.textContent = 'SYSTEM 1 (-X0) FRESH START READY';
                 smartLoc.className = 'mono text-xs font-bold text-emerald-950';
                 smartLoc.textContent = temp1PhIdBackupMode
                     ? 'Mode: 1~ Series Staged Motors (-M12A..C) • -K0 De-Energized'
                     : 'Mode: 3~ Primary ID Fan (-M12) • -K0 De-Energized';
                 smartMsg.className = 'text-xs font-bold text-slate-900 mt-1';
-                smartMsg.textContent = freshStartReason || 'Relay -K0 is de-energized. Click "Fresh Start: Enable Remote PLC (-X0)" to initiate a clean sequential startup.';
+                smartMsg.textContent = freshStartReason || 'Relay -K0 is de-energized. Click "Fresh Start: Enable ID Fan (-X0)" to initiate a clean sequential startup.';
                 smartRec.className = 'hidden';
                 dispatchStatusWrap.className = 'hidden';
 
@@ -1889,7 +2170,12 @@
                 btnCrew.className = 'hidden';
                 btnElec.className = 'hidden';
                 btnReset.className = 'hidden';
+                btnX1Restart.className = (!plcX1Enabled && energizedState.k3 && breakersHealthy['-F8'])
+                    ? 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-cyan-600 hover:bg-cyan-700 active:scale-95 text-white shadow-sm cursor-pointer flex items-center gap-1.5'
+                    : 'hidden';
+                if (btnX1RestartText) btnX1RestartText.textContent = 'Send PLC Signal (-X1): Dust Fan & Belts';
                 btnPlcRestart.className = 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-md ring-2 ring-emerald-300 cursor-pointer flex items-center gap-1.5';
+                if (btnPlcRestartText) btnPlcRestartText.textContent = 'Fresh Start: Enable ID Fan (-X0)';
                 btnDischarge.className = siloReadyForDischarge
                     ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer flex items-center gap-1.5'
                     : 'hidden';
@@ -1942,6 +2228,7 @@
                     ? 'py-2 px-3.5 rounded-lg font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md ring-2 ring-emerald-300 cursor-pointer flex items-center gap-1.5'
                     : 'py-2 px-3 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-sm cursor-pointer flex items-center gap-1.5';
                 btnResetText.textContent = `Reset ${mInfo.breaker}`;
+                btnX1Restart.className = 'hidden';
                 btnPlcRestart.className = 'hidden';
                 btnDischarge.className = siloReadyForDischarge
                     ? 'py-2 px-3 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer flex items-center gap-1.5'
@@ -1956,11 +2243,11 @@
                 smartIconWrap.className = 'w-9 h-9 rounded-lg bg-amber-500 text-white border border-amber-600 flex items-center justify-center shrink-0 mt-0.5';
                 smartIcon.className = 'fa-solid fa-bell text-base animate-bounce';
                 smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-600 text-white mono';
-                smartBadge.textContent = 'SILO HIGH LEVEL';
+                smartBadge.textContent = `SILO CAPACITY ALERT (${pct}%)`;
                 smartLoc.className = 'mono text-xs font-bold text-amber-900';
-                smartLoc.textContent = `Storage Silo at ${pct}% (${siloMassKg.toFixed(0)} / ${SILO_CAPACITY_KG} kg)`;
+                smartLoc.textContent = `Charcoal Ash Storage Silo (${siloMassKg.toFixed(0)} / ${SILO_CAPACITY_KG} kg)`;
                 smartMsg.className = 'text-xs font-bold text-slate-900 mt-1';
-                smartMsg.textContent = 'Click "Discharge Silo Now" to empty collected charcoal ash.';
+                smartMsg.textContent = `Storage silo has reached ${pct}% capacity. Discharge silo to prevent ash backflow.`;
                 smartRec.className = 'hidden';
                 dispatchStatusWrap.className = 'hidden';
 
@@ -1969,30 +2256,62 @@
                 btnCrew.className = 'hidden';
                 btnElec.className = 'hidden';
                 btnReset.className = 'hidden';
+                btnX1Restart.className = 'hidden';
                 btnPlcRestart.className = 'hidden';
                 btnDischarge.className = 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-md ring-2 ring-emerald-300 cursor-pointer flex items-center gap-1.5';
             } else {
-                chutesEl.textContent = 'CLEAR';
-                chutesEl.className = 'mono text-sm font-bold text-emerald-700';
+                const canStartX1 = !plcX1Enabled && energizedState.k3 && breakersHealthy['-F8'];
+                const canStartX0 = !plcX0Enabled;
+
+                chutesEl.textContent = plcX1Enabled ? 'CLEAR (-X1 ON)' : 'STANDBY (-X1 OFF)';
+                chutesEl.className = plcX1Enabled ? 'mono text-sm font-bold text-emerald-700' : 'mono text-sm font-bold text-slate-600';
                 chuteCard.className = 'bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between shadow-sm';
                 chuteIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-sm';
 
-                smartPanel.className = 'mb-4 rounded-xl border border-slate-300 bg-white p-4 shadow-sm transition-all-300';
-                smartIconWrap.className = 'w-9 h-9 rounded-lg bg-sky-100 text-[#2980b9] border border-sky-200 flex items-center justify-center shrink-0 mt-0.5';
+                smartPanel.className = canStartX1
+                    ? 'mb-4 rounded-xl border border-cyan-300 bg-cyan-50/40 p-4 shadow-sm transition-all-300'
+                    : 'mb-4 rounded-xl border border-slate-300 bg-white p-4 shadow-sm transition-all-300';
+                smartIconWrap.className = canStartX1
+                    ? 'w-9 h-9 rounded-lg bg-cyan-100 text-cyan-800 border border-cyan-300 flex items-center justify-center shrink-0 mt-0.5'
+                    : 'w-9 h-9 rounded-lg bg-sky-100 text-[#2980b9] border border-sky-200 flex items-center justify-center shrink-0 mt-0.5';
                 smartIcon.className = 'fa-solid fa-robot text-base';
-                smartBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-[#2980b9] border border-sky-200 mono';
-                smartBadge.textContent = 'SMART HMI ASSISTANT';
+                smartBadge.className = canStartX1
+                    ? 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-100 text-cyan-900 border border-cyan-300 mono'
+                    : 'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-[#2980b9] border border-sky-200 mono';
+                smartBadge.textContent = canStartX1 ? 'SMART HMI • PLC SIGNAL (-X1) READY' : 'SMART HMI ASSISTANT';
                 smartLoc.className = 'mono text-xs font-bold text-slate-700';
-                smartLoc.textContent = plcEnabled
-                    ? (temp1PhIdBackupMode ? 'Running on 1~ Series Backup (-M12A..C)' : 'Running on 3~ Primary ID Fan (-M12)')
-                    : 'System Standby';
-                smartMsg.className = 'text-xs text-slate-600 mt-1';
-                smartMsg.innerHTML = 'Monitoring interlocks (<span class="mono font-semibold">-F4, -F4A..C, -F8, -Q5..-Q8</span>), selector <span class="mono font-semibold">-S1</span>, boiler flue draft, and conveyor dust extraction (<span class="mono font-semibold">-M13</span>).';
+                smartLoc.textContent = (plcX0Enabled || plcX1Enabled)
+                    ? `Active: ${plcX0Enabled ? (temp1PhIdBackupMode ? '1~ Series ID (-X0)' : '3~ Boiler ID (-X0)') : 'ID Standby'} | ${plcX1Enabled ? 'Dust & Belts (-X1)' : 'Dust/Belts Ready (-X1)'}`
+                    : '1~ Auxiliaries (-M9..-M11) Running • Dual-PLC Standby';
+                smartMsg.className = 'text-xs text-slate-600 mt-0.5';
+                smartMsg.textContent = canStartX1
+                    ? '1~ Auxiliaries (-M9..-M11) running (-K3 closed). Send PLC signal (-X1) to energize Dust Fan relay (-K13 / -M13) and start sequential conveyor drives (-M5 -> -M6 -> -M7 -> -M8).'
+                    : 'Monitoring MCBs (-F5..-F7), MPCBs (-F4, -F4A..C, -F8, -Q5..-Q8), selector -S1, boiler flue draft, and conveyor dust extraction (-M13).';
                 smartRec.className = 'hidden';
                 dispatchStatusWrap.className = 'hidden';
-                smartActions.className = 'hidden';
+
                 btnBackup.className = 'hidden';
-                btnPlcRestart.className = 'hidden';
+                btnCrew.className = 'hidden';
+                btnElec.className = 'hidden';
+                btnReset.className = 'hidden';
+                btnDischarge.className = 'hidden';
+
+                if (canStartX1 || canStartX0) {
+                    smartActions.className = 'flex flex-wrap items-center gap-2 shrink-0';
+                    btnX1Restart.className = canStartX1
+                        ? 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-cyan-600 hover:bg-cyan-700 active:scale-95 text-white shadow-sm cursor-pointer flex items-center gap-1.5'
+                        : 'hidden';
+                    if (btnX1RestartText) btnX1RestartText.textContent = 'Send PLC Signal (-X1): Dust Fan & Belts';
+
+                    btnPlcRestart.className = canStartX0
+                        ? 'py-2 px-3.5 rounded-lg font-semibold text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-sm cursor-pointer flex items-center gap-1.5'
+                        : 'hidden';
+                    if (btnPlcRestartText) btnPlcRestartText.textContent = 'Send PLC Signal (-X0): ID Fan';
+                } else {
+                    btnX1Restart.className = 'hidden';
+                    btnPlcRestart.className = 'hidden';
+                    smartActions.className = 'hidden';
+                }
             }
         }
 
@@ -2027,18 +2346,21 @@
                 };
             }
 
-            canvas.addEventListener('mousemove', (e) => {
-                const pt = getLogicalCoords(e.clientX, e.clientY);
-                let found = null;
+            function hitTest(lx, ly) {
                 for (let i = interactiveHitboxes.length - 1; i >= 0; i--) {
                     const hb = interactiveHitboxes[i];
-                    if (pt.x >= hb.x && pt.x <= hb.x + hb.w && pt.y >= hb.y && pt.y <= hb.y + hb.h) {
-                        found = hb;
-                        break;
+                    if (lx >= hb.x && lx <= hb.x + hb.w && ly >= hb.y && ly <= hb.y + hb.h) {
+                        return hb;
                     }
                 }
-                hoveredItem = found;
-                canvas.style.cursor = found && found.clickable ? 'pointer' : (found ? 'help' : 'default');
+                return null;
+            }
+
+            canvas.addEventListener('mousemove', (e) => {
+                const pt = getLogicalCoords(e.clientX, e.clientY);
+                const hit = hitTest(pt.x, pt.y);
+                hoveredItem = hit;
+                canvas.style.cursor = (hit && hit.clickable) ? 'pointer' : (hit ? 'help' : 'default');
             });
 
             canvas.addEventListener('mouseleave', () => {
@@ -2048,13 +2370,58 @@
 
             canvas.addEventListener('click', (e) => {
                 const pt = getLogicalCoords(e.clientX, e.clientY);
-                for (let i = interactiveHitboxes.length - 1; i >= 0; i--) {
-                    const hb = interactiveHitboxes[i];
-                    if (hb.clickable && pt.x >= hb.x && pt.x <= hb.x + hb.w && pt.y >= hb.y && pt.y <= hb.y + hb.h) {
-                        hb.onClick();
-                        break;
-                    }
+                const hit = hitTest(pt.x, pt.y);
+                if (hit && hit.clickable && typeof hit.onClick === 'function') {
+                    hit.onClick();
                 }
+            });
+        }
+
+        function drawMotorBadge(ctx, x, y, motorTag, contactorTag, breakerTag, isRunning, isTripped, subtitle, clickableBreaker = null) {
+            const w = 62;
+            const h = 30;
+            const bx = x - w / 2;
+            const by = y - h / 2;
+
+            ctx.fillStyle = isTripped
+                ? 'rgba(127, 29, 29, 0.94)'
+                : (isRunning ? 'rgba(6, 78, 59, 0.94)' : 'rgba(15, 23, 42, 0.92)');
+            ctx.strokeStyle = isTripped
+                ? '#f87171'
+                : (isRunning ? '#34d399' : '#64748b');
+            ctx.lineWidth = 1.6;
+            drawRoundRect(ctx, bx, by, w, h, 5);
+            ctx.fill();
+            ctx.stroke();
+
+            // Status LED dot
+            ctx.fillStyle = isTripped ? '#ef4444' : (isRunning ? '#10b981' : '#64748b');
+            ctx.beginPath();
+            ctx.arc(bx + 9, by + 10, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Motor tag (-M9, -M10, -M11, -M5..-M8)
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 9px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(motorTag, bx + 16, by + 13);
+
+            // Contactor & Breaker tag
+            ctx.fillStyle = isTripped ? '#fca5a5' : (isRunning ? '#6ee7b7' : '#94a3b8');
+            ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
+            ctx.fillText(`${contactorTag}/${breakerTag}`, bx + 7, by + 24);
+
+            interactiveHitboxes.push({
+                x: bx,
+                y: by,
+                w,
+                h,
+                clickable: Boolean(clickableBreaker),
+                onClick: clickableBreaker ? () => toggleBreaker(clickableBreaker) : null,
+                title: `${motorTag} (${isTripped ? 'TRIPPED' : (isRunning ? 'RUNNING' : 'STOPPED')})`,
+                desc: clickableBreaker
+                    ? `${subtitle} — Click badge to ${isTripped ? 'reset' : 'trip'} MCB ${clickableBreaker}.`
+                    : subtitle
             });
         }
 
@@ -2527,13 +2894,69 @@
             // 7. Particles (Ash Granules, Hood Dust & Exact-Centerline Gas Flow)
             drawParticles(ctx);
 
-            // 8. On-Canvas Pile-Up Callout
+            // 8. Dotted White Separation Line Between System 1 (-X0) & System 2 (-X1)
+            drawSystemSeparationLine(ctx);
+
+            // 9. On-Canvas Pile-Up Callout
             drawSmartPileupCallouts(ctx);
 
-            // 9. Hover Tooltip
+            // 10. Hover Tooltip
             if (hoveredItem) {
                 drawHoverTooltip(ctx, hoveredItem);
             }
+
+            ctx.restore();
+        }
+
+        function drawSystemSeparationLine(ctx) {
+            ctx.save();
+
+            // Subtle dark halo behind the dotted white line for crisp readability across every background
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.setLineDash([4, 7]);
+
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(199, 376);
+            ctx.lineTo(199, 190);
+            ctx.lineTo(1142, 190);
+            ctx.stroke();
+
+            // Primary dotted white separation line between System 1 (-X0) & System 2 (-X1)
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(199, 376);
+            ctx.lineTo(199, 190);
+            ctx.lineTo(1142, 190);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+
+            // System 1 label above the dotted white line
+            drawRoundRect(ctx, 210, 169, 134, 16, 4);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 8px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('SYSTEM 1 (-X0 / 1~ AUX)', 277, 180);
+
+            // System 2 label below the dotted white line
+            drawRoundRect(ctx, 210, 195, 146, 16, 4);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = '#7dd3fc';
+            ctx.font = 'bold 8px "JetBrains Mono", monospace';
+            ctx.fillText('SYSTEM 2 (-X1: -M13 & BELTS)', 283, 206);
 
             ctx.restore();
         }
@@ -3052,7 +3475,7 @@
             }
             ctx.restore();
 
-            drawMotorBadge(ctx, 52, 218, '-M9', '-K1', '-F5', blowerOn, false, 'Ash Cooling Blower (230V 1~)');
+            drawMotorBadge(ctx, 52, 218, '-M9', '-K1', '-F5', blowerOn, !breakersHealthy['-F5'], 'Ash Cooling Blower (230V 1~ • Direct MCB -F5)', '-F5');
 
             // -M10 Rotary Airlock Feeder
             ctx.fillStyle = feederOn ? '#0284c7' : '#334155';
@@ -3074,7 +3497,7 @@
             }
             ctx.restore();
 
-            drawMotorBadge(ctx, 62, 276, '-M10', '-K2', '-F6', feederOn, false, 'Rotary Airlock Feeder (230V 1~)');
+            drawMotorBadge(ctx, 62, 276, '-M10', '-K2', '-F6', feederOn, !breakersHealthy['-F6'], 'Rotary Airlock Feeder (230V 1~ • Direct MCB -F6)', '-F6');
 
             // -M11 Vibratory Ash Sifter
             const shakeX = sifterOn ? Math.sin(sifterPhase) * 2.5 : 0;
@@ -3092,7 +3515,7 @@
             ctx.stroke();
             ctx.restore();
 
-            drawMotorBadge(ctx, 74, 352, '-M11', '-K3', '-F7', sifterOn, false, 'Vibratory Ash Sifter (230V 1~)');
+            drawMotorBadge(ctx, 74, 352, '-M11', '-K3', '-F7', sifterOn, !breakersHealthy['-F7'], 'Vibratory Ash Sifter (230V 1~ • Direct MCB -F7)', '-F7');
         }
 
         function drawTransferChutes(ctx) {
@@ -3328,36 +3751,6 @@
             ctx.fillText(`DISCHARGED: ${silosDischargedCount}`, sx + sw / 2 - 6, sy + 98);
         }
 
-        function drawMotorBadge(ctx, x, y, motorTag, contactorTag, breakerTag, isRunning, isTripped, subtitle) {
-            const w = 62;
-            const h = 28;
-            const bx = x - w / 2;
-            const by = y - h / 2;
-
-            ctx.fillStyle = isTripped ? '#7f1d1d' : (isRunning ? '#065f46' : '#1e293b');
-            ctx.strokeStyle = isTripped ? '#ef4444' : (isRunning ? '#10b981' : '#64748b');
-            ctx.lineWidth = 1.75;
-            drawRoundRect(ctx, bx, by, w, h, 6);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
-            ctx.textAlign = 'center';
-            ctx.fillText(motorTag, x, by + 12);
-
-            ctx.fillStyle = isTripped ? '#fca5a5' : (isRunning ? '#6ee7b7' : '#94a3b8');
-            ctx.font = '8px "JetBrains Mono", monospace';
-            ctx.fillText(`${contactorTag}/${breakerTag}`, x, by + 23);
-
-            interactiveHitboxes.push({
-                x: bx, y: by, w: w, h: h,
-                clickable: false,
-                title: `${motorTag} • ${contactorTag} • ${breakerTag}`,
-                desc: subtitle
-            });
-        }
-
         function drawParticles(ctx) {
             coolingStreams.forEach(s => {
                 ctx.fillStyle = `rgba(125, 211, 252, ${Math.max(0, s.life * 0.75)})`;
@@ -3515,7 +3908,9 @@
 
         window.onload = function() {
             initCards();
+            evaluateAuxiliariesFromMCBs();
             setupCanvas();
+            syncPlcButtonsAndBadge();
             renderState();
             requestAnimationFrame(plantLoop);
         };
