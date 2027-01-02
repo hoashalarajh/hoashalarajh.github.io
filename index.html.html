@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="L4k83f6rJv-lLBY6MJ-_28Dvh4MygTizOEGWCLP-yA4" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Hoashalarajh Rajendran | Personal Webpage</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            margin: 40px auto; 
+            max-width: 1280px; 
+            padding: 0 20px; 
+            color: #333; 
+            background-color: #f9f9f9; 
+        }
+        
+        /* Flexbox layout to align photo and text side-by-side */
+        header { 
+            display: flex; 
+            align-items: center; 
+            gap: 30px; 
+            margin-bottom: 40px; 
+        }
+        
+        /* Profile Picture Styling */
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 3px solid #2c3e50;
+            flex-shrink: 0; 
+        }
+
+        .header-text h1 { color: #2c3e50; margin: 0 0 5px 0; }
+        .header-text p.subtitle { color: #555; font-style: italic; margin: 0 0 8px 0; font-size: 1.1em; }
+        
+        /* Contact Info Styling */
+        .header-text p.contact-info { margin: 0; font-size: 0.95em; }
+        .header-text p.contact-info a { color: #2980b9; text-decoration: none; margin-right: 20px; }
+        .header-text p.contact-info a:hover { text-decoration: underline; }
+        
+        h2 { border-bottom: 2px solid #2c3e50; padding-bottom: 5px; margin-top: 30px; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 10px; background: #fff; padding: 15px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+        /* Recent Updates Styling */
+        .updates-list i, 
+        .updates-list svg {
+            color: #2980b9;
+            margin-right: 12px;
+            font-size: 1.2em;
+            width: 24px;
+            text-align: center;
+            vertical-align: middle;
+            display: inline-block;
+        }
+
+        .contact-info i { margin-right: 8px; color: #2c3e50; }
+
+        /* Project Card Styling (ported from projects.html) */
+        .project-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            scroll-margin-top: 20px;
+        }
+        .project-card h3 { margin-top: 0; color: #2980b9; }
+        .tech-stack { font-size: 0.9em; color: #666; font-style: italic; margin-bottom: 10px; }
+
+        /* Prevent global ul/li card styling from applying to bullet lists inside project cards */
+        .project-card ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        .project-card li {
+            margin-bottom: 6px;
+            background: none;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        /* Data Table Styling for Game Theory Project */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+            background-color: #fff;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        .data-table th {
+            background-color: #f2f2f2;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        .data-table tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        /* Algorithm Box Styling */
+        .algorithm-box {
+            background-color: #f4f6f9;
+            border-left: 4px solid #2c3e50;
+            padding: 15px 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+            line-height: 1.6;
+        }
+        .algo-keyword { color: #0056b3; font-weight: bold; }
+        .algo-comment { color: #28a745; font-style: italic; }
+        .algo-indent-1 { margin-left: 20px; }
+        .algo-indent-2 { margin-left: 40px; }
+        .algo-indent-3 { margin-left: 60px; }
+
+        /* Project Image Gallery Styling */
+        .project-gallery {
+            display: flex;
+            gap: 15px; 
+            margin-top: 15px; 
+            flex-wrap: wrap; 
+        }
+        
+        .project-img {
+            flex: 1 1 45%; 
+            max-width: 70%;
+            height: auto;
+            border-radius: 5px; 
+            border: 1px solid #ddd; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+        }
+
+        /* Navigation Styling */
+        nav { 
+            display: flex;
+            justify-content: space-between; /* Motto on the left, links on the right */
+            align-items: center; /* Perfectly centers everything on one horizontal line */
+            margin-bottom: 30px; 
+            padding-bottom: 10px; 
+            border-bottom: 1px solid #ddd; 
+        }
+
+        .nav-motto {
+            font-size: 0.95rem; 
+            color: #2c3e50; /* Matches your header color */
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a { 
+            margin-left: 20px; /* Changed from margin-right to margin-left for flexbox spacing */
+            text-decoration: none; 
+            font-weight: bold; 
+        }
+        
+        nav a.active { color: #2c3e50; }
+        nav a.inactive { color: #2980b9; }
+        nav a:hover { text-decoration: underline; }
+
+        /* Dropdown Styling - Fixed Hover Area */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: transparent; /* Transparent parent to bridge the gap */
+            min-width: 250px;
+            z-index: 1000;
+            padding-top: 15px; /* Creates a bridge between the trigger and the menu */
+            margin-top: -5px; /* Overlaps slightly with trigger to ensure no gap */
+            text-align: left;
+        }
+
+        .dropdown-items {
+            background-color: #fff;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: #2980b9 !important;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            margin-right: 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-content a:last-child { border-bottom: none; }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            text-decoration: none !important;
+            color: #2c3e50 !important;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown .fa-chevron-down {
+            font-size: 0.7em;
+            margin-left: 5px;
+        }
+
+        .header-text { 
+            flex-grow: 1; 
+        }
+        
+        .header-video {
+            width: 450px; 
+            height: 200px; 
+            flex-shrink: 0; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+
+        .header-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+
+        .image-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .image-container img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .attribution {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 11px;
+            font-family: sans-serif;
+            padding: 3px 6px;
+            border-radius: 4px;
+            opacity: 0.7;
+        }
+
+        mark { 
+          background-color: lightblue;
+          color: black;
+        }
+
+        /* --- Responsive Design / Mobile Layout --- */
+        @media (max-width: 900px) {
+            /* Stack the header elements vertically */
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            /* Center the contact links and adjust spacing */
+            .header-text p.contact-info a {
+                display: inline-block;
+                margin: 5px 10px;
+            }
+
+            /* Make the video fluid and responsive */
+            .header-video {
+                width: 100%;
+                max-width: 500px; /* Prevents it from getting too huge on tablets */
+                height: auto;
+            }
+            
+            .header-video video, 
+            .header-video img {
+                height: auto; /* Allows the media to scale naturally */
+                aspect-ratio: 16/9; /* Maintains the proportions */
+            }
+
+            /* Stack the navigation bar */
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-motto {
+                text-align: center;
+                line-height: 1.5;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+
+            /* Ensure project images don't overflow */
+            .project-img {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+        }
+
+        .reveal-btn {
+            background: none;
+            border: 1px solid #2980b9;
+            color: #2980b9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-family: inherit;
+            cursor: pointer;
+            margin-right: 20px;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-btn:hover {
+            background-color: #2980b9;
+            color: #fff;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-motto">
+            WELCOME!
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="projects.html" class="inactive">Projects</a>
+            <a href="industry.html" class="inactive">Industry</a>
+            <a href="proofs.html" class="inactive">Proofs</a>
+            <a href="cv.html" class="inactive">CV</a>
+            
+            <div class="dropdown">
+                <a href="#" class="inactive">Paper Summaries <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <div class="dropdown-items">
+                        <a href="mercon.html"><i class="fa-solid fa-robot" style="margin-right: 8px;"></i> MERCon 2023: Proactive HRI</a>
+                        <a href="iciis.html"><i class="fa-solid fa-microphone-lines" style="margin-right: 8px;"></i> ICIIS 2023: Emotion Intensity</a>
+                        <a href="htc.html"><i class="fa-solid fa-robot" style="margin-right: 8px;"></i> R10-HTC 2023: Context-aware CMS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <header>
+        <img src="Hoashalarajh.jpeg" alt="Hoashalarajh Rajendran" class="profile-pic">
+        
+        <div class="header-text">
+            <h1>Hoashalarajh Rajendran</h1>
+            <p class="subtitle">Electrical Engineer | AMIE (SL) | AEng (SL) </p>
+            <p class="contact-info">
+                <a href="mailto:rajhoashal@gmail.com">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>rajhoashal@gmail.com
+                </a> 
+                
+                <a href="https://scholar.google.com/citations?hl=en&user=nbkQiEAAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer">
+                    <i class="fa fa-graduation-cap" aria-hidden="true"></i>Google Scholar
+                </a>
+                
+                <a href="https://github.com/hoashalarajh" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/hoashalarajh-rajendran-bb0553266/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn
+                </a>
+                <br>
+
+                <span id="phone-container">
+                    <button type="button" class="reveal-btn" onclick="revealPhone()">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i> Show Phone
+                    </button>
+                </span>
+            </p>
+        </div>
+
+       <!-- <div class="header-video" style="height: auto; overflow: visible; box-shadow: none;">
+            <video autoplay loop muted playsinline style="width: 70%; height: 200px; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); background-color: #000;">
+                <source src="robot_movement.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <span style="display: block; margin-top: 8px; font-size: 0.85em; color: #7f8c8d; font-style: italic; text-align: center; line-height: 1.3;">
+                A* algorithm based path planner while considering the personal spaces of each individual as social cost
+            </span>
+        </div> -->
+        <!--
+        <div class="header-video" style="height: auto; overflow: visible; box-shadow: none;">
+            <video autoplay loop muted playsinline style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <source src="floor_cleaner.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <span style="display: block; margin-top: 8px; font-size: 0.85em; color: #7f8c8d; font-style: italic; text-align: center; line-height: 1.3;">
+                Simulation of a room cleaning robot with a reactive control logic
+            </span>
+        </div>
+        -->
+        <div class="header-video" style="height: auto; overflow: visible; box-shadow: none;">
+            <img src="hoashalarajh_isrg.jpg" alt="Lab members on the last day of my M.Sc. at University of Moratuwa" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <span style="display: block; margin-top: 8px; font-size: 0.85em; color: #7f8c8d; font-style: italic; text-align: center; line-height: 1.3;">
+                With my Professor and the <strong>Intelligent Service Robotics Group</strong> lab members on the last day of my M.Sc. at the University of Moratuwa.
+            </span>
+        </div>
+        
+    </header>
+
+    <section>
+        <h2>About Me</h2>
+        <p>
+            I am Hoashalarajh Rajendran, an Electrical Engineer from Trincomalee, Sri Lanka - a region known for its rich cultural heritage and long history. I hold a B.Sc. Engineering (Hons) in Electrical Engineering and an M.Sc. by Research from the University of Moratuwa. 
+            <br>
+            <br>
+            I graduated with strong academic standing, complemented by professional internships at leading core electrical engineering companies in Sri Lanka. Professionally, I am a registered Associate Engineer (AEng (SL)) with the Engineering Council, Sri Lanka (ECSL) and an active Associate Member (AMIE (SL)) of the Institution of Engineers, Sri Lanka (IESL).
+            <br>
+            <br>
+            During my Master’s degree, I had the privilege to work with Professor Buddhika Jayasekara, whose guidance helped me achieve multiple publications in Scopus-indexed IEEE venues, including a Best Paper Award under the <i>Robotics and Intelligent Automated Systems Track</i>. My Master's research focused on methodologies to classify emotional intensities from human speech and design conversational strategies for human-friendly interactions with a robotic system.
+            <br>
+            <br>
+            In 2025, I had the opportunity to work on a Research Project in the Faculty of Sustainable Design Engineering at the University of Prince Edward Island, on the topic <i>"Socially-Aware Navigation for Mobile Robots via Crowd Dynamic Modeling and Adaptive Policy Learning"</i>.
+        </p>
+    </section>
+
+    <section>
+        <h2>Recent Updates</h2>
+        <ul class="updates-list">
+
+            <li style="display: flex; align-items: center; justify-content: space-between; gap: 15px;">
+                <div>
+                    <i class="fa-solid fa-award"></i> 
+                    <strong>Dec 2026: CPD Credits:</strong> As part of my <em>Continuing Professional Development</em> in <em>Electrical Engineering</em>, I earned a digital badge and <strong>24 CPD points</strong> in the <a href="https://drive.google.com/file/d/1h9JwC-YLAXighF_J6xHB0cjJKS2RDiPn/view?usp=sharing" target="_blank" rel="noopener noreferrer"><em>Renewable Energy</em></a> course offered by <em>The Open University </em>, accredited by the <em>CPD Standards Office (UK System)</em>.
+                </div>
+                <img src="rn.png" alt="OpenLearn Renewable Energy Badge" style="width: 80px; height: auto; flex-shrink: 0;">
+            </li>
+            
+            <li>
+                <i class="fa-solid fa-certificate"></i> 
+                <strong>Nov 2026: Learning & Application:</strong> Received the <a href="https://coursera.org/verify/specialization/N1XDMFEU9GUN" target="_blank" rel="noopener noreferrer"><em>Game Theory and Mechanism Design: From Strategy to Markets</em></a> Specialization offered jointly by <strong>Stanford Online</strong> and <strong>UBC</strong> on Coursera. Associated project: <a href="#strategic-bidding"><em>Strategic Bidding in a Congested Power System: A Bayesian Game Approach</em></a>.
+            </li>
+
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+                    <path d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/>
+                </svg> 
+                <strong>May 2026: Journal Revision:</strong> Final touches to the journal article based on the research conducted during my Master's degree at the University of Moratuwa. The manuscript is being revised for submission to the <em>IEEE Transactions on Human-Machine Systems</em> at the end of this month.
+            </li>
+            
+            <li>
+                <i class="fa-solid fa-certificate"></i> 
+                <strong>Mar 2026: Course Completion:</strong> Completed the Mathematical Foundations for Data Science and Analytics Specialization course from University of Pittsburgh on Coursera taught by Prof. Morgan Frank. The curriculum has been a part of M.Sc in Data Science at UPitt.
+            </li>
+           
+            <li>
+                <i class="fa-solid fa-robot"></i> 
+                <strong>Jan 2026: Research & Family:</strong> Completed formulating the social robot crowd navigation high-level decision-making problem as a POMDP and ran preliminary simulations in Julia. I also spent quality time with my parents and relatives.
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Recent Projects</h2>
+
+        <div class="project-card" id="strategic-bidding">
+            <h3>Strategic Bidding in a Congested Power System: A Bayesian Game Approach</h3>
+            <p style="font-style: italic; color: #555; margin-top: -10px; margin-bottom: 10px;">Project: Game-Theoretic Analysis of Generator Bidding Behavior in Wholesale Electricity Markets</p>
+            <p class="tech-stack"><strong>Tools:</strong> Renewable Energy Integration, Power System Analysis, Optimal Power Flow (OPF), Probabilistic Modeling, Game Theory, Python</p>
+            <p>
+                This project models the strategic bidding behavior in a wholesale electricity market where a conventional Independent Power Producer (IPP) and a Renewable Energy (Wind) generator compete. The core challenge addressed is <b>asymmetric information</b>: the Wind generator has private knowledge of its exact available generation capacity, whereas the IPP must bid blindly, relying solely on prior probabilistic beliefs about the wind states.
+            </p>
+            
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">1. Model Parameters & Optimal Power Flow (OPF) Data</h4>
+            <p>
+                The fundamental parameters of the game establish the physical generation limits, the cost structure, and the probabilities of the hidden states of nature.
+            </p>
+
+            <ul style="list-style-type: none; padding-left: 0; margin-bottom: 20px;">
+                <li style="margin-bottom: 15px;">
+                    <b>Maximum Capacities:</b>
+                    <ul style="list-style-type: disc; padding-left: 20px; margin-top: 5px;">
+                        <li style="margin-bottom: 5px;">
+                            <b>Grid Generator (Bus 1 - Slack Bus):</b> 9999 MW. This acts as an effectively infinite capacity connection to ensure the grid can always balance load deficits and transmission losses.
+                        </li>
+                        <li style="margin-bottom: 5px;">
+                            <b>IPP Generator (Bus 2 - Gas):</b> 100 MW. This is the absolute physical capacity of the plant, which is fully offered when the IPP chooses the "Aggressive" bidding action.
+                        </li>
+                        <li>
+                            <b>Wind Generator (Bus 3 - Renewable):</b> 60 MW. This represents the maximum generation achievable when Nature dictates a "High" wind state (which drops to 10 MW during a "Low" wind state).
+                        </li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 5px;">
+                    <b>Marginal Costs:</b> IPP = $30.0/MWh, Wind = $0.0/MWh.
+                </li>
+                <li>
+                    <b>Probabilities of Nature's States:</b> High Wind = 0.6, Low Wind = 0.4.
+                </li>
+            </ul>
+
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="3bus.png" alt="3 Bus System" style="max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            </div>
+            
+            <p>The payoffs are derived from a simulated physical Optimal Power Flow (OPF) using <b>PowerWorld Simulator24</b> software. Below is the raw structural OPF dataset representing [LMP IPP, Dispatch IPP, LMP Wind, Dispatch Wind] under all possible action profiles and states:</p>
+                        
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Wind State</th>
+                            <th>IPP Action</th>
+                            <th>Wind Action</th>
+                            <th>LMP IPP ($/MWh)</th>
+                            <th>Disp IPP (MW)</th>
+                            <th>LMP Wind ($/MWh)</th>
+                            <th>Disp Wind (MW)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- High Wind Data -->
+                        <tr>
+                            <td rowspan="4" style="vertical-align: middle;"><b>High Wind (60 MW)</b></td>
+                            <td rowspan="2" style="vertical-align: middle;">Conservative (40 MW)</td>
+                            <td>Withhold (0 MW)</td><td>80.0</td><td>40.0</td><td>80.0</td><td>0.0</td>
+                        </tr>
+                        <tr><td>Max (60 MW)</td><td>80.0</td><td>40.0</td><td>80.0</td><td>60.0</td></tr>
+                        <tr>
+                            <td rowspan="2" style="vertical-align: middle;">Aggressive (100 MW)</td>
+                            <td>Withhold (0 MW)</td><td>80.0</td><td>100.0</td><td>80.0</td><td>0.0</td>
+                        </tr>
+                        <tr><td>Max (60 MW)</td><td>41.0</td><td>40.0</td><td>41.0</td><td>60.0</td></tr>
+                        
+                        <!-- Low Wind Data -->
+                        <tr>
+                            <td rowspan="4" style="vertical-align: middle;"><b>Low Wind (10 MW)</b></td>
+                            <td rowspan="2" style="vertical-align: middle;">Conservative (40 MW)</td>
+                            <td>Withhold (0 MW)</td><td>80.0</td><td>40.0</td><td>80.0</td><td>0.0</td>
+                        </tr>
+                        <tr><td>Max (10 MW)</td><td>80.0</td><td>40.0</td><td>80.0</td><td>10.0</td></tr>
+                        <tr>
+                            <td rowspan="2" style="vertical-align: middle;">Aggressive (100 MW)</td>
+                            <td>Withhold (0 MW)</td><td>80.0</td><td>100.0</td><td>80.0</td><td>0.0</td>
+                        </tr>
+                        <tr><td>Max (10 MW)</td><td>91.0</td><td>91.0</td><td>41.8</td><td>10.0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">2. Perfect Information Payoffs</h4>
+            <p>
+                The utility function for each player is defined as their net operational profit:
+                <br><code style="background: #eee; padding: 2px 6px; border-radius: 4px;">U<sub>i</sub>(a<sub>IPP</sub>, a<sub>Wind</sub>, &theta;) = (LMP<sub>i</sub> &times; Dispatch<sub>i</sub>) - (Marginal Cost<sub>i</sub> &times; Dispatch<sub>i</sub>)</code>
+            </p>
+            <p>Applying this formula to the OPF data yields the exact Ex-Post payoffs (U<sub>IPP</sub>, U<sub>Wind</sub>) assuming perfect information of the wind state:</p>
+            
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 260px; overflow-x: auto;">
+                    <p style="margin-bottom: 5px;"><b>State: High Wind (&theta;<sub>High</sub> = 0.6)</b></p>
+                    <table class="data-table" style="margin-top: 0;">
+                        <tr><th>IPP \ Wind</th><th>Withhold</th><th>Max</th></tr>
+                        <tr><td><b>Conservative</b></td><td>(2000, 0)</td><td>(2000, 4800)</td></tr>
+                        <tr><td><b>Aggressive</b></td><td>(5000, 0)</td><td>(440, 2460)</td></tr>
+                    </table>
+                </div>
+                <div style="flex: 1; min-width: 260px; overflow-x: auto;">
+                    <p style="margin-bottom: 5px;"><b>State: Low Wind (&theta;<sub>Low</sub> = 0.4)</b></p>
+                    <table class="data-table" style="margin-top: 0;">
+                        <tr><th>IPP \ Wind</th><th>Withhold</th><th>Max</th></tr>
+                        <tr><td><b>Conservative</b></td><td>(2000, 0)</td><td>(2000, 800)</td></tr>
+                        <tr><td><b>Aggressive</b></td><td>(5000, 0)</td><td>(5551, 418)</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p>
+                The Wind generator operates at zero marginal cost ($0/MWh). Consequently, its profit strictly correlates with the total dispatched volume, assuming a non-negative Locational Marginal Pricing (LMP). Analyzing the Perfect Information payoffs, bidding "Max" yields a strictly higher payoff than "Withhold" against any IPP bid in both High and Low wind conditions. <br>
+                Therefore, the strategy mapping to play Max under all conditions, denoted as MM (Max, Max), is strictly dominant.
+            </p>
+
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">3. Expected Utility (Bayesian Normal Form)</h4>
+            <p>
+                Because the IPP acts without knowing the true wind state, we evaluate its decisions against the four composite strategies available to the Wind player (e.g., "WM" denotes Withholding in High wind, but bidding Max in Low wind). The Ex-Ante Expected Utility (EU) represents a probability-weighted average:
+                <br><code style="background: #eee; padding: 2px 6px; border-radius: 4px;">E[U] = 0.6 &times; U<sub>High</sub> + 0.4 &times; U<sub>Low</sub></code>
+            </p>
+
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <tr>
+                        <th>IPP \ Wind Strategy</th>
+                        <th>WW <br><small>(Withhold, Withhold)</small></th>
+                        <th>WM <br><small>(Withhold, Max)</small></th>
+                        <th>MW <br><small>(Max, Withhold)</small></th>
+                        <th>MM <br><small>(Max, Max)</small></th>
+                    </tr>
+                    <tr>
+                        <td><b>Conservative</b></td>
+                        <td>(2000, 0)</td>
+                        <td>(2000, 320)</td>
+                        <td>(2000, 2880)</td>
+                        <td>(2000, 3200)</td>
+                    </tr>
+                    <tr>
+                        <td><b>Aggressive</b></td>
+                        <td>(5000, 0)</td>
+                        <td>(5220.4, 167.2)</td>
+                        <td>(2264, 1476)</td>
+                        <td style="background-color: #d1ecf1; font-weight: bold; border: 2px solid #17a2b8;">(2484.4, 1643.2)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <p>Recognizing that a rational Wind player will execute its strictly dominant strategy (MM), the IPP evaluates its expected payoffs conditionally against MM using the Bayesian Normal Form matrix:</p>
+            <ul style="list-style-type: circle; margin-left: 20px; margin-top: 5px; margin-bottom: 5px;">
+                <li><i>EU<sub>IPP</sub>(Conservative | MM) = 2000.0</i></li>
+                <li><i>EU<sub>IPP</sub>(Aggressive | MM) = 2484.4</i></li>
+            </ul>
+            <p>Because EU<sub>IPP</sub>(Aggressive | MM) &gt; EU<sub>IPP</sub>(Conservative | MM), the IPP's strict best response to MM is to bid <b>Aggressive</b>.</p>
+
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">4. Algorithm: Compute Pure-Strategy Bayesian Nash Equilibrium</h4>
+            <p>To programmatically determine the market equilibrium, the theoretical framework is implemented using the following computational steps to evaluate all possible strategy spaces:</p>
+            
+            <div class="algorithm-box">
+                <span class="algo-keyword">Inputs:</span> Probabilities <i>P(&theta;<sub>High</sub>), P(&theta;<sub>Low</sub>)</i>, Marginal Costs <i>C<sub>IPP</sub>, C<sub>Wind</sub></i>, OPF_Data<br>
+                <span class="algo-keyword">Output:</span> Equilibrium Profile (s<sup>*</sup><sub>IPP</sub>, s<sup>*</sup><sub>Wind</sub>)<br>
+                <br>
+                <span class="algo-comment">// Phase 1: Compute Payoffs Conisdering Perfect Information</span><br>
+                <span class="algo-keyword">FOR EACH</span> state &theta; &isin; {High, Low}:<br>
+                <div class="algo-indent-1"><span class="algo-keyword">FOR EACH</span> action profile (a<sub>IPP</sub>, a<sub>Wind</sub>):</div>
+                <div class="algo-indent-2">LMP, Disp &larr; Extract from OPF_Data(&theta;, a<sub>IPP</sub>, a<sub>Wind</sub>)</div>
+                <div class="algo-indent-2">U<sub>IPP</sub>(&theta;, a) &larr; (LMP<sub>IPP</sub> - C<sub>IPP</sub>) &times; Disp<sub>IPP</sub></div>
+                <div class="algo-indent-2">U<sub>Wind</sub>(&theta;, a) &larr; (LMP<sub>Wind</sub> - C<sub>Wind</sub>) &times; Disp<sub>Wind</sub></div>
+                <br>
+                <span class="algo-comment">// Phase 2: Construct Expected Utility Matrix</span><br>
+                <span class="algo-keyword">DEFINE</span> WindStrategies s<sub>Wind</sub> &isin; {WW, WM, MW, MM}<br>
+                <span class="algo-keyword">FOR EACH</span> s<sub>IPP</sub> &isin; {Conservative, Aggressive}:<br>
+                <div class="algo-indent-1"><span class="algo-keyword">FOR EACH</span> s<sub>Wind</sub>:</div>
+                <div class="algo-indent-2">E[U<sub>IPP</sub>] &larr; P(&theta;<sub>High</sub>)&times;U<sub>IPP</sub>(&theta;<sub>High</sub>) + P(&theta;<sub>Low</sub>)&times;U<sub>IPP</sub>(&theta;<sub>Low</sub>)</div>
+                <div class="algo-indent-2">E[U<sub>Wind</sub>] &larr; P(&theta;<sub>High</sub>)&times;U<sub>Wind</sub>(&theta;<sub>High</sub>) + P(&theta;<sub>Low</sub>)&times;U<sub>Wind</sub>(&theta;<sub>Low</sub>)</div>
+                <div class="algo-indent-2">ExpectedUtilityMatrix[s<sub>IPP</sub>][s<sub>Wind</sub>] &larr; (E[U<sub>IPP</sub>], E[U<sub>Wind</sub>])</div>
+                <br>
+                <span class="algo-comment">// Phase 3: Identify Mutual Best Responses (BNE)</span><br>
+                <span class="algo-keyword">FOR EACH</span> player <i>i</i> &isin; {IPP, Wind}:<br>
+                <div class="algo-indent-1">BR<sub>i</sub>(s<sub>-i</sub>) &larr; argmax E[U<sub>i</sub>(s<sub>i</sub>, s<sub>-i</sub>)]</div>
+                <span class="algo-keyword">FIND</span> profiles (s<sup>*</sup><sub>IPP</sub>, s<sup>*</sup><sub>Wind</sub>) where s<sup>*</sup><sub>IPP</sub> &isin; BR<sub>IPP</sub>(s<sub>Wind</sub>) <span class="algo-keyword">AND</span> s<sup>*</sup><sub>Wind</sub> &isin; BR<sub>Wind</sub>(s<sub>IPP</sub>)<br>
+                <span class="algo-keyword">RETURN</span> matching profiles (s<sup>*</sup><sub>IPP</sub>, s<sup>*</sup><sub>Wind</sub>)
+            </div>
+
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">5. Equilibrium Analysis: Get the Upper Bound of the Threshold Probability <i>(p<sup>*</sup>)</i></h4>
+            <div style="background-color: #f8f9fa; border-left: 4px solid #2c3e50; padding: 20px; margin: 20px 0; border-radius: 0 4px 4px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); overflow: hidden;">
+                <p style="font-size: 1.1em; color: #2c3e50; margin-top: 0; border-bottom: 1px solid #ddd; padding-bottom: 10px;"><b>Proposition</b></p>
+                <p>
+                    Let <i>p</i> &isin; [0, 1] represent the probability of the High Wind state (<i>&theta;<sub>High</sub></i>) and 1 - <i>p</i> represent the probability of the Low Wind state (<i>&theta;<sub>Low</sub></i>). The strategic bidding game yields a unique pure-strategy Bayesian Nash Equilibrium (BNE) that is strictly dependent on the threshold probability <i>p<sup>*</sup></i> &approx; 0.695:
+                </p>
+                <ul style="margin-bottom: 20px; margin-left: 20px; list-style-type: disc;">
+                    <li>If <i>p</i> &lt; 0.695, the unique BNE is <b>(Aggressive, MM)</b>.</li>
+                    <li>If <i>p</i> &gt; 0.695, the unique BNE is <b>(Conservative, MM)</b>.</li>
+                </ul>
+
+                <p style="font-size: 1.1em; color: #2c3e50; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-top: 25px;"><b>Proof</b></p>
+                
+                <p><b>1. Identify the Wind Generator's Dominant Strategy</b></p>
+                <p>
+                    The Wind generator observes the state of nature (<i>&theta;</i>) prior to bidding. Because the Wind generator operates with a marginal cost of <i>C<sub>Wind</sub></i> = $0/MWh, its profit is strictly positive as long as the Market Clearing Price (LMP) is greater than zero.
+                </p>
+                <ul style="margin-left: 20px; margin-bottom: 15px; list-style-type: circle;">
+                    <li><b>In state <i>&theta;<sub>High</sub></i>:</b> Bidding "Max" yields either $4800 or $2460 (depending on IPP's action), whereas "Withhold" yields $0. Max strictly dominates Withhold.</li>
+                    <li><b>In state <i>&theta;<sub>Low</sub></i>:</b> Bidding "Max" yields either $800 or $418, whereas "Withhold" yields $0. Max strictly dominates Withhold.</li>
+                </ul>
+                <p>
+                    Since "Max" is strictly dominant in both states regardless of the probability <i>p</i> or the IPP's action, the Wind generator will always play the strategy (Max, Max), denoted as <b>MM</b>.
+                </p>
+
+                <p style="margin-top: 20px;"><b>2. Formulate the IPP's Expected Utility</b></p>
+                <p>
+                    Knowing the Wind generator will play MM, the IPP must maximize its expected utility (<i>EU<sub>IPP</sub></i>) across the unknown states of nature. We formulate the IPP's expected utility as a function of <i>p</i>.
+                </p>
+                <p>If the IPP plays <b>Conservative</b> against MM:</p>
+                <div style="text-align: center; margin: 10px 0; background-color: #fff; padding: 10px; border: 1px solid #eee; border-radius: 4px; font-family: 'Courier New', Courier, monospace;">
+                    <i>EU<sub>IPP</sub></i>(Conservative, MM) = <i>p</i> &middot; <i>U<sub>IPP</sub>(&theta;<sub>High</sub>)</i> + (1 - <i>p</i>) &middot; <i>U<sub>IPP</sub>(&theta;<sub>Low</sub>)</i><br>
+                    <i>EU<sub>IPP</sub></i>(Conservative, MM) = <i>p</i>(2000) + (1 - <i>p</i>)(2000) = 2000
+                </div>
+                
+                <p>If the IPP plays <b>Aggressive</b> against MM:</p>
+                <div style="text-align: center; margin: 10px 0; background-color: #fff; padding: 10px; border: 1px solid #eee; border-radius: 4px; font-family: 'Courier New', Courier, monospace;">
+                    <i>EU<sub>IPP</sub></i>(Aggressive, MM) = <i>p</i> &middot; <i>U<sub>IPP</sub>(&theta;<sub>High</sub>)</i> + (1 - <i>p</i>) &middot; <i>U<sub>IPP</sub>(&theta;<sub>Low</sub>)</i><br>
+                    <i>EU<sub>IPP</sub></i>(Aggressive, MM) = <i>p</i>(440) + (1 - <i>p</i>)(5551)<br>
+                    <i>EU<sub>IPP</sub></i>(Aggressive, MM) = 5551 - 5111<i>p</i>
+                </div>
+
+                <p style="margin-top: 20px;"><b>3. Establish the Equilibrium Condition</b></p>
+                <p>
+                    For (Aggressive, MM) to be the Bayesian Nash Equilibrium, the IPP's expected utility for playing Aggressive must strictly exceed playing Conservative:
+                </p>
+                <div style="text-align: center; margin: 10px 0; background-color: #fff; padding: 10px; border: 1px solid #eee; border-radius: 4px; font-family: 'Courier New', Courier, monospace;">
+                    5551 - 5111<i>p</i> &gt; 2000
+                </div>
+                <p>Solving for <i>p</i>:</p>
+                <div style="text-align: center; margin: 10px 0; background-color: #fff; padding: 10px; border: 1px solid #eee; border-radius: 4px; font-family: 'Courier New', Courier, monospace;">
+                    3551 &gt; 5111<i>p</i><br>
+                    <i>p</i> &lt; 3551 / 5111 &approx; 0.69477...
+                </div>
+                <p style="line-height: 1.6; margin-bottom: 0;">
+                    Therefore, as long as the probability of High Wind (<i>p</i>) remains below approximately 69.5%, the IPP's best response to Wind's dominant strategy is Aggressive, establishing (Aggressive, MM) as the unique equilibrium. <br>
+                    If the probability of High Wind exceeds this threshold, the IPP's expected utility for Aggressive drops below $2000, making Conservative the rational best response, thereby shifting the equilibrium to (Conservative, MM). <span style="float: right; font-size: 1.5em; line-height: 1; color: #2c3e50;">&#8718;</span>
+                </p>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <p>&copy; 2026 Hoashalarajh Rajendran</p>
+    </footer>
+
+    <script>
+        function revealPhone() {
+            const p1 = "+94 77";
+            const p2 = "922 4564";
+            const fullNumber = p1 + " " + p2;
+            const telHref = "tel:" + fullNumber.replace(/\s+/g, "");
+            
+            document.getElementById("phone-container").innerHTML = 
+                `<a href="${telHref}"><i class="fa-solid fa-phone" aria-hidden="true"></i>${fullNumber}</a>`;
+        }
+    </script>
+
+</body>
+</html>
