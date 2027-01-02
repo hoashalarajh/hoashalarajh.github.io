@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <title>Hoashalarajh Rajendran | Personal Webpage</title>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             line-height: 1.6; 
@@ -40,7 +44,7 @@
         
         /* Contact Info Styling */
         .header-text p.contact-info { margin: 0; font-size: 0.95em; }
-        .header-text p.contact-info a { color: #2980b9; text-decoration: none; }
+        .header-text p.contact-info a { color: #2980b9; text-decoration: none; margin-right: 20px; }
         .header-text p.contact-info a:hover { text-decoration: underline; }
         
         h2 { border-bottom: 2px solid #2c3e50; padding-bottom: 5px; margin-top: 30px; }
@@ -60,7 +64,71 @@
         }
 
         .contact-info i { margin-right: 8px; color: #2c3e50; }
-        .header-text p.contact-info a { color: #2980b9; text-decoration: none; margin-right: 20px; }
+
+        /* Project Card Styling (ported from projects.html) */
+        .project-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            scroll-margin-top: 20px;
+        }
+        .project-card h3 { margin-top: 0; color: #2980b9; }
+        .tech-stack { font-size: 0.9em; color: #666; font-style: italic; margin-bottom: 10px; }
+
+        /* Prevent global ul/li card styling from applying to bullet lists inside project cards */
+        .project-card ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        .project-card li {
+            margin-bottom: 6px;
+            background: none;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        /* Data Table Styling for Game Theory Project */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+            background-color: #fff;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        .data-table th {
+            background-color: #f2f2f2;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        .data-table tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        /* Algorithm Box Styling */
+        .algorithm-box {
+            background-color: #f4f6f9;
+            border-left: 4px solid #2c3e50;
+            padding: 15px 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+            line-height: 1.6;
+        }
+        .algo-keyword { color: #0056b3; font-weight: bold; }
+        .algo-comment { color: #28a745; font-style: italic; }
+        .algo-indent-1 { margin-left: 20px; }
+        .algo-indent-2 { margin-left: 40px; }
+        .algo-indent-3 { margin-left: 60px; }
 
         /* Project Image Gallery Styling */
         .project-gallery {
@@ -183,29 +251,27 @@
         }
 
         .image-container {
-            position: relative;    /* This is crucial: it makes the text position itself relative to this container */
-            display: inline-block; /* Keeps the container exactly the size of your image */
+            position: relative;
+            display: inline-block;
         }
         
         .image-container img {
-            display: block;        /* Removes the default extra space below images */
-            max-width: 100%;       /* Ensures the image is responsive */
+            display: block;
+            max-width: 100%;
             height: auto;
         }
         
         .attribution {
-            position: absolute;    /* Takes the text out of the normal flow to place it over the image */
-            bottom: 8px;           /* Distance from the bottom edge */
-            right: 8px;            /* Distance from the right edge (change to 'left: 8px;' for the bottom left) */
-            
-            /* Styling to make it look minimalist and readable */
-            background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black background */
-            color: #ffffff;                       /* White text */
-            font-size: 11px;                      /* Small text size */
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 11px;
             font-family: sans-serif;
-            padding: 3px 6px;                     /* Small space around the text */
-            border-radius: 4px;                   /* Slightly rounded corners */
-            opacity: 0.7;                         /* Makes it slightly faded so it isn't distracting */
+            padding: 3px 6px;
+            border-radius: 4px;
+            opacity: 0.7;
         }
 
         mark { 
@@ -235,11 +301,6 @@
                 height: auto;
             }
             
-            .header-video video {
-                height: auto; /* Allows the video to scale naturally */
-                aspect-ratio: 16/9; /* Maintains the video's proportions */
-            }
-
             .header-video video, 
             .header-video img {
                 height: auto; /* Allows the media to scale naturally */
@@ -351,8 +412,6 @@
                     </button>
                 </span>
             </p>
-
-            
         </div>
 
        <!-- <div class="header-video" style="height: auto; overflow: visible; box-shadow: none;">
@@ -414,10 +473,9 @@
             
             <li>
                 <i class="fa-solid fa-certificate"></i> 
-                <strong>Nov 2026: Learning & Application:</strong> Received the <a href="https://coursera.org/verify/specialization/N1XDMFEU9GUN" target="_blank" rel="noopener noreferrer"><em>Game Theory and Mechanism Design: From Strategy to Markets</em></a> Specialization offered jointly by <strong>Stanford Online</strong> and <strong>UBC</strong> on Coursera. Associated project: <a href="https://hoashalarajh.github.io/projects.html#:~:text=Strategic%20Bidding%20in%20a%20Congested%20Power%20System%3A%20A%20Bayesian%20Game%20Approach" target="_blank" rel="noopener noreferrer"><em>Strategic Bidding in a Congested Power System: A Bayesian Game Approach</em></a>.
+                <strong>Nov 2026: Learning & Application:</strong> Received the <a href="https://coursera.org/verify/specialization/N1XDMFEU9GUN" target="_blank" rel="noopener noreferrer"><em>Game Theory and Mechanism Design: From Strategy to Markets</em></a> Specialization offered jointly by <strong>Stanford Online</strong> and <strong>UBC</strong> on Coursera. Associated project: <a href="#strategic-bidding"><em>Strategic Bidding in a Congested Power System: A Bayesian Game Approach</em></a>.
             </li>
 
-            
             <li>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
                     <path d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/>
@@ -439,89 +497,251 @@
 
     <section>
         <h2>Recent Projects</h2>
-        <ul>
-            <li><strong> <a href="https://github.com/hoashalarajh/Partially-Observable-Markov-Decision-Process-based-Robot-Decision-Making" target="_blank"> Don't blame me: A Mobile Robot's Struggle with Partial Observability in Human-Robot Shared Social Spaces</a></strong> 
+
+        <div class="project-card" id="strategic-bidding">
+            <h3>Strategic Bidding in a Congested Power System: A Bayesian Game Approach</h3>
+            <p style="font-style: italic; color: #555; margin-top: -10px; margin-bottom: 10px;">Project: Game-Theoretic Analysis of Generator Bidding Behavior in Wholesale Electricity Markets</p>
+            <p class="tech-stack"><strong>Tools:</strong> Renewable Energy Integration, Power System Analysis, Optimal Power Flow (OPF), Probabilistic Modeling, Game Theory, Python</p>
+            <p>
+                This project models the strategic bidding behavior in a wholesale electricity market where a conventional Independent Power Producer (IPP) and a Renewable Energy (Wind) generator compete. The core challenge addressed is <b>asymmetric information</b>: the Wind generator has private knowledge of its exact available generation capacity, whereas the IPP must bid blindly, relying solely on prior probabilistic beliefs about the wind states.
+            </p>
+            
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">1. Model Parameters & Optimal Power Flow (OPF) Data</h4>
+            <p>
+                The fundamental parameters of the game establish the physical generation limits, the cost structure, and the probabilities of the hidden states of nature.
+            </p>
+
+            <ul style="list-style-type: none; padding-left: 0; margin-bottom: 20px;">
+                <li style="margin-bottom: 15px;">
+                    <b>Maximum Capacities:</b>
+                    <ul style="list-style-type: disc; padding-left: 20px; margin-top: 5px;">
+                        <li style="margin-bottom: 5px;">
+                            <b>Grid Generator (Bus 1 - Slack Bus):</b> 9999 MW. This acts as an effectively infinite capacity connection to ensure the grid can always balance load deficits and transmission losses.
+                        </li>
+                        <li style="margin-bottom: 5px;">
+                            <b>IPP Generator (Bus 2 - Gas):</b> 100 MW. This is the absolute physical capacity of the plant, which is fully offered when the IPP chooses the "Aggressive" bidding action.
+                        </li>
+                        <li>
+                            <b>Wind Generator (Bus 3 - Renewable):</b> 60 MW. This represents the maximum generation achievable when Nature dictates a "High" wind state (which drops to 10 MW during a "Low" wind state).
+                        </li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 5px;">
+                    <b>Marginal Costs:</b> IPP = $30.0/MWh, Wind = $0.0/MWh.
+                </li>
+                <li>
+                    <b>Probabilities of Nature's States:</b> High Wind = 0.6, Low Wind = 0.4.
+                </li>
+            </ul>
+
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="3bus.png" alt="3 Bus System" style="max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            </div>
+            
+            <p>The payoffs are derived from a simulated physical Optimal Power Flow (OPF) using <b>PowerWorld Simulator24</b> software. Below is the raw structural OPF dataset representing [LMP IPP, Dispatch IPP, LMP Wind, Dispatch Wind] under all possible action profiles and states:</p>
+                        
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Wind State</th>
+                            <th>IPP Action</th>
+                            <th>Wind Action</th>
+                            <th>LMP IPP ($/MWh)</th>
+                            <th>Disp IPP (MW)</th>
+                            <th>LMP Wind ($/MWh)</th>
+                            <th>Disp Wind (MW)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- High Wind Data -->
+                        <tr>
+                            <td rowspan="4" style="vertical-align: middle;"><b>High Wind (60 MW)</b></td>
+                            <td rowspan="2" style="vertical-align: middle;">Conservative (40 MW)</td>
+                            <td>Withhold (0 MW)</td><td>80.0</td><td>40.0</td><td>80.0</td><td>0.0</td>
+                        </tr>
+                        <tr><td>Max (60 MW)</td><td>80.0</td><td>40.0</td><td>80.0</td><td>60.0</td></tr>
+                        <tr>
+                            <td rowspan="2" style="vertical-align: middle;">Aggressive (100 MW)</td>
+                            <td>Withhold (0 MW)</td><td>80.0</td><td>100.0</td><td>80.0</td><td>0.0</td>
+                        </tr>
+                        <tr><td>Max (60 MW)</td><td>41.0</td><td>40.0</td><td>41.0</td><td>60.0</td></tr>
+                        
+                        <!-- Low Wind Data -->
+                        <tr>
+                            <td rowspan="4" style="vertical-align: middle;"><b>Low Wind (10 MW)</b></td>
+                            <td rowspan="2" style="vertical-align: middle;">Conservative (40 MW)</td>
+                            <td>Withhold (0 MW)</td><td>80.0</td><td>40.0</td><td>80.0</td><td>0.0</td>
+                        </tr>
+                        <tr><td>Max (10 MW)</td><td>80.0</td><td>40.0</td><td>80.0</td><td>10.0</td></tr>
+                        <tr>
+                            <td rowspan="2" style="vertical-align: middle;">Aggressive (100 MW)</td>
+                            <td>Withhold (0 MW)</td><td>80.0</td><td>100.0</td><td>80.0</td><td>0.0</td>
+                        </tr>
+                        <tr><td>Max (10 MW)</td><td>91.0</td><td>91.0</td><td>41.8</td><td>10.0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">2. Perfect Information Payoffs</h4>
+            <p>
+                The utility function for each player is defined as their net operational profit:
+                <br><code style="background: #eee; padding: 2px 6px; border-radius: 4px;">U<sub>i</sub>(a<sub>IPP</sub>, a<sub>Wind</sub>, &theta;) = (LMP<sub>i</sub> &times; Dispatch<sub>i</sub>) - (Marginal Cost<sub>i</sub> &times; Dispatch<sub>i</sub>)</code>
+            </p>
+            <p>Applying this formula to the OPF data yields the exact Ex-Post payoffs (U<sub>IPP</sub>, U<sub>Wind</sub>) assuming perfect information of the wind state:</p>
+            
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 260px; overflow-x: auto;">
+                    <p style="margin-bottom: 5px;"><b>State: High Wind (&theta;<sub>High</sub> = 0.6)</b></p>
+                    <table class="data-table" style="margin-top: 0;">
+                        <tr><th>IPP \ Wind</th><th>Withhold</th><th>Max</th></tr>
+                        <tr><td><b>Conservative</b></td><td>(2000, 0)</td><td>(2000, 4800)</td></tr>
+                        <tr><td><b>Aggressive</b></td><td>(5000, 0)</td><td>(440, 2460)</td></tr>
+                    </table>
+                </div>
+                <div style="flex: 1; min-width: 260px; overflow-x: auto;">
+                    <p style="margin-bottom: 5px;"><b>State: Low Wind (&theta;<sub>Low</sub> = 0.4)</b></p>
+                    <table class="data-table" style="margin-top: 0;">
+                        <tr><th>IPP \ Wind</th><th>Withhold</th><th>Max</th></tr>
+                        <tr><td><b>Conservative</b></td><td>(2000, 0)</td><td>(2000, 800)</td></tr>
+                        <tr><td><b>Aggressive</b></td><td>(5000, 0)</td><td>(5551, 418)</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p>
+                The Wind generator operates at zero marginal cost ($0/MWh). Consequently, its profit strictly correlates with the total dispatched volume, assuming a non-negative Locational Marginal Pricing (LMP). Analyzing the Perfect Information payoffs, bidding "Max" yields a strictly higher payoff than "Withhold" against any IPP bid in both High and Low wind conditions. <br>
+                Therefore, the strategy mapping to play Max under all conditions, denoted as MM (Max, Max), is strictly dominant.
+            </p>
+
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">3. Expected Utility (Bayesian Normal Form)</h4>
+            <p>
+                Because the IPP acts without knowing the true wind state, we evaluate its decisions against the four composite strategies available to the Wind player (e.g., "WM" denotes Withholding in High wind, but bidding Max in Low wind). The Ex-Ante Expected Utility (EU) represents a probability-weighted average:
+                <br><code style="background: #eee; padding: 2px 6px; border-radius: 4px;">E[U] = 0.6 &times; U<sub>High</sub> + 0.4 &times; U<sub>Low</sub></code>
+            </p>
+
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <tr>
+                        <th>IPP \ Wind Strategy</th>
+                        <th>WW <br><small>(Withhold, Withhold)</small></th>
+                        <th>WM <br><small>(Withhold, Max)</small></th>
+                        <th>MW <br><small>(Max, Withhold)</small></th>
+                        <th>MM <br><small>(Max, Max)</small></th>
+                    </tr>
+                    <tr>
+                        <td><b>Conservative</b></td>
+                        <td>(2000, 0)</td>
+                        <td>(2000, 320)</td>
+                        <td>(2000, 2880)</td>
+                        <td>(2000, 3200)</td>
+                    </tr>
+                    <tr>
+                        <td><b>Aggressive</b></td>
+                        <td>(5000, 0)</td>
+                        <td>(5220.4, 167.2)</td>
+                        <td>(2264, 1476)</td>
+                        <td style="background-color: #d1ecf1; font-weight: bold; border: 2px solid #17a2b8;">(2484.4, 1643.2)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <p>Recognizing that a rational Wind player will execute its strictly dominant strategy (MM), the IPP evaluates its expected payoffs conditionally against MM using the Bayesian Normal Form matrix:</p>
+            <ul style="list-style-type: circle; margin-left: 20px; margin-top: 5px; margin-bottom: 5px;">
+                <li><i>EU<sub>IPP</sub>(Conservative | MM) = 2000.0</i></li>
+                <li><i>EU<sub>IPP</sub>(Aggressive | MM) = 2484.4</i></li>
+            </ul>
+            <p>Because EU<sub>IPP</sub>(Aggressive | MM) &gt; EU<sub>IPP</sub>(Conservative | MM), the IPP's strict best response to MM is to bid <b>Aggressive</b>.</p>
+
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">4. Algorithm: Compute Pure-Strategy Bayesian Nash Equilibrium</h4>
+            <p>To programmatically determine the market equilibrium, the theoretical framework is implemented using the following computational steps to evaluate all possible strategy spaces:</p>
+            
+            <div class="algorithm-box">
+                <span class="algo-keyword">Inputs:</span> Probabilities <i>P(&theta;<sub>High</sub>), P(&theta;<sub>Low</sub>)</i>, Marginal Costs <i>C<sub>IPP</sub>, C<sub>Wind</sub></i>, OPF_Data<br>
+                <span class="algo-keyword">Output:</span> Equilibrium Profile (s<sup>*</sup><sub>IPP</sub>, s<sup>*</sup><sub>Wind</sub>)<br>
                 <br>
-                This is the research statement of the project that I have worked on 2025 at Faculty of Sustainable Design Engineering at University of Prince Edward Island, Canada. I have done the <b>preliminary modeling and simulation (using Julia, a scientific programming language)</b> of a simplified scenario to make sure the feasibility of the proposed method (click the title to view that). Detailed description is available below:
-                 <br> 
-                <!-- Human internal states such as motion patterns and awareness are not directly observable, which introduces uncertainty when a robot navigates in crowded environments. Reactive navigation strategies often operate over short time horizons and can lead to socially suboptimal decisions. To address this, I modeled socially compliant robot navigation as a Partially Observable Markov Decision Process (POMDP), enabling strategic decision-making under uncertainty. The robot maintains a belief over an abstract crowd state capturing crowd proximity, pedestrian flow, density, and robot position, inferred through noisy observations. Socially informed rewards encourage compliant behaviors, and Monte Carlo Tree Search is applied for belief-space planning, enabling longer-horizon, non-reactive navigation decisions in dynamic crowd settings.-->
+                <span class="algo-comment">// Phase 1: Compute Payoffs Conisdering Perfect Information</span><br>
+                <span class="algo-keyword">FOR EACH</span> state &theta; &isin; {High, Low}:<br>
+                <div class="algo-indent-1"><span class="algo-keyword">FOR EACH</span> action profile (a<sub>IPP</sub>, a<sub>Wind</sub>):</div>
+                <div class="algo-indent-2">LMP, Disp &larr; Extract from OPF_Data(&theta;, a<sub>IPP</sub>, a<sub>Wind</sub>)</div>
+                <div class="algo-indent-2">U<sub>IPP</sub>(&theta;, a) &larr; (LMP<sub>IPP</sub> - C<sub>IPP</sub>) &times; Disp<sub>IPP</sub></div>
+                <div class="algo-indent-2">U<sub>Wind</sub>(&theta;, a) &larr; (LMP<sub>Wind</sub> - C<sub>Wind</sub>) &times; Disp<sub>Wind</sub></div>
+                <br>
+                <span class="algo-comment">// Phase 2: Construct Expected Utility Matrix</span><br>
+                <span class="algo-keyword">DEFINE</span> WindStrategies s<sub>Wind</sub> &isin; {WW, WM, MW, MM}<br>
+                <span class="algo-keyword">FOR EACH</span> s<sub>IPP</sub> &isin; {Conservative, Aggressive}:<br>
+                <div class="algo-indent-1"><span class="algo-keyword">FOR EACH</span> s<sub>Wind</sub>:</div>
+                <div class="algo-indent-2">E[U<sub>IPP</sub>] &larr; P(&theta;<sub>High</sub>)&times;U<sub>IPP</sub>(&theta;<sub>High</sub>) + P(&theta;<sub>Low</sub>)&times;U<sub>IPP</sub>(&theta;<sub>Low</sub>)</div>
+                <div class="algo-indent-2">E[U<sub>Wind</sub>] &larr; P(&theta;<sub>High</sub>)&times;U<sub>Wind</sub>(&theta;<sub>High</sub>) + P(&theta;<sub>Low</sub>)&times;U<sub>Wind</sub>(&theta;<sub>Low</sub>)</div>
+                <div class="algo-indent-2">ExpectedUtilityMatrix[s<sub>IPP</sub>][s<sub>Wind</sub>] &larr; (E[U<sub>IPP</sub>], E[U<sub>Wind</sub>])</div>
+                <br>
+                <span class="algo-comment">// Phase 3: Identify Mutual Best Responses (BNE)</span><br>
+                <span class="algo-keyword">FOR EACH</span> player <i>i</i> &isin; {IPP, Wind}:<br>
+                <div class="algo-indent-1">BR<sub>i</sub>(s<sub>-i</sub>) &larr; argmax E[U<sub>i</sub>(s<sub>i</sub>, s<sub>-i</sub>)]</div>
+                <span class="algo-keyword">FIND</span> profiles (s<sup>*</sup><sub>IPP</sub>, s<sup>*</sup><sub>Wind</sub>) where s<sup>*</sup><sub>IPP</sub> &isin; BR<sub>IPP</sub>(s<sub>Wind</sub>) <span class="algo-keyword">AND</span> s<sup>*</sup><sub>Wind</sub> &isin; BR<sub>Wind</sub>(s<sub>IPP</sub>)<br>
+                <span class="algo-keyword">RETURN</span> matching profiles (s<sup>*</sup><sub>IPP</sub>, s<sup>*</sup><sub>Wind</sub>)
+            </div>
+
+            <h4 style="color: #2980b9; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">5. Equilibrium Analysis: Get the Upper Bound of the Threshold Probability <i>(p<sup>*</sup>)</i></h4>
+            <div style="background-color: #f8f9fa; border-left: 4px solid #2c3e50; padding: 20px; margin: 20px 0; border-radius: 0 4px 4px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); overflow: hidden;">
+                <p style="font-size: 1.1em; color: #2c3e50; margin-top: 0; border-bottom: 1px solid #ddd; padding-bottom: 10px;"><b>Proposition</b></p>
                 <p>
-                    <b>The Core Problem: Partial Observability Leading to Freezing</b>
-                    <br>
-                        The <mark>intent</mark> of any human or social group is <mark>never completely observable</mark> to a robot agent. Imagine a robot navigating a crowded environment filled with static obstacles, individual pedestrians, and various groups of people moving in different directions. In such a scenario, the robot has no definitive way of knowing where each individual or group might move, yet it must navigate through them. As the number of these social entities (referring to both individuals and groups) increases, the robot can succumb to the <mark><b>"freezing robot problem"</b></mark> becoming paralyzed and unable to take any action <mark>toward its goal</mark>.
-                    <br>
-                    <br>
-                    
-                    <div class="image-container">
-                        <img src="soc_nav.png" alt="A description of the image">
-                        <span class="attribution">Created with Nano Banana 2</span>
-                    </div>
-                    <br>
-                    <br>
-                
-                    <b>Rationale 01: Justifying the need for POMDP framework</b>
-                    <br>
-                    Fortunately, <mark>humans are flexible</mark>. Unlike static obstacles or preprogrammed devices like cleaning robots, <mark>humans anticipate the movements of the robot</mark>, creating a high probability that they will naturally yield space. However, this does not mean the robot can greedily cut through human groups. Not all groups function identically; even if a group appears uniform, one part might make way while another remains completely unaware of the robot's presence. <br> Therefore, the success of any action the robot takes depends heavily on the <mark>true state of the social group</mark>. The robot needs to consider factors such as the <mark>group's size, heading direction, and potential cohesion</mark>. By analyzing these, the robot can <mark>estimate</mark> the intent of each group. Because this is still only an estimate and the true state remains uncertain, I propose modeling the robot's high-level decision-making as a <mark><b>Partially Observable Markov Decision Process (POMDP)</b></mark>. This allows the robot to maintain a <mark><b>"belief state"</b></mark>, a probability distribution over the possible states of the social groups.
-                    <br><br>
-                    <div style="text-align: center; margin: 20px 0;">
-                        <video autoplay loop muted playsinline style="max-width: 80%; border-radius: 5px; border: 1px solid #ddd; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-                            <source src="output_human_detection_11n.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                        <br>
-                        <span style="font-size: 0.9em; color: #555; font-style: italic;">
-                            Preliminary work: Segmenting individuals and social groups in busy environments using a combination of Mathematical Morphology and Active Contours. <br>
-                            The algorithm was designed and validated in MATLAB R2024b. Python version is also available. Human detection was done using YOLOv11 model.
-                        </span>
-                    </div>
-                    <br>
-                    <b>Rationale 02: Justifying the need for Game-based IRL</b>
-                    <br>
-                        Another <mark>significant challenge</mark> is integrating <mark>social norms</mark> into the robot's driving behavior. Traditional approaches rely on <mark>model-based social cost functions or cost maps</mark> to define personal spaces, tuning parameters for specific situations. However, personal space and group social costs are <mark>highly variable</mark> and depend on factors that are <mark>difficult to capture through rigid mathematical parameterization</mark>. <br> Furthermore, for a robot to effectively navigate a crowd, it must first understand <mark>how a goal-oriented human would do so</mark>. While previous research has utilized <mark><b>Inverse Reinforcement Learning (IRL)</b></mark> for crowd navigation, these models often assume <mark>homogeneous crowds</mark>, treating every human as an identical copy. They fail to <mark>partition the human population into distinct crowds</mark> with <mark>varying abilities, features, cohesion levels, and intentions</mark>.
-                    <br>
-                    <br>
-                    <div class="image-container">
-                        <img src="proposal.png" alt="Proposed Plan">
-                        <span class="attribution">Overview of the method and Comparison against baselines</span>
-                    </div>
-                    <br>
-                    <br>
-                
-                    <b>IRL - Strategy for Data Collection</b>
-                    <br>
-                        To address this limitation, I needed a system to <mark>demonstrate authentic human navigation strategies</mark> in <mark>highly crowded spaces</mark> to the robot. To achieve this, I plan to design a <mark><b>gamified environment</b></mark> where human players are given a <mark>mission</mark> and <mark>visualized as robots</mark> within a <mark>dense crowd</mark>. <br> This simulated crowd will be carefully engineered to exhibit <mark>random and unique behaviors</mark>, such as <mark>varying cohesion levels, merging and splitting dynamics, and adherence to dominant pedestrian flows</mark>.
-                    <br>
-                    <br>
-                    <div style="text-align: center; margin: 20px 0;">
-                        <video autoplay loop muted playsinline style="max-width: 80%; border-radius: 5px; border: 1px solid #ddd; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-                            <source src="unified_flocking_nearest_avoidance.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                        <br>
-                        <span style="font-size: 0.9em; color: #555; font-style: italic;">Preliminary work: Simulation of social groups (using Reynolds’ boid model) using cohesion, separation, alignment, and avoidance steering behaviors. <br> They do not have any central coordination. This is still true for some noisy human crowds particularly in high-density environments.</span>
-                    </div>
-                    <br>
-                    
-                    <b>Integration and Outcome: Socially-aware robot navigation</b>
-                    <br>
-                        Finally, I plan to synthesize both methods to create a robust navigation system capable of handling <mark><b>most of the complex social situations</b></mark> in crowded environments. By <mark><b>plugging the learned reward function</b></mark> from the IRL demonstrations into the reward model of the POMDP's belief-state planning, the robot can <mark>rationally anticipate</mark> future states based on its observations. This will enable real-time planning, allowing the robot to accomplish its tasks efficiently while executing socially acceptable maneuvers.
-
+                    Let <i>p</i> &isin; [0, 1] represent the probability of the High Wind state (<i>&theta;<sub>High</sub></i>) and 1 - <i>p</i> represent the probability of the Low Wind state (<i>&theta;<sub>Low</sub></i>). The strategic bidding game yields a unique pure-strategy Bayesian Nash Equilibrium (BNE) that is strictly dependent on the threshold probability <i>p<sup>*</sup></i> &approx; 0.695:
                 </p>
-                <div class="project-gallery">
-                    <img src="pomdp_simulation_analysis.png" alt="pomdp_analysis" class="project-img">
-                </div>
-            
-            </li>
-            
-            <li><strong> <a href = "https://github.com/hoashalarajh/ros2-facial-expression-estimator" target="_blank"> Real-time facial expression analyzer in ROS2 Ecosystem</a></strong> 
-                <br> 
-                This project is a real-time facial expression analysis pipeline built on ROS 2 Humble. It utilizes a webcam feed and Google's MediaPipe Face Landmarker (Tasks API) to detect and extract 52 distinct facial blendshapes (e.g., smiles, blinks, jaw movements). <br> The package includes nodes for publishing raw camera data, estimating and publishing facial landmarks as JSON strings, and a live data visualizer that tracks a 10-second moving average of your facial landmarks. Ongoing work on utilizing facial landmarks for analyzing facial expressions.
+                <ul style="margin-bottom: 20px; margin-left: 20px; list-style-type: disc;">
+                    <li>If <i>p</i> &lt; 0.695, the unique BNE is <b>(Aggressive, MM)</b>.</li>
+                    <li>If <i>p</i> &gt; 0.695, the unique BNE is <b>(Conservative, MM)</b>.</li>
+                </ul>
 
-                <div class="project-gallery">
-                    <img src="ROS2_image_analysis.png" alt="pomdp_analysis" class="project-img">
+                <p style="font-size: 1.1em; color: #2c3e50; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-top: 25px;"><b>Proof</b></p>
+                
+                <p><b>1. Identify the Wind Generator's Dominant Strategy</b></p>
+                <p>
+                    The Wind generator observes the state of nature (<i>&theta;</i>) prior to bidding. Because the Wind generator operates with a marginal cost of <i>C<sub>Wind</sub></i> = $0/MWh, its profit is strictly positive as long as the Market Clearing Price (LMP) is greater than zero.
+                </p>
+                <ul style="margin-left: 20px; margin-bottom: 15px; list-style-type: circle;">
+                    <li><b>In state <i>&theta;<sub>High</sub></i>:</b> Bidding "Max" yields either $4800 or $2460 (depending on IPP's action), whereas "Withhold" yields $0. Max strictly dominates Withhold.</li>
+                    <li><b>In state <i>&theta;<sub>Low</sub></i>:</b> Bidding "Max" yields either $800 or $418, whereas "Withhold" yields $0. Max strictly dominates Withhold.</li>
+                </ul>
+                <p>
+                    Since "Max" is strictly dominant in both states regardless of the probability <i>p</i> or the IPP's action, the Wind generator will always play the strategy (Max, Max), denoted as <b>MM</b>.
+                </p>
+
+                <p style="margin-top: 20px;"><b>2. Formulate the IPP's Expected Utility</b></p>
+                <p>
+                    Knowing the Wind generator will play MM, the IPP must maximize its expected utility (<i>EU<sub>IPP</sub></i>) across the unknown states of nature. We formulate the IPP's expected utility as a function of <i>p</i>.
+                </p>
+                <p>If the IPP plays <b>Conservative</b> against MM:</p>
+                <div style="text-align: center; margin: 10px 0; background-color: #fff; padding: 10px; border: 1px solid #eee; border-radius: 4px; font-family: 'Courier New', Courier, monospace;">
+                    <i>EU<sub>IPP</sub></i>(Conservative, MM) = <i>p</i> &middot; <i>U<sub>IPP</sub>(&theta;<sub>High</sub>)</i> + (1 - <i>p</i>) &middot; <i>U<sub>IPP</sub>(&theta;<sub>Low</sub>)</i><br>
+                    <i>EU<sub>IPP</sub></i>(Conservative, MM) = <i>p</i>(2000) + (1 - <i>p</i>)(2000) = 2000
                 </div>
-            </li>
-        </ul>
+                
+                <p>If the IPP plays <b>Aggressive</b> against MM:</p>
+                <div style="text-align: center; margin: 10px 0; background-color: #fff; padding: 10px; border: 1px solid #eee; border-radius: 4px; font-family: 'Courier New', Courier, monospace;">
+                    <i>EU<sub>IPP</sub></i>(Aggressive, MM) = <i>p</i> &middot; <i>U<sub>IPP</sub>(&theta;<sub>High</sub>)</i> + (1 - <i>p</i>) &middot; <i>U<sub>IPP</sub>(&theta;<sub>Low</sub>)</i><br>
+                    <i>EU<sub>IPP</sub></i>(Aggressive, MM) = <i>p</i>(440) + (1 - <i>p</i>)(5551)<br>
+                    <i>EU<sub>IPP</sub></i>(Aggressive, MM) = 5551 - 5111<i>p</i>
+                </div>
+
+                <p style="margin-top: 20px;"><b>3. Establish the Equilibrium Condition</b></p>
+                <p>
+                    For (Aggressive, MM) to be the Bayesian Nash Equilibrium, the IPP's expected utility for playing Aggressive must strictly exceed playing Conservative:
+                </p>
+                <div style="text-align: center; margin: 10px 0; background-color: #fff; padding: 10px; border: 1px solid #eee; border-radius: 4px; font-family: 'Courier New', Courier, monospace;">
+                    5551 - 5111<i>p</i> &gt; 2000
+                </div>
+                <p>Solving for <i>p</i>:</p>
+                <div style="text-align: center; margin: 10px 0; background-color: #fff; padding: 10px; border: 1px solid #eee; border-radius: 4px; font-family: 'Courier New', Courier, monospace;">
+                    3551 &gt; 5111<i>p</i><br>
+                    <i>p</i> &lt; 3551 / 5111 &approx; 0.69477...
+                </div>
+                <p style="line-height: 1.6; margin-bottom: 0;">
+                    Therefore, as long as the probability of High Wind (<i>p</i>) remains below approximately 69.5%, the IPP's best response to Wind's dominant strategy is Aggressive, establishing (Aggressive, MM) as the unique equilibrium. <br>
+                    If the probability of High Wind exceeds this threshold, the IPP's expected utility for Aggressive drops below $2000, making Conservative the rational best response, thereby shifting the equilibrium to (Conservative, MM). <span style="float: right; font-size: 1.5em; line-height: 1; color: #2c3e50;">&#8718;</span>
+                </p>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
     </section>
 
     <footer style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd;">
